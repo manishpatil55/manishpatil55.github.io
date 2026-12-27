@@ -99,17 +99,17 @@ const About = () => {
   return (
     <motion.section
       id="about"
-      className="max-w-[900px] mx-auto py-[100px]"
+      className="w-full max-w-[900px] mx-auto py-[100px]"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
       viewport={{ once: true, amount: 0.2 }}
     >
-      <h2 className="flex items-center relative mb-[40px] w-full text-2xl md:text-3xl text-lightest-slate font-semibold whitespace-nowrap after:content-[''] after:block after:relative after:top-[-1px] after:w-[300px] after:h-[1px] after:ml-[20px] after:bg-lightest-navy/50 font-sans counter-increment-section before:content-['0'_counter(section)_'.'] before:mr-[10px] before:text-green before:font-mono before:text-xl font-normal">
+      <h2 className="flex items-center relative mb-[40px] w-full overflow-hidden text-2xl md:text-3xl text-lightest-slate font-semibold whitespace-nowrap after:content-[''] after:block after:relative after:top-[-1px] after:w-[300px] after:h-[1px] after:ml-[20px] after:bg-lightest-navy/50 font-sans counter-increment-section before:content-['0'_counter(section)_'.'] before:mr-[10px] before:text-green before:font-mono before:text-xl font-normal">
         About Me
       </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-[3fr_2fr] gap-[50px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[3fr_2fr] gap-[50px]">
         <div className="text-light-slate font-sans text-base leading-relaxed space-y-4">
           <p>
             Yo, I'm <GradientText colors={['#ccd6f6', '#64ffda']} animationSpeed={3} showBorder={false} className="text-xl font-bold inline-block">Manish Kakulde!</GradientText> 👋 I'm a <strong>B.Tech CSE (AIML)</strong> undergrad and a total <span className="text-green">vibe coder</span>. I'm not just into tech; I <em>live</em> it.

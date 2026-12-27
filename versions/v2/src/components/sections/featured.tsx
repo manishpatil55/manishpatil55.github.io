@@ -6,6 +6,7 @@ import { Icon } from '@components/icons';
 import { GradientText } from '@components';
 import clsx from 'clsx';
 import { Project } from '@/types';
+import LiveBooth from '../LiveBooth';
 
 interface FeaturedProps {
   data: Project[];
@@ -13,9 +14,9 @@ interface FeaturedProps {
 
 const Featured = ({ data }: FeaturedProps) => {
   return (
-    <section id="projects" className="py-[100px] max-w-[1000px] mx-auto">
+    <section id="projects" className="py-[100px] w-full max-w-[1000px] mx-auto">
       <motion.h2
-        className="flex items-center relative mb-[40px] w-full text-2xl md:text-3xl text-lightest-slate font-semibold whitespace-nowrap after:content-[''] after:block after:relative after:top-[-1px] after:w-[300px] after:h-[1px] after:ml-[20px] after:bg-lightest-navy/50 font-sans counter-increment-section before:content-['0'_counter(section)_'.'] before:mr-[10px] before:text-green before:font-mono before:text-xl font-normal"
+        className="flex items-center relative mb-[40px] w-full overflow-hidden text-2xl md:text-3xl text-lightest-slate font-semibold whitespace-nowrap after:content-[''] after:block after:relative after:top-[-1px] after:w-[300px] after:h-[1px] after:ml-[20px] after:bg-lightest-navy/50 font-sans counter-increment-section before:content-['0'_counter(section)_'.'] before:mr-[10px] before:text-green before:font-mono before:text-xl font-normal"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -27,7 +28,7 @@ const Featured = ({ data }: FeaturedProps) => {
       <ul className="p-0 m-0 list-none">
         {data &&
           data.map((project, i) => {
-            const { external, title, tech, github, cover, cta, contentHtml, id, dimOnPhone } = project;
+            const { external, title, tech, github, cover, cta, contentHtml, id, dimOnPhone, live } = project;
 
             // Generate valid image path from frontmatter
             const imagePath = cover ? `/content/featured/${id}/${cover.replace('./', '')}` : '';
@@ -44,8 +45,11 @@ const Featured = ({ data }: FeaturedProps) => {
               >
                 {/* Content Side */}
                 <div className={clsx(
-                  "relative row-start-1 col-span-12 md:col-span-8 z-20 p-[30px_25px_20px] md:p-0 flex flex-col justify-center h-full md:h-auto",
-                  isEven ? "md:col-start-5 md:text-right md:items-end md:pl-[10%]" : "md:col-start-1 md:text-left md:items-start md:pr-[10%]"
+                  "relative col-span-12 z-20 p-[30px_25px_20px] md:p-0 flex flex-col justify-center h-full md:h-auto",
+                  live ? "row-start-2 md:row-start-1 md:col-span-5" : "row-start-1 md:col-span-8", // a live demo is never covered by text
+                  isEven
+                    ? clsx("md:text-right md:items-end", live ? "md:col-start-8 md:pl-[20px]" : "md:col-start-5 md:pl-[10%]")
+                    : clsx("md:col-start-1 md:text-left md:items-start", live ? "md:pr-[20px]" : "md:pr-[10%]")
                 )}>
                   <p className="my-[10px] text-green font-mono text-xs font-normal">
                     <GradientText colors={['#57cbff', '#f57dff']} animationSpeed={3} showBorder={false} className="font-mono text-xs">
@@ -114,13 +118,19 @@ const Featured = ({ data }: FeaturedProps) => {
 
                 {/* Image Side */}
                 <div className={clsx(
-                  "absolute md:relative inset-0 md:inset-auto row-start-1 col-span-12 md:col-span-7 h-auto z-0 md:z-10 transition-all duration-500",
+                  live ? "relative" : "absolute md:relative inset-0 md:inset-auto z-0",
+                  "row-start-1 col-span-12 md:col-span-7 h-auto md:z-10 transition-all duration-500",
                   dimOnPhone && "opacity-20 md:opacity-100", // on phones the text sits on the picture
                   isEven
                     ? "md:col-start-1 md:col-end-8" // Image Left (Col 1-8)
                     : "md:col-start-6 md:col-end-[-1]" // Image Right (Col 6-13)
                 )}>
-                  <motion.a
+                  {live ? (
+                    <LiveBooth src={live}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={imagePath} alt={title} className="w-full h-auto rounded" />
+                    </LiveBooth>
+                  ) : <motion.a
                     href={external || github || '#'}
                     target="_blank"
                     rel="noreferrer"
@@ -139,7 +149,7 @@ const Featured = ({ data }: FeaturedProps) => {
                         />
                       )}
                     </div>
-                  </motion.a>
+                  </motion.a>}
                 </div>
               </motion.li>
             );

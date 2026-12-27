@@ -20,6 +20,8 @@ export interface Project {
     external?: string;
     tech: string[];
     cta?: string;
+    /** Script for a live demo that takes the place of the picture. */
+    live?: string;
     contentHtml: string;
     slug?: string;
     showInProjects?: boolean;

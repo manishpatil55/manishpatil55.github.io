@@ -47,7 +47,10 @@ const Menu = () => {
     }
   };
 
-  useOnClickOutside(navRef as React.RefObject<HTMLElement>, () => setMenuOpen(false));
+  // The button toggles the menu itself, so closing it here too would open it again.
+  useOnClickOutside(navRef as React.RefObject<HTMLElement>, (e) => {
+    if (!buttonRef.current?.contains(e.target as Node)) setMenuOpen(false);
+  });
 
   useEffect(() => {
     const onResize = (e: UIEvent) => {

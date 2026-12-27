@@ -120,6 +120,27 @@ jobs:
           ACTIVE="${{ steps.config.outputs.active_version }}"
           cp -r versions/$ACTIVE/out/* final-out/
 
+      # ========== FER: facial expression recognition, at /fer/ ==========
+      # Its code lives in its own repository, so the large model files stay out of this one.
+      - name: Get FER
+        uses: actions/checkout@v4
+        with:
+          repository: manishpatil55/facial-expression-recognition
+          path: fer
+
+      - name: Setup Node for FER
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Build FER
+        working-directory: fer/web
+        run: |
+          npm ci
+          npm run build
+          mkdir -p ../../final-out/fer
+          cp -r dist/. ../../final-out/fer/
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

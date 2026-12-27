@@ -10,7 +10,7 @@ export default async function Home() {
     const projectsData = (await getSortedPostsData('projects')) as unknown as Project[];
 
     return (
-        <main className="flex flex-col min-h-screen px-[25px] sm:px-[50px] md:px-[100px] lg:px-[150px] mx-auto w-full max-w-[1600px] counter-reset-section">
+        <main className="flex flex-col min-h-screen px-[25px] sm:px-[50px] md:px-[100px] lg:px-[150px] mx-auto w-full max-w-[1600px] overflow-x-clip counter-reset-section">
             <Hero />
             <About />
             {/* <Jobs data={jobsData} /> */}
