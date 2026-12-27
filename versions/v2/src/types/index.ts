@@ -15,6 +15,7 @@ export interface Project {
     title: string;
     company?: string;
     cover: string;
+    dimOnPhone?: boolean;
     github?: string;
     external?: string;
     tech: string[];

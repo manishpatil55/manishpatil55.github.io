@@ -27,7 +27,7 @@ const Featured = ({ data }: FeaturedProps) => {
       <ul className="p-0 m-0 list-none">
         {data &&
           data.map((project, i) => {
-            const { external, title, tech, github, cover, cta, contentHtml, id } = project;
+            const { external, title, tech, github, cover, cta, contentHtml, id, dimOnPhone } = project;
 
             // Generate valid image path from frontmatter
             const imagePath = cover ? `/content/featured/${id}/${cover.replace('./', '')}` : '';
@@ -115,6 +115,7 @@ const Featured = ({ data }: FeaturedProps) => {
                 {/* Image Side */}
                 <div className={clsx(
                   "absolute md:relative inset-0 md:inset-auto row-start-1 col-span-12 md:col-span-7 h-auto z-0 md:z-10 transition-all duration-500",
+                  dimOnPhone && "opacity-20 md:opacity-100", // on phones the text sits on the picture
                   isEven
                     ? "md:col-start-1 md:col-end-8" // Image Left (Col 1-8)
                     : "md:col-start-6 md:col-end-[-1]" // Image Right (Col 6-13)
