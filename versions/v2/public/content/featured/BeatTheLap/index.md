@@ -7,11 +7,12 @@ external: '/rl/'
 github: 'https://github.com/manishpatil55/rl-racer'
 tech:
   - Reinforcement Learning
-  - PPO in C
+  - PPO
+  - WebAssembly
   - JavaScript
   - Three.js
 ---
 
-- **AI vs. F1.** Nobody taught it to drive. It crashed its way to laps within **0.2 s** of the real 2025 poles at Suzuka, Monza, Spa, Silverstone and Interlagos.
-- **Your turn.** Take the wheel in 3D: day or night, rain, worn tyres, hot engine. The AI gets the same problems you do.
+- **Starts from nothing.** Pick a real F1 circuit or draw your own. A driver made of random numbers crashes its way to a clean lap while you watch, often in under **30 seconds**.
+- **Then race it.** Its best lap goes into the real 2025 qualifying order. Take the wheel in 3D: day or night, rain, worn tyres, hot engine.
 - **Pit Wall:** Replays 11 real races and calls the result lap by lap, before it happens. **Runs in your browser.**

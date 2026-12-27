@@ -10,7 +10,7 @@ const head = `<link rel="icon" href="/favicon.ico">
 <link rel="canonical" href="${SITE}/rl/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Beat the Lap">
-<meta property="og:description" content="An AI taught itself to drive five real F1 circuits. Race it, and the real pole lap, in your browser.">
+<meta property="og:description" content="Pick a real F1 circuit or draw your own, watch a driver teach itself from nothing, then race it.">
 <meta property="og:url" content="${SITE}/rl/">
 <meta property="og:image" content="${SITE}/rl/cover.jpg">
 <meta property="og:image:width" content="1200">
