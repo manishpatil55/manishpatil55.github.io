@@ -18,9 +18,10 @@ const head = `<link rel="icon" href="/favicon.ico">
 <meta property="og:image:alt" content="A yellow single-seater on track at Suzuka, under the words Beat 1:26.983">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-.maker { position: absolute; top: clamp(14px, 3vw, 42px); right: clamp(18px, 3.4vw, 46px); padding: 8px 0; font-size: 15px; color: var(--ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.maker { justify-self: end; align-self: end; padding: 8px 0; font-size: 15px; color: var(--ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .maker:hover { color: var(--sun); }
-@media (max-width: 900px) { .maker { position: static; justify-self: start; order: 4; } }
+@media (min-width: 901px) { .title, .maker { grid-area: 1 / 1 / 2 / -1; } }
+@media (max-width: 900px) { .maker { justify-self: start; order: 4; } }
 </style>
 </head>`;
 const credit = `<a class="maker" href="/">Made by Manish Patil</a>\n</main>`;
