@@ -128,7 +128,7 @@ const Menu = () => {
               </li>
             ))}
           </ul>
-          <a href="/resume.pdf" className="mt-10 btn-big px-12 py-4 border border-green text-green rounded rounded-md hover:bg-green-tint transition-colors block w-max mx-auto text-sm font-mono" target="_blank" rel="noopener noreferrer">
+          <a href="/Manish_Kakulde_Resume.pdf" className="mt-10 btn-big px-12 py-4 border border-green text-green rounded rounded-md hover:bg-green-tint transition-colors block w-max mx-auto text-sm font-mono" target="_blank" rel="noopener noreferrer">
             Resume
           </a>
         </nav>

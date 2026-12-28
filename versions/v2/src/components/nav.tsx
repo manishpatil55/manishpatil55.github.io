@@ -72,14 +72,14 @@ const Nav = ({ isHome }: NavProps) => {
           animate="animate"
         >
           {isHome ? (
-            <a href="/" aria-label="home" className="relative z-10 group">
+            <a href="/v2/" aria-label="home" className="relative z-10 group">
               {/* <img 
                 src="/alien-monster.gif" 
                 alt="Logo" 
                 className="w-[50px] h-[50px] transition-transform duration-300 group-hover:scale-110" 
               /> */}
               <img
-                src="/favicon.ico"
+                src="/v2/favicon.ico"
                 alt="Logo"
                 className="w-[55px] h-[65px] transition-transform duration-300 group-hover:scale-110"
               />
@@ -92,7 +92,7 @@ const Nav = ({ isHome }: NavProps) => {
                 className="w-[50px] h-[50px] transition-transform duration-300 group-hover:scale-110" 
               /> */}
               <img
-                src="/favicon.ico"
+                src="/v2/favicon.ico"
                 alt="Logo"
                 className="w-[55px] h-[65px] transition-transform duration-300 group-hover:scale-110"
               />

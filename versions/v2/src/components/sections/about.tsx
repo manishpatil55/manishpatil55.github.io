@@ -18,7 +18,7 @@ const LOGOS = [
   // --- Languages ---
   //{ node: <img src="/logos/javascript-original.svg" alt="JavaScript" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "JavaScript", href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
   //{ node: <img src="/logos/typescript-original.svg" alt="TypeScript" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "TypeScript", href: "https://www.typescriptlang.org/" },
-  { node: <img src="/logos/python-original.svg" alt="Python" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Python", href: "https://www.python.org" },
+  { node: <img src="/v2/logos/python-original.svg" alt="Python" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Python", href: "https://www.python.org" },
   //{ node: <img src="/logos/java-original.svg" alt="Java" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Java", href: "https://www.java.com/" },
   //{ node: <img src="/logos/cplusplus-original.svg" alt="C++" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "C++", href: "https://isocpp.org/" },
   //{ node: <img src="/logos/csharp-original.svg" alt="C#" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "C#", href: "https://docs.microsoft.com/en-us/dotnet/csharp/" },
@@ -44,46 +44,46 @@ const LOGOS = [
   //{ node: <img src="/logos/postgresql-original.svg" alt="PostgreSQL" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "PostgreSQL", href: "https://www.postgresql.org/" },
   //{ node: <img src="/logos/mysql-original.svg" alt="MySQL" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "MySQL", href: "https://www.mysql.com/" },
   //{ node: <img src="/logos/redis-original.svg" alt="Redis" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Redis", href: "https://redis.io/" },
-  { node: <img src="/logos/openai.svg" alt="OpenAI" className="h-8 w-auto filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 invert dark:invert-1" />, title: "OpenAI", href: "https://openai.com" },
-  { node: <img src="/logos/claude-color.svg" alt="Claude" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Claude", href: "https://www.anthropic.com/" },
-  { node: <img src="/logos/deepseek-original.svg" alt="DeepSeek" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "DeepSeek", href: "https://www.deepseek.com/" },
-  { node: <img src="/logos/gemini-color.svg" alt="Gemini" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Gemini", href: "https://deepmind.google/technologies/gemini/" },
-  { node: <img src="/logos/colab-color.svg" alt="Google Colab" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Google Colab", href: "https://colab.research.google.com/" },
-  { node: <img src="/logos/huggingface.svg" alt="Hugging Face" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Hugging Face", href: "https://huggingface.co/" },
+  { node: <img src="/v2/logos/openai.svg" alt="OpenAI" className="h-8 w-auto filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 invert dark:invert-1" />, title: "OpenAI", href: "https://openai.com" },
+  { node: <img src="/v2/logos/claude-color.svg" alt="Claude" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Claude", href: "https://www.anthropic.com/" },
+  { node: <img src="/v2/logos/deepseek-original.svg" alt="DeepSeek" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "DeepSeek", href: "https://www.deepseek.com/" },
+  { node: <img src="/v2/logos/gemini-color.svg" alt="Gemini" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Gemini", href: "https://deepmind.google/technologies/gemini/" },
+  { node: <img src="/v2/logos/colab-color.svg" alt="Google Colab" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Google Colab", href: "https://colab.research.google.com/" },
+  { node: <img src="/v2/logos/huggingface.svg" alt="Hugging Face" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Hugging Face", href: "https://huggingface.co/" },
 ];
 
 const LOGOS_2 = [
   // --- Cloud & Infrastructure ---
-  { node: <img src="/logos/aws.svg" alt="AWS" className="h-8 w-auto filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 invert dark:invert-0" />, title: "AWS", href: "https://aws.amazon.com" },
-  { node: <img src="/logos/googlecloud-original.svg" alt="Google Cloud" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Google Cloud", href: "https://cloud.google.com" },
-  { node: <img src="/logos/vercel-original.svg" alt="Vercel" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 invert dark:invert-1" />, title: "Vercel", href: "https://vercel.com/" },
-  { node: <img src="/logos/supabase-original.svg" alt="Supabase" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Supabase", href: "https://supabase.com/" },
-  { node: <img src="/logos/firebase-studio-icon.svg" alt="Firebase" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Firebase", href: "https://firebase.google.com/" },
+  { node: <img src="/v2/logos/aws.svg" alt="AWS" className="h-8 w-auto filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 invert dark:invert-0" />, title: "AWS", href: "https://aws.amazon.com" },
+  { node: <img src="/v2/logos/googlecloud-original.svg" alt="Google Cloud" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Google Cloud", href: "https://cloud.google.com" },
+  { node: <img src="/v2/logos/vercel-original.svg" alt="Vercel" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 invert dark:invert-1" />, title: "Vercel", href: "https://vercel.com/" },
+  { node: <img src="/v2/logos/supabase-original.svg" alt="Supabase" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Supabase", href: "https://supabase.com/" },
+  { node: <img src="/v2/logos/firebase-studio-icon.svg" alt="Firebase" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Firebase", href: "https://firebase.google.com/" },
 
   // --- DevOps ---
-  { node: <img src="/logos/docker-original.svg" alt="Docker" className="h-10 w-10 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 translate-y-1" />, title: "Docker", href: "https://www.docker.com/" },
+  { node: <img src="/v2/logos/docker-original.svg" alt="Docker" className="h-10 w-10 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 translate-y-1" />, title: "Docker", href: "https://www.docker.com/" },
   //{ node: <img src="/logos/kubernetes.svg" alt="Kubernetes" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Kubernetes", href: "https://kubernetes.io/" },
   //{ node: <img src="/logos/jenkins-original.svg" alt="Jenkins" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Jenkins", href: "https://www.jenkins.io/" },
-  { node: <img src="/logos/gitlab-original.svg" alt="GitLab" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "GitLab", href: "https://about.gitlab.com/" },
+  { node: <img src="/v2/logos/gitlab-original.svg" alt="GitLab" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "GitLab", href: "https://about.gitlab.com/" },
   //{ node: <img src="/logos/terraform-original.svg" alt="Terraform" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Terraform", href: "https://www.terraform.io/" },
   //{ node: <img src="/logos/ansible-original.svg" alt="Ansible" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Ansible", href: "https://www.ansible.com/" },
-  { node: <img src="/logos/linux-original.svg" alt="Linux" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Linux", href: "https://www.linux.org/" },
-  { node: <img src="/logos/bash-original.svg" alt="Bash" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 invert dark:invert-1" />, title: "Bash", href: "https://www.gnu.org/software/bash/" },
+  { node: <img src="/v2/logos/linux-original.svg" alt="Linux" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Linux", href: "https://www.linux.org/" },
+  { node: <img src="/v2/logos/bash-original.svg" alt="Bash" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 invert dark:invert-1" />, title: "Bash", href: "https://www.gnu.org/software/bash/" },
   //{ node: <img src="/logos/nginx-original.svg" alt="Nginx" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Nginx", href: "https://www.nginx.com/" },
   //{ node: <img src="/logos/prometheus-original.svg" alt="Prometheus" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Prometheus", href: "https://prometheus.io/" },
   //{ node: <img src="/logos/grafana-original.svg" alt="Grafana" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Grafana", href: "https://grafana.com/" },
 
   // --- Tools & Editors ---
-  { node: <img src="/logos/github-original.svg" alt="GitHub" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 invert dark:invert-1" />, title: "GitHub", href: "https://github.com/" },
-  { node: <img src="/logos/git-original.svg" alt="Git" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Git", href: "https://git-scm.com/" },
-  { node: <img src="/logos/cursor.svg" alt="Cursor" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 invert dark:invert-1" />, title: "Cursor", href: "https://cursor.sh/" },
-  { node: <img src="/logos/vscode-original.svg" alt="VS Code" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "VS Code", href: "https://code.visualstudio.com/" },
-  { node: <img src="/logos/antigravity-original.svg" alt="Google Antigravity" className="h-8 w-auto filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Google Antigravity", href: "https://idx.google.com/" },
-  { node: <img src="/logos/lovable-color.svg" alt="Lovable" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Lovable", href: "https://lovable.dev/" },
-  { node: <img src="/logos/replit.svg" alt="Replit" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Replit", href: "https://replit.com/" },
-  { node: <img src="/logos/n8n.svg" alt="n8n" className="h-10 w-10 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 translate-y-1" />, title: "n8n", href: "https://n8n.io/" },
+  { node: <img src="/v2/logos/github-original.svg" alt="GitHub" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 invert dark:invert-1" />, title: "GitHub", href: "https://github.com/" },
+  { node: <img src="/v2/logos/git-original.svg" alt="Git" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Git", href: "https://git-scm.com/" },
+  { node: <img src="/v2/logos/cursor.svg" alt="Cursor" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 invert dark:invert-1" />, title: "Cursor", href: "https://cursor.sh/" },
+  { node: <img src="/v2/logos/vscode-original.svg" alt="VS Code" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "VS Code", href: "https://code.visualstudio.com/" },
+  { node: <img src="/v2/logos/antigravity-original.svg" alt="Google Antigravity" className="h-8 w-auto filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Google Antigravity", href: "https://idx.google.com/" },
+  { node: <img src="/v2/logos/lovable-color.svg" alt="Lovable" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Lovable", href: "https://lovable.dev/" },
+  { node: <img src="/v2/logos/replit.svg" alt="Replit" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Replit", href: "https://replit.com/" },
+  { node: <img src="/v2/logos/n8n.svg" alt="n8n" className="h-10 w-10 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 translate-y-1" />, title: "n8n", href: "https://n8n.io/" },
   //{ node: <img src="/logos/postman-original.svg" alt="Postman" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Postman", href: "https://www.postman.com/" },
-  { node: <img src="/logos/figma-original.svg" alt="Figma" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Figma", href: "https://www.figma.com/" },
+  { node: <img src="/v2/logos/figma-original.svg" alt="Figma" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100" />, title: "Figma", href: "https://www.figma.com/" },
   //{ node: <img src="/logos/framer.svg" alt="Framer" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 invert dark:invert" />, title: "Framer", href: "https://www.framer.com/" },
   //{ node: <img src="/logos/notion.svg" alt="Notion" className="h-8 w-8 filter grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 invert dark:invert" />, title: "Notion", href: "https://www.notion.so/" },
 ];
@@ -167,8 +167,8 @@ const About = () => {
             handle="manishpatil55"
             status=""
             contactText="Hire Me"
-            avatarUrl="/me.png"
-            miniAvatarUrl="/me.png"
+            avatarUrl="/v2/me.png"
+            miniAvatarUrl="/v2/me.png"
 
             // --- Customization Options ---
             grainUrl="https://framerusercontent.com/images/rR6HYXBrMmX4cRpXfXUOvpvpB0.png"

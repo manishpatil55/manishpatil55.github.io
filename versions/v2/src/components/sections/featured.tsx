@@ -31,7 +31,7 @@ const Featured = ({ data }: FeaturedProps) => {
             const { external, title, tech, github, cover, cta, contentHtml, id, dimOnPhone, live } = project;
 
             // Generate valid image path from frontmatter
-            const imagePath = cover ? `/content/featured/${id}/${cover.replace('./', '')}` : '';
+            const imagePath = cover ? `/v2/content/featured/${id}/${cover.replace('./', '')}` : '';
             const isEven = i % 2 === 0;
 
             return (

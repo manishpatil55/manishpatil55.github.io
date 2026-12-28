@@ -65,6 +65,7 @@ And it’s still not “done.” I keep improving it, because I care.
 ### Frameworks & Styling
 - Next.js  
 - React  
+- Three.js (v3)  
 - Tailwind CSS  
 - Styled Components  
 
@@ -90,6 +91,16 @@ And it’s still not “done.” I keep improving it, because I care.
 ## 🌐 Live Preview
 
 🔗 [manishpatil55.github.io](https://manishpatil55.github.io)
+
+Every version I've built is still up:
+
+| Version | Where | What it is |
+| --- | --- | --- |
+| 🪐 **v3 — Side Quests** | [manishpatil55.github.io](https://manishpatil55.github.io) | A tiny planet drawn live in ASCII letters. Run around it and find my projects. |
+| 🌌 **v2** | [/v2](https://manishpatil55.github.io/v2/) | The dark one, with my AI projects running live on the page. |
+| 🌱 **v1 — OG Dev Portfolio** | [/v1](https://manishpatil55.github.io/v1/) | Where it started: Spotify widget, GSAP, college nights. |
+
+Each one lives in its own folder in `versions/`, and `versions.json` says which one gets the front door.
 
 ---
 

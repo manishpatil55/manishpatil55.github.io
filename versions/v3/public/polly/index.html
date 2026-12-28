@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polly Nomial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Shrikhand&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--stage:light-dark(#ff8fb0,#6a1240);--ray:light-dark(#ff9dbb,#751a4a);--paper:light-dark(#fff,#1f0612);--ink:light-dark(#2b0718,#ffeaf2);--soft:light-dark(#ffe6ee,#3d0e27);--line:light-dark(#e8c3d0,#5b2340);--dim:light-dark(#7a4a5d,#cf9fb4);--sun:#ffc935;--dark:#2b0718;--bubble:light-dark(#fff,#fff3f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.4vw,56px)}h2{font-size:32px}h3{font-size:18px;font-weight:700;line-height:1.25;margin:28px 0 6px}
+p{margin:0 0 10px;max-width:62ch}.lead{margin-top:8px;color:var(--dim)}.fine{font-size:15px;color:var(--dim)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:10px;background:transparent;font-weight:650;line-height:1.2;cursor:pointer}
+button:hover{background:var(--soft)}button:disabled{opacity:.45;cursor:default}
+.solid{background:var(--ink);color:var(--paper)}.solid:hover{background:var(--ink);opacity:.86}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--dark)}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(400px,1fr);height:100vh;height:100dvh}
+.stage{position:relative;overflow:hidden;color:var(--dark);background:repeating-conic-gradient(from 0deg at 34% 58%,var(--stage) 0 7.5deg,var(--ray) 7.5deg 15deg)}
+:root[data-theme=dark] .stage header,:root[data-theme=dark] .knobs{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stage header,:root:not([data-theme=light]) .knobs{color:var(--ink)}}
+#bird{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.stage header{position:absolute;left:28px;top:24px;right:28px;pointer-events:none}.stage header p{margin:6px 0 0;font-weight:600}
+.talk{position:absolute;right:28px;top:118px;width:min(44%,400px);max-height:calc(100% - 210px);display:flex;flex-direction:column}
+#says,#hatch{position:relative;background:var(--bubble);border:4px solid var(--dark);border-radius:22px;padding:18px 20px;overflow:visible}
+#says::before,#hatch::before{content:"";position:absolute;left:-30px;top:var(--tail,150px);border:15px solid transparent;border-right-color:var(--dark);border-left-width:15px}
+#hatch{--tail:44px}#hatch p{font-size:21px;line-height:1.3;font-weight:600}
+#speech{font-size:25px;line-height:1.32;font-weight:600;min-height:5.3em;margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:none}
+#speech span{cursor:pointer;border-radius:4px}#speech span:hover{background:#ffe08a}#speech .pre{color:#8d5a6e}#speech .cp{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:#f58cab}
+#speech .sel{background:var(--dark)!important;color:#fff;text-decoration:none}
+#says .row{display:flex;flex-wrap:wrap;gap:7px}#says .row button{padding:8px 11px;font-size:16px}#says button,#hatch button{border-color:var(--dark);color:var(--dark)}#says button:hover{background:#ffe6ee}
+#says .good{background:var(--sun)}#says .good:hover{background:#ffd75f}#hatch .big{background:var(--sun);font-size:19px;padding:10px 22px}
+#reply{font-size:15px;font-weight:600;min-height:1.5em;margin:8px 0 0}
+#odds{border-top:2px solid #f0cbd7;margin-top:6px;padding-top:8px;font-size:15px;min-height:178px}#odds p{margin:0 0 4px;font-weight:650}
+.odd{display:grid;grid-template-columns:62px 1fr 44px;gap:8px;align-items:center;height:22px}.odd b{text-align:right;font-weight:700}.odd i{display:block;height:12px;border-radius:0 4px 4px 0;background:#e9a5ba;min-width:2px}.odd.on i{background:var(--dark)}.odd span{font-variant-numeric:tabular-nums}
+.knobs{position:absolute;left:28px;right:28px;bottom:16px;display:flex;align-items:center;gap:14px;font-weight:650}.knobs input{flex:0 1 240px}.knobs button{margin-left:auto;border-color:currentColor;color:inherit}.knobs button:hover{background:rgba(255,255,255,.25)}
+input[type=range]{appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:currentColor}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--sun);border:3px solid var(--dark)}input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--sun);border:3px solid var(--dark)}
+output{font-variant-numeric:tabular-nums;font-weight:700;margin-left:4px}
+.side{display:flex;flex-direction:column;overflow:hidden;border-left:4px solid var(--dark)}
+#next{margin:0;max-width:none;background:var(--sun);color:var(--dark);padding:12px 24px;font-weight:650;line-height:1.3;min-height:48px}
+.tabs{display:flex;overflow-x:auto;border-bottom:2px solid var(--line);padding:0 14px;flex:none}.tabs button{border:0;border-radius:0;padding:12px 10px;min-height:48px;border-bottom:4px solid transparent;margin-bottom:-2px;color:var(--dim);flex:none}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.panel{flex:1;overflow-y:auto;padding:22px 24px 28px}
+#dishes{display:grid;gap:8px;margin:14px 0}
+.dish{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);padding:7px 14px 7px 9px;width:100%}.dish svg{width:44px;height:44px;display:block}.dish b{display:block;font-weight:700}.dish small{font-size:15px;font-weight:450;color:var(--dim)}.dish em{font-style:normal;font-size:15px}.dish[aria-pressed=true]{background:var(--soft);border-color:var(--ink)}
+details{margin:4px 0 14px}summary{cursor:pointer;font-weight:650;padding:10px 0;min-height:44px}label{display:block;font-weight:600;margin:12px 0 4px}
+textarea,input[type=text]{width:100%;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:var(--paper);min-height:46px}textarea{margin-bottom:8px;resize:vertical}
+fieldset{border:0;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap}legend{font-weight:600;padding:0 0 4px}fieldset button{border-radius:0;border-width:2px 1px;padding:8px 13px}fieldset button:first-of-type{border-left-width:2px;border-radius:10px 0 0 10px}fieldset button:last-of-type{border-right-width:2px;border-radius:0 10px 10px 0}fieldset button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.pair{display:flex;flex-wrap:wrap;gap:4px 24px}
+.chart{position:relative;margin:6px 0 4px;min-height:60px}.chart svg{display:block;width:100%;touch-action:pan-y}.chart text{fill:var(--dim);font-size:14px}.chart .name{fill:var(--ink);font-weight:650}.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--paper);font-size:14px;line-height:1.35;border-radius:8px;padding:6px 10px;white-space:pre}
+#growBox{display:flex;gap:16px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:14px;padding:14px 18px;margin-top:20px}#growBox h3{margin:0 0 2px}#growBox p{margin:0;font-size:16px}#growBox button{flex:none}
+.join,#ask{display:grid;grid-template-columns:1fr auto;gap:8px;margin:6px 0 4px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chips button{font-weight:550}.chips button[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.tick{display:flex;align-items:center;gap:10px;min-height:44px}.tick input{width:22px;height:22px;accent-color:var(--ink)}
+.stat{margin-top:18px;font-size:18px}.stat b{font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:46px;line-height:1;margin-right:6px}
+.quote{font-size:19px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.quote mark,.snip mark{background:var(--sun);color:var(--dark);border-radius:3px}
+#featherBox{background:var(--soft);border-radius:14px;padding:16px 18px;margin:12px 0}#featherBox h3{margin:0 0 6px}.snip{font-size:18px;font-weight:600;white-space:pre-wrap;margin:0 0 2px}
+.taste{display:flex;gap:2px;height:16px;margin:10px 0 4px}.taste i{display:block;border-radius:2px}.key{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px;margin-bottom:12px}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+table{border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:5px 22px 5px 0;border-bottom:1px solid var(--line)}th{font-weight:650}
+#pages{list-style:none;margin:16px 0;padding:0}#pages li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:2px solid var(--line)}#pages b{font-size:15px;font-weight:600;color:var(--dim)}#pages p{margin:0;font-weight:600;overflow-wrap:anywhere}
+.card{padding:14px 0;border-bottom:2px solid var(--line)}.card h3{margin:0 0 4px}.card p{margin:0}.card.shut{color:var(--dim)}
+#note{flex:none;background:var(--dark);color:#fff0f5;padding:14px 24px 16px;position:relative;max-height:36%;overflow-y:auto}#note h3{margin:0 48px 4px 0;font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:21px;color:var(--sun)}#note p{margin:0;font-size:16px;line-height:1.42}#note button{position:absolute;right:12px;top:8px;border:0;color:#fff;padding:6px 12px;background:transparent;font-size:15px}
+@media(max-width:1020px){main{display:block;height:auto}.stage{height:min(860px,118vw + 260px);min-height:640px}.side{border:0;border-top:4px solid var(--dark);overflow:visible}.panel{overflow:visible}#next{position:sticky;top:0;z-index:3}#note{position:sticky;bottom:0;max-height:none}}
+@media(max-width:640px){.stage{height:auto;min-height:0;display:flex;flex-direction:column;padding-bottom:calc(100vw * .98 + 60px);background:repeating-conic-gradient(from 0deg at 50% 78%,var(--stage) 0 7.5deg,var(--ray) 7.5deg 15deg)}#bird{top:auto;bottom:62px;height:calc(100vw * .98)}.stage header,.talk{position:relative;inset:auto;width:auto;max-height:none}.stage header{padding:18px 16px 12px}.talk{margin:0 16px}#says::before,#hatch::before{left:58%;top:100%;border:15px solid transparent;border-top-color:var(--dark)}.knobs{left:16px;right:16px;bottom:8px;gap:8px}#odds{min-height:0}.panel{padding:20px 16px 26px}#next{padding:12px 16px}.tabs{padding:0 6px}#growBox{flex-direction:column;align-items:flex-start}#speech{font-size:22px;min-height:4em}#note{padding:12px 16px 14px}}
+@media(prefers-reduced-motion:no-preference){.odd i{transition:width .08s linear}}
+</style>
+<meta name="description" content="A pet parrot whose brain is a real language model. Feed her text and watch her learn to talk, live in your browser.">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://manishpatil55.github.io/polly/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Polly Nomial">
+<meta property="og:description" content="A pet parrot whose brain is a real language model. Feed her text and watch her learn to talk, live in your browser.">
+<meta property="og:url" content="https://manishpatil55.github.io/polly/">
+<meta property="og:image" content="https://manishpatil55.github.io/polly/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Polly, a parrot with blue and purple feathers, on her perch. She says: day 78. rain again. we landed on an island of spoons. the crew is happy.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.maker { position: absolute; z-index: 2; top: 24px; right: 28px; padding: 10px 0; color: var(--ink); font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+@media (max-width: 640px) { .maker { position: static; align-self: flex-start; margin: 0 16px 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="Polly on her perch">
+    <canvas id="bird" role="img" aria-label="Polly the parrot. Each feather is one neuron in her brain."></canvas>
+    <header><h1>Polly Nomial</h1><p id="vitals">A language model that hasn’t hatched yet.</p></header>
+    <a class="maker" href="/">Made by Manish Patil</a>
+    <div class="talk">
+      <div id="hatch"><p>Inside this egg is a real language model. It knows nothing at all.</p><button id="tap" class="big">Tap the egg</button></div>
+      <div id="says" hidden>
+        <p id="speech"></p>
+        <div class="row"><button id="treat" class="good">Give a treat</button><button id="no">Say no</button><button id="again">Next line</button></div>
+        <p id="reply" role="status"></p>
+        <div id="odds" aria-live="off"></div>
+      </div>
+    </div>
+    <div class="knobs" id="knobs" hidden>
+      <label for="heat">Excitement <output id="heatOut" for="heat">0.6</output></label><input id="heat" type="range" min="0" max="2" step="0.05" value="0.6">
+      <button id="sound" aria-pressed="false">Sound off</button>
+    </div>
+  </section>
+  <section class="side" aria-label="Care and training">
+    <p id="next"></p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="feed" class="panel" role="tabpanel">
+      <h2>What’s in her bowl?</h2>
+      <p class="lead">Food is text. While she eats, she guesses every next letter and learns from each mistake.</p>
+      <div id="dishes"></div>
+      <details id="ownBox"><summary>Cook your own dish</summary>
+        <label for="own">Paste anything: a poem, your notes, a chat. It never leaves this computer.</label>
+        <textarea id="own" rows="4" placeholder="my cat believes she owns the moon and nobody has told her otherwise."></textarea>
+        <button id="cook">Put it in her bowl</button> <span id="cookNote" role="status"></span></details>
+      <div class="pair"><fieldset id="bites"><legend>Bite size</legend></fieldset><fieldset id="paces"><legend>Speed</legend></fieldset></div>
+      <h3>How many letters is she torn between?</h3>
+      <p class="lead">Measured on food she has never tasted. Lower is better: 48 is pure guessing, 1 is certain.<span id="ownTest" hidden> Your own dish is tested on the same text she ate, unless it’s longer than 3,000 letters.</span></p>
+      <div class="chart" id="chart"></div>
+      <div id="growBox"><div><h3 id="growTitle"></h3><p id="growText"></p></div><button id="grow"></button></div>
+    </div>
+    <div id="talk" class="panel" role="tabpanel" hidden>
+      <h2>Talk to her</h2>
+      <p class="lead" id="talkLead"></p>
+      <form id="ask"><label for="line" class="hide">Your words</label><input id="line" type="text" maxlength="46" autocomplete="off" placeholder="what does a cow say?"><button class="solid">Ask</button></form>
+      <fieldset id="modes"><legend>What should she do with it?</legend></fieldset>
+      <h3>Things to try</h3><div class="chips" id="tries"></div>
+      <h3>Reading her mind</h3>
+      <p>Tap any letter she has said. The bars show the odds she gave each letter at that moment, and the yellow marks show which earlier letters she looked back at.</p>
+      <p>An underline means that stretch is copied word for word from her food. Everything else, she made up.</p>
+    </div>
+    <div id="school" class="panel" role="tabpanel" hidden>
+      <h2>Word school</h2>
+      <p class="lead">Pick something for her to say. She babbles 12 lines at a time, and whatever earned the prize becomes more likely.</p>
+      <label for="prize">She earns a prize each time she says</label>
+      <div class="join"><input id="prize" type="text" maxlength="12" value="moon" autocomplete="off"><button id="lesson" class="solid">Start school</button></div>
+      <label for="leash">Leash <output id="leashOut" for="leash">none</output></label><input id="leash" type="range" min="0" max="1" step="0.05" value="0">
+      <p class="fine">The leash pulls her back toward how she used to talk. Without one, she’ll do anything for a prize.</p>
+      <label class="tick"><input type="checkbox" id="partial"> Give part marks for getting close</label>
+      <div id="report" hidden><p class="stat"><b id="perLine">0</b> <span id="perLineText"></span></p><div class="chart" id="marks"></div>
+        <p class="fine" id="driftText"></p><h3>Her best line this round</h3><p class="quote" id="best"></p></div>
+    </div>
+    <div id="brain" class="panel" role="tabpanel" hidden>
+      <h2>Under her feathers</h2>
+      <p class="lead" id="brainLead"></p>
+      <div id="featherBox"></div>
+      <h3>Pluck and see</h3>
+      <div class="chips" id="ops"></div><div id="result" role="status"></div>
+      <h3>Her crest</h3><p>Each crest feather is an attention head: a small part that decides which earlier letters to look at. It stands up when it looks far back. Switch one off and listen.</p>
+      <div class="chips" id="crest"></div>
+    </div>
+    <div id="diary" class="panel" role="tabpanel" hidden>
+      <h2>Her diary</h2><p class="lead">What she said at each age. You can bring back any earlier Polly, for example after school goes wrong.</p>
+      <ol id="pages"></ol><h3>Start over</h3><p>A new egg has a different random brain. This one will be gone.</p><button id="newEgg">Get a new egg</button>
+    </div>
+    <div id="notes" class="panel" role="tabpanel" hidden><h2>Field notes</h2><p class="lead" id="notesLead"></p><div id="allNotes"></div></div>
+    <aside id="note" hidden aria-live="polite"></aside>
+  </section>
+</main>
+<script type="text/plain" id="brainCode">// ---- kernel.js ----
+// The one hot loop in the whole project: C += A x B.
+// A tiny assembler writes the WebAssembly by hand, so there is no compiler and nothing to download.
+// If WebAssembly SIMD is unavailable, the same call runs in plain JavaScript.
+
+const uleb = n => { const o = []; do { let b = n & 127; n >>>= 7; if (n) b |= 128; o.push(b); } while (n); return o; };
+const sleb = n => { const o = []; for (;;) { const b = n & 127; n >>= 7; if ((n === 0 && !(b & 64)) || (n === -1 && (b & 64))) { o.push(b); return o; } o.push(b | 128); } };
+const vec = items => [...uleb(items.length), ...items.flat()];
+const section = (id, body) => [id, ...uleb(body.length), ...body];
+
+const get = i => [0x20, ...uleb(i)], set = i => [0x21, ...uleb(i)], num = n => [0x41, ...sleb(n)];
+const add = [0x6a], mul = [0x6c], sub = [0x6b], geS = [0x4e];
+const simd = op => [0xfd, ...uleb(op)];
+const vload = off => [...simd(0x00), 4 >> 1, ...uleb(off)], vsplat = [...simd(0x09), 2, 0];
+const vstore = off => [...simd(0x0b), 4 >> 1, ...uleb(off)];
+const vzero = [...simd(0x0c), ...new Array(16).fill(0)];
+const vadd = simd(0xe4), vmul = simd(0xe6), vmadd = simd(0x105);
+const fload = [0x2a, 2, 0], fstore = [0x38, 2, 0], fmul = [0x94], fadd = [0x92], fzero = [0x43, 0, 0, 0, 0];
+const f32c = x => [0x43, ...new Uint8Array(new Float32Array([x]).buffer)];
+const inc = (i, amount) => [...get(i), ...amount, ...add, ...set(i)];
+// while (counter >= least) { body }
+const whileGe = (counter, least, body) =>
+  [0x02, 0x40, 0x03, 0x40, ...get(counter), ...num(least), 0x48, 0x0d, 1, ...body, 0x0c, 0, 0x0b, 0x0b];
+
+function assemble(relaxed) {
+  // parameters
+  const M = 0, N = 1, K = 2, A = 3, RSA = 4, CSA = 5, B = 6, LDB = 7, C = 8, LDC = 9;
+  // i32 locals, then f32, then v128
+  const mm = 10, nn = 11, kk = 12, pb = 13, pc = 14, bj = 15, cj = 16, a0 = 17;            // a0..a3 = 17..20
+  const fs = 21, vs = 25;                                                                    // 4 f32, then v128s
+  const acc = (r, v) => vs + r * 4 + v, bv = v => vs + 16 + v, sp = vs + 20;
+  const setupA = R => { const o = []; for (let r = 0; r < R; r++) o.push(...get(A), ...num(r), ...get(RSA), ...mul, ...add, ...set(a0 + r)); return o; };
+  const step = R => { const o = []; for (let r = 0; r < R; r++) o.push(...inc(a0 + r, get(CSA))); return [...o, ...inc(pb, get(LDB)), ...get(kk), ...num(1), ...sub, ...set(kk)]; };
+  const begin = R => [...setupA(R), ...get(bj), ...set(pb), ...get(K), ...set(kk)];
+
+  const wide = (R, V) => {                       // R rows x 4V columns
+    const o = [...begin(R)];
+    for (let r = 0; r < R; r++) for (let v = 0; v < V; v++) o.push(...vzero, ...set(acc(r, v)));
+    const body = [];
+    for (let v = 0; v < V; v++) body.push(...get(pb), ...vload(16 * v), ...set(bv(v)));
+    for (let r = 0; r < R; r++) {
+      body.push(...get(a0 + r), ...vsplat, ...set(sp));
+      for (let v = 0; v < V; v++) body.push(...(relaxed
+        ? [...get(sp), ...get(bv(v)), ...get(acc(r, v)), ...vmadd]
+        : [...get(sp), ...get(bv(v)), ...vmul, ...get(acc(r, v)), ...vadd]), ...set(acc(r, v)));
+    }
+    o.push(...whileGe(kk, 1, [...body, ...step(R)]), ...get(cj), ...set(pc));
+    for (let r = 0; r < R; r++) {
+      for (let v = 0; v < V; v++) o.push(...get(pc), ...get(pc), ...vload(16 * v), ...get(acc(r, v)), ...vadd, ...vstore(16 * v));
+      o.push(...inc(pc, get(LDC)));
+    }
+    return o;
+  };
+  const single = R => {                          // R rows x 1 column
+    const o = [...begin(R)];
+    for (let r = 0; r < R; r++) o.push(...fzero, ...set(fs + r));
+    const body = [];
+    for (let r = 0; r < R; r++) body.push(...get(a0 + r), ...fload, ...get(pb), ...fload, ...fmul, ...get(fs + r), ...fadd, ...set(fs + r));
+    o.push(...whileGe(kk, 1, [...body, ...step(R)]), ...get(cj), ...set(pc));
+    for (let r = 0; r < R; r++) o.push(...get(pc), ...get(pc), ...fload, ...get(fs + r), ...fadd, ...fstore, ...inc(pc, get(LDC)));
+    return o;
+  };
+  const columns = (width, body) => whileGe(nn, width, [...body, ...inc(bj, num(4 * width)), ...inc(cj, num(4 * width)), ...get(nn), ...num(width), ...sub, ...set(nn)]);
+  const rows = R => whileGe(mm, R, [
+    ...get(N), ...set(nn), ...get(B), ...set(bj), ...get(C), ...set(cj),
+    ...columns(16, wide(R, 4)), ...columns(4, wide(R, 1)), ...columns(1, single(R)),
+    ...inc(A, [...get(RSA), ...num(R), ...mul]), ...inc(C, [...get(LDC), ...num(R), ...mul]),
+    ...get(mm), ...num(R), ...sub, ...set(mm)]);
+
+  const code = [...get(M), ...set(mm), ...rows(4), ...rows(1), 0x0b];
+  const locals = vec([[...uleb(11), 0x7f], [...uleb(4), 0x7d], [...uleb(21), 0x7b]]);
+  const func = [...locals, ...code];
+
+  // softmax(scores, out, n, scale): one row, n a multiple of 4. exp() is 2^whole x a short polynomial.
+  const f32 = x => [...new Uint8Array(new Float32Array([x]).buffer)], all = x => [...simd(0x0c), ...f32(x), ...f32(x), ...f32(x), ...f32(x)];
+  const lane = i => [...simd(0x1f), i], splat = simd(0x13), vsub = simd(0xe5), vmax = simd(0xe9), nearest = simd(0x6a);
+  const sum4 = v => [...get(v), ...lane(0), ...get(v), ...lane(1), ...fadd, ...get(v), ...lane(2), ...fadd, ...get(v), ...lane(3), ...fadd];
+  const each = body => [...get(2), ...set(4), ...get(0), ...set(5), ...get(1), ...set(6),
+    ...whileGe(4, 4, [...body, ...inc(5, num(16)), ...inc(6, num(16)), ...get(4), ...num(4), ...sub, ...set(4)])];
+  // params 0..3, i32 locals 4 5 6, v128 locals 7 (top/total) 8 (x) 9 (whole) 10 (scale) 11 (poly)
+  const poly = [1 / 120, 1 / 24, 1 / 6, .5, 1, 1];
+  const soft = [...vec([[3, 0x7f], [5, 0x7b]]), ...get(3), ...splat, ...set(10), ...all(-1e30), ...set(7),
+    ...each([...get(7), ...get(5), ...vload(0), ...vmax, ...set(7)]),
+    ...get(7), ...lane(0), ...get(7), ...lane(1), 0x97, ...get(7), ...lane(2), 0x97, ...get(7), ...lane(3), 0x97, ...splat, ...set(11),
+    ...vzero, ...set(7),
+    ...each([...get(5), ...vload(0), ...get(11), ...vsub, ...get(10), ...vmul, ...all(-86), ...vmax, ...set(8),
+      ...get(8), ...all(Math.LOG2E), ...vmul, ...nearest, ...set(9), ...get(8), ...get(9), ...all(Math.LN2), ...vmul, ...vsub, ...set(8),
+      ...poly.slice(1).reduce((o, c) => [...o, ...get(8), ...vmul, ...all(c), ...vadd], all(poly[0])),
+      ...get(9), ...simd(0xf8), ...num(127), ...simd(0x11), ...simd(0xae), ...num(23), ...simd(0xab), ...vmul, ...set(8),
+      ...get(6), ...get(8), ...vstore(0), ...get(7), ...get(8), ...vadd, ...set(7)]),
+    ...f32c(1), ...sum4(7), 0x95, ...splat, ...set(7),
+    ...each([...get(6), ...get(6), ...vload(0), ...get(7), ...vmul, ...vstore(0)]), 0x0b];
+  // softback(grad, out, n, scale): grad = (grad - sum(grad x out)) x out x scale
+  const back = [...vec([[3, 0x7f], [5, 0x7b]]), ...get(3), ...splat, ...set(10), ...vzero, ...set(7),
+    ...each([...get(7), ...get(5), ...vload(0), ...get(6), ...vload(0), ...vmul, ...vadd, ...set(7)]), ...sum4(7), ...splat, ...set(7),
+    ...each([...get(5), ...get(5), ...vload(0), ...get(7), ...vsub, ...get(6), ...vload(0), ...vmul, ...get(10), ...vmul, ...vstore(0)]), 0x0b];
+  return new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0,
+    ...section(1, vec([[0x60, ...vec(new Array(10).fill([0x7f])), 0], [0x60, 4, 0x7f, 0x7f, 0x7f, 0x7d, 0]])),
+    ...section(2, vec([[1, 101, 1, 109, 2, 0, 1]])),            // import "e" "m" memory
+    ...section(3, vec([[0], [1], [1]])),
+    ...section(7, vec([[1, 103, 0, 0], [1, 115, 0, 1], [1, 98, 0, 2]])), // exports: g (multiply), s (softmax), b (its backward)
+    ...section(10, vec([func, soft, back].map(f => [...uleb(f.length), ...f])))]);
+}
+
+function plainSoft(buffer) {
+  const f = new Float32Array(buffer);
+  return {
+    s(S, O, n, k) { S >>= 2; O >>= 2; let top = -1e30, z = 0; for (let i = 0; i < n; i++) if (f[S + i] > top) top = f[S + i]; for (let i = 0; i < n; i++) z += f[O + i] = Math.exp((f[S + i] - top) * k); for (let i = 0; i < n; i++) f[O + i] /= z; },
+    b(S, O, n, k) { S >>= 2; O >>= 2; let s = 0; for (let i = 0; i < n; i++) s += f[S + i] * f[O + i]; for (let i = 0; i < n; i++) f[S + i] = (f[S + i] - s) * f[O + i] * k; },
+  };
+}
+function plainGemm(buffer) {
+  const f = new Float32Array(buffer);
+  return (m, n, k, A, rsa, csa, B, ldb, C, ldc) => {
+    A >>= 2; rsa >>= 2; csa >>= 2; B >>= 2; ldb >>= 2; C >>= 2; ldc >>= 2;
+    for (let i = 0; i < m; i++) for (let p = 0; p < k; p++) {
+      const a = f[A + i * rsa + p * csa]; if (a === 0) continue;
+      const b = B + p * ldb, c = C + i * ldc;
+      for (let j = 0; j < n; j++) f[c + j] += a * f[b + j];
+    }
+  };
+}
+
+// A block of memory plus the multiply that works inside it. mode: 'relaxed' | 'simd' | 'plain' (tests force each).
+function makeHeap(bytes, mode) {
+  const pages = Math.ceil(bytes / 65536) + 1;
+  let buffer, gemm, soft, kind = 'plain';
+  for (const m of mode ? [mode] : ['relaxed', 'simd']) {
+    if (m === 'plain') break;
+    try {
+      const memory = new WebAssembly.Memory({ initial: pages });
+      soft = new WebAssembly.Instance(new WebAssembly.Module(assemble(m === 'relaxed')), { e: { m: memory } }).exports; gemm = soft.g;
+      buffer = memory.buffer; kind = m; break;
+    } catch { gemm = null; }
+  }
+  if (!gemm) { buffer = new ArrayBuffer(pages * 65536); gemm = plainGemm(buffer); soft = plainSoft(buffer); }
+  let top = 16;
+  return {
+    gemm, softmax: soft.s, softback: soft.b, kind, buffer,
+    f32(n) {
+      if (top + n * 4 > buffer.byteLength) throw new Error('heap full');
+      const a = new Float32Array(buffer, top, n); top = (top + n * 4 + 15) & ~15; return a;
+    },
+  };
+}
+
+// ---- model.js ----
+// Polly's brain: a small GPT (letters in, next-letter guesses out) with its own backpropagation.
+
+const LETTERS = '\n !"\',-./0123456789:?abcdefghijklmnopqrstuvwxyz&'; // 48 symbols
+const V = LETTERS.length;
+const CODE = new Map([...LETTERS].map((c, i) => [c, i]));
+const encode = s => Uint8Array.from([...s].map(c => CODE.get(c) ?? 1));
+const decode = ids => Array.from(ids, i => LETTERS[i]).join('');
+// Any text, reduced to the letters she knows.
+const clean = s => s.normalize('NFKD').toLowerCase()
+  .replace(/[\u2018\u2019\u201b`]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, ' - ').replace(/\u2026/g, '...')
+  .replace(/\r\n?/g, '\n').replace(/\t/g, ' ').replace(/[^\n !"',\-./0-9:?a-z&]/g, '').replace(/ {2,}/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n');
+
+function rng(seed = 1) {               // small repeatable random source
+  let a = seed >>> 0;
+  const r = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  r.normal = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+  return r;
+}
+
+const SHAPE = { D: 64, H: 4, F: 96, T: 64 };   // width, attention heads, neurons per layer, memory in letters
+const EPS = 1e-5;
+
+const layout = ({ D, F, T }, L) => {
+  const s = [['tok', V * D], ['pos', T * D]];
+  for (let l = 0; l < L; l++) s.push([`g1.${l}`, D], [`qkv.${l}`, D * 3 * D], [`wo.${l}`, D * D], [`g2.${l}`, D], [`w1.${l}`, D * F], [`b1.${l}`, F], [`w2.${l}`, F * D]);
+  s.push(['gf', D], ['head', D * V]);
+  return s;
+};
+
+class Model {
+  constructor({ L = 1, B = 12, seed = 1, shape = SHAPE, mode } = {}) {
+    const { D, H, F, T } = Object.assign(this, shape, { L, B, shape });
+    if (T % 4) throw new Error('memory length must be a multiple of 4');
+    const parts = layout(shape, L), P = parts.reduce((a, [, n]) => a + n, 0), N = B * T;
+    this.count = P;
+    const floats = 2 * P + N * (4 * D + V * 2) + L * (N * (12 * D + 2 * F + 4) + B * H * T * T) + T * T * 2 + Math.max(D, T) * Math.max(3 * D, F, V, T) * 5 + 3 * D * D;
+    const h = this.heap = makeHeap(floats * 4 + 65536, mode);
+    this.w = h.f32(P); this.g = h.f32(P);
+    this.p = {}; this.d = {}; let o = 0;
+    for (const [name, n] of parts) { this.p[name] = this.w.subarray(o, o + n); this.d[name] = this.g.subarray(o, o + n); o += n; }
+    this.m = new Float32Array(P); this.v = new Float32Array(P); this.t = 0;
+    const r = rng(seed), fill = (a, s) => { for (let i = 0; i < a.length; i++) a[i] = r.normal() * s; };
+    fill(this.p.tok, .08); fill(this.p.pos, .04); fill(this.p.head, .02); this.p.gf.fill(1);
+    for (let l = 0; l < L; l++) {
+      this.p[`g1.${l}`].fill(1); this.p[`g2.${l}`].fill(1);
+      fill(this.p[`qkv.${l}`], 1 / Math.sqrt(D)); fill(this.p[`wo.${l}`], .3 / Math.sqrt(D));
+      fill(this.p[`w1.${l}`], 1 / Math.sqrt(D)); fill(this.p[`w2.${l}`], .3 / Math.sqrt(F));
+    }
+    this.neuronOn = Array.from({ length: L }, () => new Float32Array(F).fill(1));
+    this.headOn = Array.from({ length: L }, () => new Float32Array(H).fill(1));
+    // working space for one batch
+    this.x = h.f32(N * D); this.dx = h.f32(N * D); this.dn = h.f32(N * D); this.logits = h.f32(N * V); this.dl = h.f32(N * V);
+    this.xf = h.f32(N * D); this.rf = new Float32Array(N);
+    this.c = Array.from({ length: L }, () => ({
+      n1: h.f32(N * D), r1: h.f32(N), qkv: h.f32(N * 3 * D), dqkv: h.f32(N * 3 * D), att: h.f32(B * H * T * T), y: h.f32(N * D), dy: h.f32(N * D),
+      n2: h.f32(N * D), r2: h.f32(N), hid: h.f32(N * F), dhid: h.f32(N * F),
+    }));
+    const big = D * Math.max(3 * D, F), q = Math.min(D, F) ** 2; this.mu = { a: h.f32(big), b: h.f32(big), t: h.f32(big), q: h.f32(q), p: h.f32(q), z: h.f32(q) };
+    this.matrices = []; o = 0; for (const [name, n] of parts) { const r = /^qkv|^wo|^w1/.test(name) ? D : /^w2/.test(name) ? F : 0; if (r) this.matrices.push({ name, o, r, c: n / r }); o += n; }
+    this.s1 = h.f32(T * T); this.s2 = h.f32(Math.max(T, D) * Math.max(3 * D, F, V, T));
+  }
+
+  // Y(N x o) += X(N x i) . W(i x o)
+  lin(N, X, W, Y, i, o) { this.heap.gemm(N, o, i, X.byteOffset, i * 4, 4, W.byteOffset, o * 4, Y.byteOffset, o * 4); }
+  linBack(N, X, W, dY, dX, dW, i, o) {
+    const g = this.heap.gemm;
+    g(i, o, N, X.byteOffset, 4, i * 4, dY.byteOffset, o * 4, dW.byteOffset, o * 4);
+    if (!dX) return;
+    const t = this.s2; for (let a = 0; a < i; a++) for (let b = 0; b < o; b++) t[b * i + a] = W[a * o + b];
+    g(N, i, o, dY.byteOffset, o * 4, 4, t.byteOffset, i * 4, dX.byteOffset, i * 4);
+  }
+  norm(N, x, gain, y, rms) {
+    const D = this.D;
+    for (let n = 0; n < N; n++) {
+      let s = 0; const o = n * D; for (let i = 0; i < D; i++) s += x[o + i] * x[o + i];
+      const r = rms[n] = Math.sqrt(s / D + EPS); for (let i = 0; i < D; i++) y[o + i] = x[o + i] / r * gain[i];
+    }
+  }
+  normBack(N, x, gain, dy, rms, dgain, dx) {      // adds into dx
+    const D = this.D;
+    for (let n = 0; n < N; n++) {
+      const o = n * D, r = rms[n]; let s = 0;
+      for (let i = 0; i < D; i++) { const u = x[o + i] / r, a = dy[o + i]; dgain[i] += a * u; s += a * gain[i] * u; }
+      s /= D; for (let i = 0; i < D; i++) dx[o + i] += (dy[o + i] * gain[i] - s * x[o + i] / r) / r;
+    }
+  }
+
+  // ids: B x T letters. Leaves next-letter scores in this.logits.
+  forward(ids) {
+    const { B, T, D, H, F, L, p, x } = this, N = B * T, dh = D / H, gemm = this.heap.gemm, scale = 1 / Math.sqrt(dh), S = this.s1, K = this.s2, soft = this.heap.softmax, sp = S.byteOffset;
+    this.ids = ids; this.nB = B; this.nT = T;
+    for (let n = 0; n < N; n++) { const a = ids[n] * D, b = (n % T) * D; for (let i = 0; i < D; i++) x[n * D + i] = p.tok[a + i] + p.pos[b + i]; }
+    for (let l = 0; l < L; l++) {
+      const c = this.c[l];
+      if (!c.x1) { c.x1 = new Float32Array(this.B * this.T * D); c.x2 = new Float32Array(this.B * this.T * D); }
+      c.x1.set(x.subarray(0, N * D));
+      this.norm(N, x, p[`g1.${l}`], c.n1, c.r1);
+      c.qkv.fill(0, 0, N * 3 * D); this.lin(N, c.n1, p[`qkv.${l}`], c.qkv, D, 3 * D);
+      c.y.fill(0, 0, N * D);
+      for (let b = 0; b < B; b++) for (let h = 0; h < H; h++) {
+        const row = b * T * 3 * D, q = row + h * dh, k = q + D, v = k + D, att = c.att.subarray((b * H + h) * T * T, (b * H + h + 1) * T * T);
+        for (let t = 0; t < T; t++) for (let i = 0; i < dh; i++) K[i * T + t] = c.qkv[k + t * 3 * D + i];
+        S.fill(0, 0, T * T);
+        gemm(T, T, dh, c.qkv.byteOffset + q * 4, 12 * D, 4, K.byteOffset, T * 4, S.byteOffset, T * 4);
+        for (let t = 0; t < T; t++) {
+          const o = t * T, n = (t & ~3) + 4; for (let u = t + 1; u < n; u++) S[o + u] = -1e9;   // no peeking at later letters
+          soft(sp + o * 4, att.byteOffset + o * 4, n, scale); for (let u = t + 1; u < n; u++) att[o + u] = 0;
+        }
+        if (this.headOn[l][h]) gemm(T, dh, T, att.byteOffset, T * 4, 4, c.qkv.byteOffset + v * 4, 12 * D, c.y.byteOffset + (b * T * D + h * dh) * 4, D * 4);
+      }
+      this.lin(N, c.y, p[`wo.${l}`], x, D, D);
+      c.x2.set(x.subarray(0, N * D));
+      this.norm(N, x, p[`g2.${l}`], c.n2, c.r2);
+      const b1 = p[`b1.${l}`], on = this.neuronOn[l], hid = c.hid;
+      for (let n = 0; n < N; n++) hid.set(b1, n * F);
+      this.lin(N, c.n2, p[`w1.${l}`], hid, D, F);
+      for (let n = 0, i = 0; n < N; n++) for (let f = 0; f < F; f++, i++) hid[i] = hid[i] > 0 ? hid[i] * on[f] : 0;
+      this.lin(N, hid, p[`w2.${l}`], x, F, D);
+    }
+    this.norm(N, x, p.gf, this.xf, this.rf);
+    this.logits.fill(0, 0, N * V); this.lin(N, this.xf, p.head, this.logits, D, V);
+    return this.logits;
+  }
+
+  // Turns scores into probabilities (in dl) and returns the average surprise, in nats.
+  // weight[n] scales each position; the gradient of the weighted surprise is left in dl.
+  surprise(targets, weight, keep) {
+    const N = this.nB * this.nT, { logits, dl } = this; let loss = 0, total = 0;
+    for (let n = 0; n < N; n++) {
+      const o = n * V, w = weight ? weight[n] : 1; let top = -1e9, z = 0;
+      for (let i = 0; i < V; i++) if (logits[o + i] > top) top = logits[o + i];
+      for (let i = 0; i < V; i++) z += dl[o + i] = Math.exp(logits[o + i] - top);
+      for (let i = 0; i < V; i++) dl[o + i] /= z;
+      if (keep) continue;
+      if (w) { loss -= Math.log(dl[o + targets[n]] + 1e-12) * w; total += Math.abs(w); }
+      for (let i = 0; i < V; i++) dl[o + i] *= w / N;
+      dl[o + targets[n]] -= w / N;
+    }
+    return loss / (total || 1);
+  }
+
+  // Backpropagation from dl. Adds into the gradients.
+  backward() {
+    const { D, H, F, L, p, d, dx, dn, nB: B, nT: T } = this, softback = this.heap.softback, N = B * T, dh = D / H, gemm = this.heap.gemm, scale = 1 / Math.sqrt(dh), S = this.s1, K = this.s2;
+    dn.fill(0, 0, N * D); this.linBack(N, this.xf, p.head, this.dl, dn, d.head, D, V);
+    dx.fill(0, 0, N * D); this.normBack(N, this.x, p.gf, dn, this.rf, d.gf, dx);
+    for (let l = L - 1; l >= 0; l--) {
+      const c = this.c[l], on = this.neuronOn[l];
+      c.dhid.fill(0, 0, N * F); this.linBack(N, c.hid, p[`w2.${l}`], dx, c.dhid, d[`w2.${l}`], F, D);
+      const db = d[`b1.${l}`];
+      for (let n = 0, i = 0; n < N; n++) for (let f = 0; f < F; f++, i++) if (c.hid[i] > 0) db[f] += c.dhid[i] *= on[f]; else c.dhid[i] = 0;
+      dn.fill(0, 0, N * D); this.linBack(N, c.n2, p[`w1.${l}`], c.dhid, dn, d[`w1.${l}`], D, F);
+      this.normBack(N, c.x2, p[`g2.${l}`], dn, c.r2, d[`g2.${l}`], dx);
+      c.dy.fill(0, 0, N * D); this.linBack(N, c.y, p[`wo.${l}`], dx, c.dy, d[`wo.${l}`], D, D);
+      c.dqkv.fill(0, 0, N * 3 * D);
+      for (let b = 0; b < B; b++) for (let h = 0; h < H; h++) {
+        if (!this.headOn[l][h]) continue;
+        const q = (b * T * 3 * D + h * dh), k = q + D, v = k + D, at = (b * H + h) * T * T, att = c.att, out = c.dy.byteOffset + (b * T * D + h * dh) * 4;
+        gemm(T, dh, T, att.byteOffset + at * 4, 4, T * 4, out, D * 4, c.dqkv.byteOffset + v * 4, 12 * D);
+        for (let t = 0; t < T; t++) for (let i = 0; i < dh; i++) K[i * T + t] = c.qkv[v + t * 3 * D + i];
+        S.fill(0, 0, T * T); gemm(T, T, dh, out, D * 4, 4, K.byteOffset, T * 4, S.byteOffset, T * 4);
+        for (let t = 0; t < T; t++) {
+          const o = t * T, n = (t & ~3) + 4; softback(S.byteOffset + o * 4, att.byteOffset + (at + o) * 4, n, scale); S.fill(0, o + n, o + T);
+        }
+        gemm(T, dh, T, S.byteOffset, T * 4, 4, c.qkv.byteOffset + k * 4, 12 * D, c.dqkv.byteOffset + q * 4, 12 * D);
+        gemm(T, dh, T, S.byteOffset, 4, T * 4, c.qkv.byteOffset + q * 4, 12 * D, c.dqkv.byteOffset + k * 4, 12 * D);
+      }
+      dn.fill(0, 0, N * D); this.linBack(N, c.n1, p[`qkv.${l}`], c.dqkv, dn, d[`qkv.${l}`], D, 3 * D);
+      this.normBack(N, c.x1, p[`g1.${l}`], dn, c.r1, d[`g1.${l}`], dx);
+    }
+    for (let n = 0; n < N; n++) { const a = this.ids[n] * D, b = (n % T) * D; for (let i = 0; i < D; i++) { const e = dx[n * D + i]; d.tok[a + i] += e; d.pos[b + i] += e; } }
+  }
+
+  // One learning step. Returns the size of the gradient before clipping.
+  // Tables, gains and the output layer use Adam. The big matrices inside each layer use Muon: the step is
+  // reshaped so every direction moves equally, which teaches a small transformer in far fewer steps.
+  update(lr, clip = 1, muon = 5, state = this) {
+    const { w, g } = this, { m, v } = state, b1 = .9, b2 = .98; let s = 0;
+    for (let i = 0; i < g.length; i++) s += g[i] * g[i];
+    const size = Math.sqrt(s); if (!Number.isFinite(size)) { g.fill(0); return size; }
+    const k = size > clip ? clip / size : 1; state.t++;
+    const c1 = 1 - b1 ** state.t, c2 = Math.sqrt(1 - b2 ** state.t), a = lr * c2 / c1;
+    const adam = (from, to) => { for (let i = from; i < to; i++) { const e = g[i] * k; m[i] += (1 - b1) * (e - m[i]); v[i] += (1 - b2) * (e * e - v[i]); w[i] -= a * m[i] / (Math.sqrt(v[i]) + 1e-8); } };
+    let from = 0;
+    if (muon) for (const { o, r, c } of this.matrices) { adam(from, o); this.straighten(o, r, c, lr * muon); from = o + r * c; }
+    adam(from, g.length);
+    g.fill(0); return size;
+  }
+
+  // Muon for the r x c matrix at offset o: momentum, then five rounds of Newton-Schulz to even out its directions.
+  straighten(o, r, c, lr) {
+    const { w, g, m, heap } = this, n = r * c, { a: X, b: Y, q: Q } = this.mu; let s = 0;
+    const wide = c >= r, R = wide ? r : c, C = wide ? c : r;             // always work with R <= C
+    for (let i = 0; i < n; i++) { m[o + i] = .95 * m[o + i] + g[o + i]; const e = g[o + i] + .95 * m[o + i]; s += e * e; X[wide ? i : (i % c) * r + (i / c | 0)] = e; g[o + i] = 0; }
+    s = 1 / (Math.sqrt(s) + 1e-9); for (let i = 0; i < n; i++) X[i] *= s;
+    for (let round = 0; round < 5; round++) {
+      Q.fill(0, 0, R * R); Y.fill(0, 0, n);
+      // Q = X Xt, done through a transposed copy; then Y = (3.4445 - 4.775 Q + 2.0315 Q Q) X
+      const Xt = this.mu.t; for (let i = 0; i < R; i++) for (let j = 0; j < C; j++) Xt[j * R + i] = X[i * C + j];
+      heap.gemm(R, R, C, X.byteOffset, C * 4, 4, Xt.byteOffset, R * 4, Q.byteOffset, R * 4);
+      const P = this.mu.p; for (let i = 0; i < R * R; i++) P[i] = -4.775 * Q[i];
+      const Z = this.mu.z; for (let i = 0; i < R * R; i++) Z[i] = 2.0315 * Q[i];
+      heap.gemm(R, R, R, Z.byteOffset, R * 4, 4, Q.byteOffset, R * 4, P.byteOffset, R * 4);
+      for (let i = 0; i < R; i++) P[i * R + i] += 3.4445;
+      heap.gemm(R, C, R, P.byteOffset, R * 4, 4, X.byteOffset, C * 4, Y.byteOffset, C * 4); X.set(Y.subarray(0, n));
+    }
+    const k = lr * Math.sqrt(Math.max(1, c / r)); for (let i = 0; i < n; i++) w[o + i] -= k * X[wide ? i : (i % c) * r + (i / c | 0)];
+  }
+
+  save() { return { L: this.L, t: this.t, w: this.w.slice(), m: this.m.slice(), v: this.v.slice(), neuronOn: this.neuronOn.map(a => a.slice()), headOn: this.headOn.map(a => a.slice()) }; }
+  load(s) {
+    if (s.L !== this.L || s.w.length !== this.count || !s.w.every(Number.isFinite)) throw new Error('that brain does not fit');
+    this.w.set(s.w); if (s.m) { this.m.set(s.m); this.v.set(s.v); } this.t = s.t; this.g.fill(0);
+    s.neuronOn?.forEach((a, l) => this.neuronOn[l].set(a)); s.headOn?.forEach((a, l) => this.headOn[l].set(a));
+  }
+
+  // A copy with one more layer that starts out doing nothing, so she says exactly what she said before.
+  grown(seed = 7) {
+    const big = new Model({ L: this.L + 1, B: this.B, seed, shape: this.shape, mode: this.heap.kind });
+    for (const [name] of layout(this.shape, this.L)) {
+      big.p[name].set(this.p[name]); const a = this.p[name].byteOffset / 4 - this.w.byteOffset / 4, b = big.p[name].byteOffset / 4 - big.w.byteOffset / 4;
+      big.m.set(this.m.subarray(a, a + this.p[name].length), b); big.v.set(this.v.subarray(a, a + this.p[name].length), b);
+    }
+    big.p[`wo.${this.L}`].fill(0); big.p[`w2.${this.L}`].fill(0); big.t = this.t;
+    this.neuronOn.forEach((a, l) => big.neuronOn[l].set(a)); this.headOn.forEach((a, l) => big.headOn[l].set(a));
+    return big;
+  }
+}
+
+// Speaks one letter at a time, remembering what it has already read. Runs B voices side by side.
+class Voice {
+  constructor(model, B = 1) {
+    const { D, F, T, L } = Object.assign(this, { model, B }).model;
+    const h = this.heap = makeHeap((model.count + L * B * T * 2 * D + B * (8 * D + F + V) + 4096) * 4, model.heap.kind);
+    this.w = h.f32(model.count); this.p = {}; let o = 0;
+    for (const [name, n] of layout(model.shape, L)) { this.p[name] = this.w.subarray(o, o + n); o += n; }
+    this.x = h.f32(B * D); this.n = h.f32(B * D); this.qkv = h.f32(B * 3 * D); this.y = h.f32(B * D); this.hid = h.f32(B * F); this.logits = h.f32(B * V);
+    this.kv = Array.from({ length: L }, () => h.f32(B * T * 2 * D));
+    this.r = new Float32Array(B); this.at = 0;
+    this.acts = Array.from({ length: L }, () => new Float32Array(F)); this.looks = Array.from({ length: L }, () => Array.from({ length: model.H }, () => new Float32Array(T)));
+  }
+  reset() { this.w.set(this.model.w); this.at = 0; }
+  // Feed one letter per voice; returns scores for the next one.
+  read(ids) {
+    const { model, p, B, x, n, qkv, y, hid } = this, { D, H, F, T, L } = model, dh = D / H, g = this.heap.gemm, t = this.at++, scale = 1 / Math.sqrt(dh);
+    if (t >= T) throw new Error('memory is full');
+    for (let b = 0; b < B; b++) for (let i = 0; i < D; i++) x[b * D + i] = p.tok[ids[b] * D + i] + p.pos[t * D + i];
+    const lin = (X, W, Y, i, o) => g(B, o, i, X.byteOffset, i * 4, 4, W.byteOffset, o * 4, Y.byteOffset, o * 4);
+    for (let l = 0; l < L; l++) {
+      model.norm(B, x, p[`g1.${l}`], n, this.r); qkv.fill(0); lin(n, p[`qkv.${l}`], qkv, D, 3 * D); y.fill(0);
+      const kv = this.kv[l];
+      for (let b = 0; b < B; b++) {
+        const base = b * T * 2 * D; kv.set(qkv.subarray(b * 3 * D + D, (b + 1) * 3 * D), base + t * 2 * D);
+        for (let h = 0; h < H; h++) {
+          const look = this.looks[l][h], q = b * 3 * D + h * dh; let top = -1e9, z = 0;
+          for (let u = 0; u <= t; u++) { let s = 0; const k = base + u * 2 * D + h * dh; for (let i = 0; i < dh; i++) s += qkv[q + i] * kv[k + i]; look[u] = s *= scale; if (s > top) top = s; }
+          for (let u = 0; u <= t; u++) z += look[u] = Math.exp(look[u] - top);
+          for (let u = 0; u <= t; u++) look[u] /= z;
+          if (model.headOn[l][h]) for (let u = 0; u <= t; u++) { const a = look[u], v = base + u * 2 * D + D + h * dh; for (let i = 0; i < dh; i++) y[b * D + h * dh + i] += a * kv[v + i]; }
+        }
+      }
+      lin(y, p[`wo.${l}`], x, D, D);
+      model.norm(B, x, p[`g2.${l}`], n, this.r);
+      for (let b = 0; b < B; b++) hid.set(p[`b1.${l}`], b * F);
+      lin(n, p[`w1.${l}`], hid, D, F);
+      const on = model.neuronOn[l]; for (let b = 0, i = 0; b < B; b++) for (let f = 0; f < F; f++, i++) hid[i] = hid[i] > 0 ? hid[i] * on[f] : 0;
+      this.acts[l].set(hid.subarray(0, F));
+      lin(hid, p[`w2.${l}`], x, F, D);
+    }
+    model.norm(B, x, p.gf, n, this.r); this.logits.fill(0); lin(n, p.head, this.logits, D, V);
+    return this.logits;
+  }
+  // Picks a letter for voice b. heat 0 = always the favourite. Fills probs if given.
+  pick(b, heat, rand, probs = new Float32Array(V)) {
+    const o = b * V, t = Math.max(heat, .02); let top = -1e9, z = 0;
+    for (let i = 0; i < V; i++) top = Math.max(top, this.logits[o + i]);
+    for (let i = 0; i < V; i++) z += probs[i] = Math.exp((this.logits[o + i] - top) / t);
+    let r = rand() * z, out = -1; for (let i = 0; i < V; i++) { if (out < 0 && (r -= probs[i]) <= 0) out = i; probs[i] /= z; }
+    return out < 0 ? probs.indexOf(Math.max(...probs)) : out;
+  }
+}
+
+// ---- food.js ----
+// Polly's pantry. Every dish is an original text, written by small recipes so it never runs dry
+// and never repeats a whole story. {a|b} picks one; <name> uses another rule; $x remembers a choice.
+
+const FOODS = [
+  { id: 'biscuit', name: 'Ship\u2019s biscuit', what: 'a pirate\u2019s logbook', color: '#0f8fd0' },
+  { id: 'moon', name: 'Moon cake', what: 'bedtime stories', color: '#5233c0' },
+  { id: 'chilli', name: 'Hot chilli', what: 'furious reviews', color: '#c4200f' },
+  { id: 'fortune', name: 'Fortune cookie', what: 'wise little sayings', color: '#eaa300' },
+  { id: 'guava', name: 'Guava', what: 'questions and answers', color: '#2fb37a' },
+];
+
+const pirate = {
+  start: ['day <n>. <sky> <event> <end>\n', 'day <n>. <event> <event> <end>\n', 'day <n>. <sky> <event>\n'],
+  sky: ['the wind is {cold|strong|kind|gone}.', 'fog all {morning|day|night}.', 'the sea is {flat|angry|green|loud}.', 'rain again.', 'a red sun.', 'stars and a {fat|thin|yellow} moon.'],
+  who: ['the captain', 'the cook', 'old {tom|meg|bones}', 'the ship cat', 'the cabin boy', 'my parrot'],
+  thing: ['gold', 'rum', 'the map', 'a {silver|rusty|golden} key', 'the last biscuit', 'a wooden leg', 'the anchor', 'his left boot', 'a chest of {gold|spoons|cheese}'],
+  event: ['<who> lost <thing>.', '<who> stole <thing>.', '<who> found <thing> under the {deck|sail|bed|barrel}.', 'we saw {a whale|a black sail|land|a ghost ship|two sharks} to the {north|south|east|west}.', '<who> fell into the sea.', '<who> sang to the {whales|moon|crew} all night.', 'we landed on an island of {crabs|bones|palm trees|goats}.', 'we dug for treasure and found <thing>.', '<who> says the ship is {cursed|sinking|haunted}.'],
+  end: ['no treasure yet.', 'we sail at dawn.', 'the crew is {hungry|happy|angry|asleep}.', 'yo ho ho!', 'arrr!', 'i miss {land|cheese|my mother}.', 'more rum tomorrow.'],
+  n: () => r => String(1 + (r() * 99 | 0)),
+};
+const moon = {
+  start: ['once there was a {small|sleepy|brave|shy|kind} $a named $n. $n lived {under a willow tree|by the river|in a blue teapot|on a quiet hill|inside an old clock}. <night> <help> <sleep> the end.\n'],
+  a: ['fox', 'owl', 'mouse', 'bear', 'rabbit', 'snail', 'cloud'], n: ['tilly', 'bruno', 'pim', 'luna', 'oswald', 'mina', 'figgy'],
+  night: ['one night $n could not sleep.', 'one night $n heard a {soft|strange|tiny} sound.', 'one night $n felt {lonely|cold|lost}.', 'one night $n lost a {star|button|dream}.'],
+  help: ['so $n asked the {moon|wind|river} for a {song|story|dream}. the <s>', 'so $n followed a {firefly|falling star|warm light} home.', 'so $n counted the stars, one by one by one.', 'then the {moon|wind|snow} came down and said, "do not be afraid."'],
+  s: ['{moon|wind|river} smiled and sang softly.', '{moon|wind|river} told a very long story.'],
+  sleep: ['$n closed both eyes and slept.', 'soon $n was fast asleep.', 'and $n dreamed of {honey|the sea|flying|warm bread}.', '$n was not {lonely|cold|lost} any more.'],
+};
+const chilli = {
+  start: ['<stars>! <bad> <bad> <never>\n', '<stars>! <bad> <never>\n', '<stars>! <bad> <bad> <bad> <never>\n'],
+  stars: ['one star', 'zero stars', 'half a star', 'minus two stars'],
+  food: ['soup', 'cake', 'tea', 'pizza', 'bread', 'salad', 'cheese'],
+  bad: ['the <food> was {cold|wet|angry|older than me|still moving}.', 'the waiter {laughed at|sat on|argued with|ate} my <food>.', 'i asked for <food> and got a {hat|sock|bill|spoon|pigeon}.', 'the chair {bit me|broke twice|was a box}.', 'i waited {two|three|nine} hours for the <food>!', 'my {husband|dog|lawyer|uncle} cried.', 'why is the <food> {blue|hairy|so loud}??', 'the music was {a man shouting|one long beep|worse than the <food>}.'],
+  never: ['never again!!', 'i want my money back!', 'shame on you!', 'i am telling everyone!', 'do not go here!', 'i will be back tomorrow.'],
+};
+const fortune = {
+  start: ['<say>\n'],
+  adj: ['patient', 'quiet', 'open', 'brave', 'gentle', 'curious', 'honest'],
+  noun: ['heart', 'mind', 'river', 'friend', 'door', 'seed', 'candle', 'mountain'],
+  small: ['drop', 'step', 'spark', 'seed', 'word', 'smile'], big: ['ocean', 'journey', 'fire', 'forest', 'story', 'friendship'],
+  say: ['a <adj> <noun> {opens every door|never hurries|finds its own way|is worth more than gold|makes no noise}.', 'every <big> begins with one <small>.', 'be like the {river|bamboo|mountain|moon}: {bend and do not break|keep going|stay calm|shine for others}.', 'you will meet {an old friend|a tall stranger|good luck|a wise teacher} {soon|by the water|when you stop looking|on a rainy day}.', 'he who {plants a seed|asks a question|shares his bread|walks slowly} {will eat in the shade|is never lost|will never eat alone|sees more flowers}.', 'do not {fear|count|chase} the {rain|clouds|years}. {plant|watch|love} the {garden|stars|day}.', 'the {best|sweetest|longest} {road|fruit|song} is {inside you|the one you share|still ahead}.'],
+};
+const QA = [
+  ['{what is your name?|who are you?}', ['{i am polly!|my name is polly.|polly. pretty polly.}']],
+  ['{hello!|hi!|hello polly!|good morning!}', ['{hello hello!|hi! got a snack?|hello you!}']],
+  ['{how are you?|are you happy?}', ['{fluffy and happy.|very well, and hungry.|happy! my feathers are clean.}']],
+  ['{what do you eat?|are you hungry?|what do you like?}', ['{i like guava and long words.|seeds, nuts and stories!|yes! feed me a story.}']],
+  ['{can you fly?|do you fly?}', ['{yes, but only in my head.|i fly in circles around the lamp.}']],
+  ['{are you a robot?|are you real?|are you alive?}', ['{i am a bird made of numbers.|i am a lot of tiny sums.|numbers all the way down!}']],
+  ['{do you love me?|are we friends?}', ['{yes! you smell like crackers.|you are my best friend.}']],
+  ['{bye!|good night!|goodbye polly!}', ['{bye bye! come back soon.|sleep well!}']],
+  ['{tell me a joke.|say something funny.}', ['{why do birds fly south? it is too far to walk!|knock knock. who is there? polly. polly who? polly want a joke!}']],
+  ['{thank you!|good bird!}', ['{you are welcome!|i know. i am the best.}']],
+];
+const SOUNDS = { cow: 'moo', cat: 'meow', dog: 'woof', duck: 'quack', sheep: 'baa', pig: 'oink', frog: 'ribbit', owl: 'hoot', lion: 'roar', bee: 'buzz' };
+const COLORS = { 'the sky': 'blue', 'the sea': 'blue', grass: 'green', snow: 'white', 'a banana': 'yellow', 'the sun': 'yellow', blood: 'red', coal: 'black', 'a leaf': 'green', milk: 'white', 'a tomato': 'red', 'a carrot': 'orange', 'a pumpkin': 'orange', 'the night': 'black' };
+
+function expand(rules, text, r, seen) {
+  for (let guard = 0; guard < 60; guard++) {
+    const m = /\{([^{}<>$]*(?:<\w+>[^{}<>$]*)*)\}|<(\w+)>|\$(\w)/.exec(text); if (!m) return text;
+    let put; const choose = a => a[r() * a.length | 0];
+    if (m[1] !== undefined) put = choose(m[1].split('|'));
+    else if (m[2]) put = typeof rules[m[2]] === 'function' ? rules[m[2]]()(r) : choose(rules[m[2]]);
+    else put = seen[m[3]] ??= choose(rules[m[3]]);
+    text = text.slice(0, m.index) + put + text.slice(m.index + m[0].length);
+  }
+  throw new Error('recipe never ends: ' + text);
+}
+function chat(r) {
+  const k = r(), pick = a => a[r() * a.length | 0]; let q, a;
+  if (k < .22) { const s = pick(Object.keys(SOUNDS)); q = `what does ${/^[aeiou]/.test(s) ? 'an' : 'a'} ${s} say?`; a = `${SOUNDS[s]}! ${SOUNDS[s]}!`; }
+  else if (k < .44) { const s = pick(Object.keys(COLORS)); q = `what color is ${s}?`; a = `${COLORS[s]}. like ${pick(Object.entries(COLORS).filter(([t, c]) => c === COLORS[s] && t !== s))[0]}.`; }
+  else { const e = pick(QA); q = expand({}, e[0], r, {}); a = expand({}, e[1][0], r, {}); }
+  return `you: ${q}\npolly: ${a}\n`;
+}
+
+function cook(id, size = 90000, seed = 11) {
+  const r = rng(seed + id.length * 97 + id.charCodeAt(0)), book = { biscuit: pirate, moon, chilli, fortune }[id]; const out = []; let n = 0;
+  while (n < size) { const s = book ? expand(book, book.start[r() * book.start.length | 0], r, {}) : chat(r); out.push(s); n += s.length; }
+  return out.join('');
+}
+
+// ---- nest.js ----
+// Everything you can do to Polly: feed, listen, treat, school, pluck, grow, examine. No page code in here.
+
+const words = t => t.match(/[a-z']+/g) ?? [];
+const MAX_LAYERS = 3;
+
+class Nest {
+  constructor({ seed = 1, saved, mode } = {}) {
+    this.rand = rng(seed * 7919 + 13); this.seed = seed; this.mode = mode;
+    this.foods = new Map(FOODS.map(f => [f.id, this.dish(cook(f.id))]));
+    this.model = new Model({ L: 1, seed, mode }); this.step = 0; this.since = 0; this.menu = {}; this.eaten = {}; this.diary = [];
+    if (saved) {
+      if (saved.own) this.serve(saved.own);
+      if (saved.brain.L < 1 || saved.brain.L > MAX_LAYERS) throw new Error('that brain does not fit');
+      this.model = new Model({ L: saved.brain.L, seed, mode }); this.model.load(saved.brain);
+      this.step = saved.step; this.since = saved.since; this.menu = { ...saved.menu }; this.eaten = { ...saved.eaten };
+    }
+    this.voice = new Voice(this.model); this.peak = null;
+  }
+  dish(text) {                                   // the last tenth is hidden from her, to test real understanding
+    const ids = encode(text), cut = ids.length > 3000 ? Math.floor(ids.length * .9) : ids.length;
+    return { text: text.slice(0, cut), ids: ids.subarray(0, cut), hidden: ids.length > cut ? ids.subarray(cut) : null, words: new Set(words(text)) };
+  }
+  serve(raw) {                                   // your own text
+    let text = clean(raw).trim(); if (words(text).length < 3) return { ok: false, kept: text.length };
+    this.ownText = text; const once = text + '\n'; while (text.length < 400) text += '\n' + once.trim();
+    this.foods.set('own', this.dish(text + '\n')); return { ok: true, kept: once.length - 1, given: raw.length };
+  }
+  setMenu(menu) { const fresh = Object.keys(menu).some(id => !this.eaten[id]); this.menu = menu; if (fresh) this.since = 0; }
+  get known() { return Object.keys(this.eaten).filter(id => this.foods.has(id)); }
+
+  fill(pick, part = 'ids') {                     // one batch of 12 mouthfuls, 64 letters each
+    const { B, T } = this.model, ids = this.bi ??= new Uint8Array(B * T), want = this.bw ??= new Uint8Array(B * T);
+    for (let b = 0; b < B; b++) {
+      const d = this.foods.get(pick(b)), t = (part === 'hidden' && d.hidden) || d.ids, o = Math.floor(this.rand() * (t.length - T - 1));
+      ids.set(t.subarray(o, o + T), b * T); want.set(t.subarray(o + 1, o + 1 + T), b * T);
+    }
+    return { ids, want };
+  }
+  eat(bite = 1) {                                // one training step
+    const list = Object.keys(this.menu).filter(id => this.foods.has(id)); if (!list.length) return null;
+    const { ids, want } = this.fill(b => list[(b + this.step) % list.length]), m = this.model;
+    m.forward(ids); const loss = m.surprise(want); m.backward();
+    m.update(5e-3 * bite * Math.min(1, (this.since + 5) / 25) * Math.max(.12, 1 / Math.sqrt(1 + this.since / 500)));
+    this.step++; this.since++; for (const id of list) this.eaten[id] = (this.eaten[id] ?? 0) + 1;
+    return loss;
+  }
+  // How surprised she is by text she has never tasted, per food (own short texts have no hidden part).
+  exam(id, part = 'hidden') { const { ids, want } = this.fill(() => id, part); this.model.forward(ids); return this.model.surprise(want, null) ; }
+
+  // Speak. Returns every letter with what she was thinking when she chose it.
+  speak({ prompt = '\n', length = 63, heat = .6, stop = null, scan = true } = {}) {
+    const v = this.voice, { T, L, F, H } = this.model, probs = new Float32Array(V), start = encode(clean(prompt) || '\n').slice(-T + 8);
+    const all = Array.from(start), out = []; let base = 0, scores; v.reset();
+    for (const c of start) scores = v.read([c]);
+    while (out.length < length) {
+      const c = v.pick(0, heat, this.rand, probs), told = { c: decode([c]), p: 0, top: [], base, at: all.length };
+      v.pick(0, 1, () => 0, probs); told.p = probs[c];     // shown odds are her own opinion, before heat
+      told.top = Array.from(probs, (p, i) => [i, p]).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([i, p]) => [decode([i]), p]);
+      if (scan) {
+        told.acts = new Uint8Array(L * F); told.looks = new Uint8Array(L * H * T);
+        for (let l = 0; l < L; l++) { for (let f = 0; f < F; f++) told.acts[l * F + f] = Math.min(255, 255 * v.acts[l][f] / (this.peak?.[l * F + f] || 3)); for (let h = 0; h < H; h++) for (let u = 0; u < v.at; u++) told.looks[(l * H + h) * T + u] = 255 * v.looks[l][h][u]; }
+      }
+      out.push(told); all.push(c);
+      if (stop && told.c === stop) break;
+      if (v.at >= T) { v.reset(); base = all.length - T / 2; for (const x of all.slice(base)) scores = v.read([x]); } else v.read([c]);
+    }
+    return { prompt: decode(start), letters: out, text: out.map(o => o.c).join('') };
+  }
+  // Which stretches are lifted word for word from her food? [start, end] pairs of 24 letters or more.
+  copied(text, least = 24) {
+    const spans = [], books = this.known.map(id => this.foods.get(id).text);
+    for (let i = 0; i + least <= text.length;) {
+      let best = 0; for (const b of books) { let n = Math.max(least, best + 1); while (i + n <= text.length && b.includes(text.slice(i, i + n))) { best = n; n++; } }
+      if (best) { spans.push([i, i + best]); i += best; } else i++;
+    }
+    return spans;
+  }
+  realWords(text) { const list = words(text.replace(/[a-z']+$/, '')); const know = this.known.map(id => this.foods.get(id).words); return { real: list.filter(w => know.some(k => k.has(w))).length, total: list.length }; }
+
+  // Check-up: what does each neuron care about? One batch of every food she has eaten.
+  checkup() {
+    const m = this.model, { L, F, B, T } = m, foods = this.known, n = L * F, mean = foods.map(() => new Float32Array(n)), peak = new Float32Array(n), fires = new Float32Array(n);
+    const best = Array.from({ length: n }, () => []);
+    foods.forEach((id, k) => {
+      const { ids } = this.fill(() => id, 'hidden'); m.forward(ids);
+      for (let l = 0; l < L; l++) { const hid = m.c[l].hid; for (let x = 0; x < B * T; x++) for (let f = 0; f < F; f++) {
+        const a = hid[x * F + f], i = l * F + f; if (a <= 0) continue; mean[k][i] += a / (B * T); fires[i] += 1 / (B * T * foods.length); if (a > peak[i]) peak[i] = a;
+        const list = best[i], t = x % T; if (t < 6) continue;
+        if (list.length < 3 || a > list[list.length - 1].a) { const say = decode(ids.subarray(x - Math.min(t, 16), x + 1)); if (!list.some(s => s.say.slice(-4) === say.slice(-4))) { list.push({ a, say, id }); list.sort((p, q) => q.a - p.a); list.length = Math.min(3, list.length); } }
+      } }
+    });
+    this.peak = peak;
+    const taste = Array.from({ length: n }, (_, i) => { const s = mean.reduce((a, x) => a + x[i], 0); return foods.map((_, k) => s ? mean[k][i] / s : 0); });
+    return { foods, taste, fires, best, L, F };
+  }
+
+  // ---- learning from reward ----
+  frozen() { const m = new Model({ L: this.model.L, seed: this.seed, mode: this.mode }); m.load(this.model.save()); return m; }
+  freshOpt() { return { m: new Float32Array(this.model.count), v: new Float32Array(this.model.count), t: 0 }; }
+  chance(text) {                                 // how likely is this exact line? (log)
+    const v = this.voice, probs = new Float32Array(V); v.reset(); v.read(encode('\n')); let s = 0;
+    for (const c of encode(text).slice(0, this.model.T - 1)) { v.pick(0, 1, () => 0, probs); s += Math.log(probs[c] + 1e-9); v.read([c]); } return s;
+  }
+  // One treat (+1) or one "no" (-1) for something she said.
+  treat(text, sign) {
+    const m = this.model, { B, T } = m, before = this.chance(text), line = encode('\n' + text).slice(0, T), old = this.frozen(), opt = this.freshOpt(), len = line.length - 1;
+    const list = this.known.length ? this.known : [...this.foods.keys()], weight = new Float32Array(B * T); let steps = 0;
+    for (; steps < 14; steps++) {
+      const { ids, want } = this.fill(b => list[b % list.length]);
+      for (let b = 0; b < 2; b++) { ids.fill(0, b * T, (b + 1) * T); ids.set(line.subarray(0, len), b * T); want.fill(0, b * T, (b + 1) * T); want.set(line.subarray(1), b * T); }
+      old.forward(ids); old.surprise(want, null, true); m.forward(ids); m.surprise(want, null, true);
+      for (let x = 0; x < B * T; x++) { const o = x * V, mine = x < 2 * T && x % T < len;
+        if (mine) { const p = m.dl[o + want[x]], w = sign > 0 ? 4 : p > .03 ? -2.5 : 0; for (let i = 0; i < V; i++) m.dl[o + i] *= w / (B * T); m.dl[o + want[x]] -= w / (B * T); }
+        else for (let i = 0; i < V; i++) m.dl[o + i] = (m.dl[o + i] - old.dl[o + i]) * 2 / (B * T); }   // stay yourself everywhere else
+      m.backward(); m.update(1.5e-4, 1, 0, opt);
+      if (sign * (this.chance(text) - before) > 3) { steps++; break; }      // at least twenty times more (or less) likely
+    }
+    return { times: Math.exp(this.chance(text) - before), steps };
+  }
+  // School: she babbles 12 lines, each is scored, and the better ones become more likely (REINFORCE).
+  enrol() { this.school = { old: this.frozen(), opt: this.freshOpt(), choir: new Voice(this.model, this.model.B), rounds: 0 }; }
+  lesson({ prize, partial = false, leash = .3 }) {
+    if (!this.school) this.enrol();
+    const { old, opt, choir } = this.school, m = this.model, { B, T } = m, ids = new Uint8Array(B * T), want = new Uint8Array(B * T); choir.reset();
+    for (let t = 0; t < T; t++) { choir.read(Array.from({ length: B }, (_, b) => ids[b * T + t])); for (let b = 0; b < B; b++) { const c = choir.pick(b, 1, this.rand); want[b * T + t] = c; if (t + 1 < T) ids[b * T + t + 1] = c; } }
+    const lines = Array.from({ length: B }, (_, b) => decode(want.subarray(b * T, (b + 1) * T)));
+    // Credit: a letter earns the marks that come after it, fading with distance. Letters after the prize earn nothing for it.
+    const credit = new Float32Array(B * T); let mean = 0, power = 0;
+    lines.forEach((s, b) => { const marks = score(s, prize, partial); for (let t = T - 1, g = 0; t >= 0; t--) { g = marks[t] + .9 * g; credit[b * T + t] = g; mean += g / (B * T); } });
+    for (const g of credit) power += (g - mean) ** 2 / (B * T);
+    this.school.power = this.school.rounds ? .9 * this.school.power + .1 * power : power;
+    old.forward(ids); old.surprise(want, null, true); m.forward(ids); m.surprise(want, null, true); let drift = 0;
+    const scale = 1 / Math.sqrt(Math.max(this.school.power, power, .002));
+    for (let x = 0; x < B * T; x++) { const o = x * V, adv = Math.max(-.5, (credit[x] - mean) * scale), k = leash * 3;
+      for (let i = 0; i < V; i++) { const p = m.dl[o + i], q = old.dl[o + i]; drift += p * Math.log((p + 1e-9) / (q + 1e-9)); m.dl[o + i] = (adv * p + k * (p - q)) / (B * T); }
+      m.dl[o + want[x]] -= adv / (B * T); }
+    m.backward(); m.update(1e-3, 1, 0, opt); this.school.rounds++;
+    const hits = lines.map(s => count(s, prize)), top = hits.indexOf(Math.max(...hits));
+    return { score: hits.reduce((a, b) => a + b) / B, best: lines[top], typical: lines[0], drift: drift / (B * T), stuck: !power, round: this.school.rounds };
+  }
+  leave() { this.school = null; this.since = Math.max(this.since, 300); }
+
+  pluck(l, f, on) { this.model.neuronOn[l][f] = on; } clip(l, h, on) { this.model.headOn[l][h] = on; }
+  grow() { if (this.model.L >= MAX_LAYERS) return false; this.model = this.model.grown(this.seed + this.model.L * 101); this.voice = new Voice(this.model); this.school = null; this.since = 0; this.peak = null; return true; }
+  remember(note) { const p = { note, step: this.step, menu: { ...this.menu }, eaten: { ...this.eaten }, since: this.since, brain: this.model.save(), own: this.ownText }; this.diary.push(p); return this.diary.length - 1; }
+  revive(i) { const p = this.diary[i]; if (!p) return false; if (p.brain.L !== this.model.L) { this.model = new Model({ L: p.brain.L, seed: this.seed, mode: this.mode }); this.voice = new Voice(this.model); } this.model.load(p.brain); this.step = p.step; this.since = p.since; this.eaten = { ...p.eaten }; this.school = null; this.peak = null; return true; }
+  save() { return { v: 1, seed: this.seed, step: this.step, since: this.since, menu: this.menu, eaten: this.eaten, own: this.ownText, brain: this.model.save() }; }
+}
+const count = (text, prize) => prize ? text.split(prize).length - 1 : 0;
+// Marks per letter: 1 where she finishes the prize. With part marks, getting further into it than nothing also pays a little.
+function score(text, prize, partial) {
+  const marks = new Float32Array(text.length); if (!prize) return marks;
+  for (let i = text.indexOf(prize); i >= 0; i = text.indexOf(prize, i + prize.length)) marks[i + prize.length - 1] += 1;
+  if (partial) for (let i = 0; i < text.length; i++) { let n = 0; while (n < prize.length && text[i + n] === prize[n]) n++; if (n > 1 && n < prize.length) marks[i + n - 1] += .3 * (n / prize.length) ** 2; }
+  return marks;
+}
+
+// ---- worker.js ----
+// Runs Polly's brain away from the page, so the bird never stutters while she learns.
+
+let nest, eating = false, pace = 25, bite = 1, school = null, sinceExam = 0, sinceCheck = 0, due = 0, timer = 0, tasteSeen = 0;
+const post = (type, data = {}) => self.postMessage({ type, ...data });
+const status = () => ({ step: nest.step, L: nest.model.L, count: nest.model.count, menu: nest.menu, eaten: nest.eaten, own: nest.ownText ?? '', on: nest.model.neuronOn.map(a => Array.from(a)), heads: nest.model.headOn.map(a => Array.from(a)), max: MAX_LAYERS });
+const torn = id => Math.exp(Math.min(6, nest.exam(id)));
+const exams = () => Object.fromEntries(nest.known.map(id => [id, torn(id)]));
+const check = () => { if (nest.known.length) { const c = nest.checkup(); post('checkup', { foods: c.foods, taste: c.taste.map(t => t.map(x => +x.toFixed(3))), best: c.best.map(b => b.map(({ say, id }) => ({ say, id }))), fires: Array.from(c.fires) }); } };
+const page = note => { const i = nest.remember(note), s = nest.speak({ length: 60, scan: false }); post('diary', { i, note, step: nest.step, L: nest.model.L, text: s.text }); };
+const MARKS = [1, 12, 40, 100, 200, 400, 800, 1600, 3200, 6400];
+
+function turn() {
+  timer = 0; const now = performance.now();
+  if (school) {
+    const r = nest.lesson(school); post('lesson', r); if (r.round % 25 === 0) check(); timer = setTimeout(turn, 60); return;
+  }
+  if (!eating || !Object.keys(nest.menu).length) return;
+  let loss = null; const until = now + 28;
+  if (now >= due) {
+    do {
+      loss = nest.eat(bite); sinceExam++; sinceCheck++; due = Math.max(due + 1000 / pace, now - 200);
+      if (MARKS.includes(nest.step)) page(nest.step === 1 ? 'first bite' : `${nest.step} bites`);
+    } while (performance.now() < until && performance.now() >= due);
+    const { ids } = { ids: nest.bi }, ate = Object.keys(nest.menu), row = Math.floor(Math.random() * 12);
+    post('bite', { step: nest.step, crumb: String.fromCharCode(...ids.subarray(row * 64, row * 64 + 14)), codes: Array.from(ids.subarray(row * 64, row * 64 + 14)), food: ate[(row + nest.step - 1) % ate.length] });
+    if (sinceExam >= 20 || nest.step < 12) { sinceExam = 0; post('exam', { step: nest.step, torn: exams() }); }
+    if (sinceCheck >= 70 || (nest.step === 15)) { sinceCheck = 0; check(); }
+  }
+  timer = setTimeout(turn, Math.max(0, Math.min(200, due - performance.now())));
+}
+const go = () => { if (!timer) timer = setTimeout(turn, 0); };
+
+const does = {
+  init({ saved, seed }) {
+    try { nest = new Nest({ seed, saved }); } catch { nest = new Nest({ seed }); post('oops', { text: 'The saved bird could not be read, so here is a new egg.', fresh: true }); }
+    post('ready', { ...status(), kernel: nest.model.heap.kind, foods: undefined }); if (nest.known.length) { check(); post('exam', { step: nest.step, torn: exams() }); }
+    page(saved ? 'when you came back' : 'hatched');
+  },
+  menu({ menu }) { nest.setMenu(menu); eating = Object.keys(menu).length > 0; due = 0; post('status', status()); go(); },
+  bite(m) { bite = m.bite; }, pace(m) { pace = m.pace; due = 0; },
+  own({ text }) { const r = nest.serve(text); post('served', r); },
+  speak(m) { const s = nest.speak(m); post('said', { ...s, id: m.id, full: s.prompt + s.text, copied: nest.copied(s.text), words: nest.realWords(s.text) }); },
+  treat({ text, sign }) { if (school) return; const t = nest.treat(text, sign); post('treated', { ...t, sign }); post('exam', { step: nest.step, torn: exams() }); },
+  school({ plan }) {
+    if (plan && !school) { page('before school'); nest.enrol(); eating = false; } if (!plan && school) { nest.leave(); post('exam', { step: nest.step, torn: exams() }); check(); page(`after school (\u201c${school.prize}\u201d)`); }
+    school = plan; go();
+  },
+  pluck({ list, on, compare }) {
+    const before = compare ? exams() : null; for (const [l, f] of list) nest.pluck(l, f, on ? 1 : 0);
+    post('status', status()); const after = exams(); if (compare) post('operated', { before, after, count: list.length }); post('exam', { step: nest.step, torn: after });
+  },
+  clip({ l, h, on }) { nest.clip(l, h, on ? 1 : 0); post('status', status()); post('exam', { step: nest.step, torn: exams() }); },
+  heal() { nest.model.neuronOn.forEach(a => a.fill(1)); nest.model.headOn.forEach(a => a.fill(1)); post('status', status()); post('exam', { step: nest.step, torn: exams() }); },
+  grow() { if (nest.grow()) { post('status', { ...status(), grew: true }); check(); page(`grew layer ${nest.model.L}`); go(); } },
+  revive({ i }) { if (nest.revive(i)) { school = null; post('status', { ...status(), revived: true }); check(); post('exam', { step: nest.step, torn: exams() }); } },
+  save({ id }) { post('saved', { id, bird: nest.save() }); },
+};
+self.onmessage = ({ data }) => { try { does[data.type]?.(data); } catch (e) { post('oops', { text: e.message }); } };
+</script>
+<script type="module">const FOODS = [{"id":"biscuit","name":"Ship’s biscuit","what":"a pirate’s logbook","color":"#0f8fd0"},{"id":"moon","name":"Moon cake","what":"bedtime stories","color":"#5233c0"},{"id":"chilli","name":"Hot chilli","what":"furious reviews","color":"#c4200f"},{"id":"fortune","name":"Fortune cookie","what":"wise little sayings","color":"#eaa300"},{"id":"guava","name":"Guava","what":"questions and answers","color":"#2fb37a"}];
+// ---- bird.js ----
+// Draws Polly. Every feather is one neuron: chest = layer 1, wing = layer 2, tail = layer 3. Crest feathers are attention heads.
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const css = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const INK = hex('#2b0718'), DOWN = hex('#efe4ea'), GLOW = hex('#fffbe6');
+const F = 96;
+
+function plumage() {                             // where each of the 288 feathers sits, in a 600 x 760 drawing
+  const out = [[], [], []];
+  const tilt = .2, cx = 300, cy = 395, rx = 112, ry = 166;
+  for (let i = 0; i < F; i++) {
+    const row = i / 8 | 0, col = i % 8, v = .8 - row * .145, w = Math.sqrt(1 - v * v) * .98, along = (col + (row % 2 ? .25 : .75)) / 8;
+    out[0].push({ v, w, along, row, tilt, cx, cy, rx, ry, len: 44, wide: 15 });
+  }
+  const rows = (list, L, base, dir) => { list.forEach(([n, off, len, span, fan], k) => { for (let j = 0; j < n; j++) { const t = (j + .5) / n - .5, a = dir + t * fan; out[L].push({ x: base[0] - Math.sin(dir) * off + Math.cos(dir) * t * span, y: base[1] + Math.cos(dir) * off + Math.sin(dir) * t * span, a, len: len * (1 - Math.abs(t) * .25), wide: Math.max(9, span / n * 1.05), row: k }); } }); };
+  rows([[10, 0, 40, 88, .5], [12, 20, 42, 122, .45], [12, 42, 46, 140, .4], [12, 66, 52, 144, .34], [12, 92, 62, 140, .28], [12, 122, 80, 126, .22], [14, 156, 106, 108, .16], [12, 196, 138, 80, .12]], 1, [247, 300], .3);
+  rows([[16, -30, 52, 96, .4], [16, -6, 58, 98, .4], [16, 20, 70, 96, .38], [16, 50, 88, 90, .34], [16, 84, 118, 80, .3], [16, 118, 160, 66, .24]], 2, [205, 488], .56);
+  return out;
+}
+
+function makeBird(canvas, colors) {
+  const c = canvas.getContext('2d'), nests = plumage(), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const B = { L: 0, cracks: 0, act: new Float32Array(3 * F), aim: new Float32Array(3 * F), on: null, heads: null, looks: new Float32Array(12), taste: null, foods: [], eaten: {}, mouth: 0, wantMouth: 0, heat: .6, hover: null, picked: null, grown: [0, 0, 0], falling: [], crumbs: [], shake: 0, joy: 0, size: 1 };
+  const rgb = Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, hex(v)])); rgb.own ??= hex('#ffffff');
+  let W = 0, H = 0, k = 1, ox = 0, oy = 0, last = 0, blink = 0, places = [];
+  const fit = () => { const r = canvas.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; canvas.width = W * d; canvas.height = H * d; const small = W < 620; const beakX = W - Math.min(W * .44, 400) - 66;   // leave room for the speech bubble
+    k = small ? Math.min(W / 600, H / 790) : Math.min(H / 830, (beakX - 8) / 425); ox = small ? W * .5 - 270 * k : beakX - 462 * k; oy = H - (small ? 775 : 700) * k - (small ? 0 : Math.max(100, (H - 830 * k) * .36)); B.d = d; B.onfit?.(); };
+  new ResizeObserver(fit).observe(canvas); fit();
+
+  const tint = i => {                            // the colour of the food this neuron responds to most
+    if (!B.taste?.[i] || !B.foods.length) return DOWN;
+    const t = B.taste[i], n = t.length; let top = 0; for (let j = 1; j < n; j++) if (t[j] > t[top]) top = j;
+    const second = Math.max(0, ...t.filter((_, j) => j !== top)), lead = n === 1 ? 1 : Math.min(1, (t[top] - second) * 4);
+    return mix(DOWN, rgb[B.foods[top]] ?? DOWN, (.45 + .55 * lead) * Math.min(1, (B.eaten[B.foods[top]] ?? 0) / 150));
+  };
+  const average = () => { let s = [0, 0, 0], n = 0; for (let i = 0; i < Math.max(1, B.L) * F; i += 3) { const t = tint(i); s = [s[0] + t[0], s[1] + t[1], s[2] + t[2]]; n++; } return s.map(x => x / n); };
+  const leaf = (len, w) => { c.beginPath(); c.moveTo(0, -4); c.bezierCurveTo(w * .95, len * .05, w * .85, len * .92, 0, len); c.bezierCurveTo(-w * .85, len * .92, -w * .95, len * .05, 0, -4); };
+  const place = (l, i) => {
+    const p = nests[l][i]; if (l) return p;
+    const from = -1 + .75 * B.grown[1], u = (from + (1 - from) * p.along) * p.w, x = u * p.rx, y = p.v * p.ry, s = Math.sin(p.tilt), co = Math.cos(p.tilt);
+    return { x: p.cx + x * co - y * s, y: p.cy + x * s + y * co, a: p.tilt - u * .3, len: p.len, wide: B.grown[1] > .5 ? 10.5 : p.wide, row: p.row };
+  };
+  const feather = (l, i, time) => {
+    const g = B.grown[l]; if (g <= .02) return; const n = l * F + i, p = place(l, i), a = B.act[n], off = B.on && !B.on[l]?.[i], chosen = B.picked === n || B.hover === n;
+    places.push([n, p, g]);
+    c.save(); c.translate(p.x, p.y);
+    if (off) { c.fillStyle = 'rgba(43,7,24,.55)'; c.beginPath(); c.arc(0, 6, 3.2, 0, 7); c.fill(); if (chosen) { c.strokeStyle = css(INK); c.lineWidth = 2; c.beginPath(); c.arc(0, 6, 9, 0, 7); c.stroke(); } c.restore(); return; }
+    c.rotate(p.a + (still ? 0 : Math.sin(time * 1.3 + p.row * .5) * .012) + a * .16 * (i % 2 ? 1 : -1));
+    const base = tint(n), len = p.len * g * (1 + a * .16), shade = mix(base, INK, .07 + .07 * (i % 3));
+    leaf(len, p.wide * (1 + a * .12)); c.fillStyle = css(mix(shade, GLOW, a * .85)); c.fill();
+    c.lineWidth = chosen ? 3.4 : 1.1; c.strokeStyle = chosen ? css(INK) : css(mix(shade, INK, .42)); c.stroke();
+    c.beginPath(); c.moveTo(0, 4); c.lineTo(0, len * .8); c.lineWidth = .8; c.strokeStyle = css(mix(shade, INK, .25)); c.stroke(); c.restore();
+  };
+  const perch = () => { c.fillStyle = css(INK); c.beginPath(); c.roundRect(20, 566, 540, 20, 10); c.fill(); c.fillStyle = 'rgba(255,255,255,.18)'; c.beginPath(); c.roundRect(34, 570, 510, 4, 2); c.fill(); };
+
+  function egg(time) {
+    const wob = still ? 0 : Math.sin(time * 2.2) * .03 + B.shake * Math.sin(time * 46) * .09; perch();
+    c.save(); c.translate(300, 566); c.rotate(wob); c.beginPath(); c.moveTo(0, -300); c.bezierCurveTo(92, -300, 128, -120, 112, -66); c.bezierCurveTo(96, 6, -96, 6, -112, -66); c.bezierCurveTo(-128, -120, -92, -300, 0, -300);
+    c.fillStyle = '#fff8ef'; c.fill(); c.lineWidth = 5; c.strokeStyle = css(INK); c.stroke(); c.clip();
+    c.fillStyle = 'rgba(43,7,24,.09)'; c.beginPath(); c.ellipse(-96, -120, 70, 190, .1, 0, 7); c.fill();
+    const abc = 'abcdefghijklmnopqrstuvwxyz?!.,'; c.textAlign = 'center'; for (let i = 0; i < 46; i++) { c.save(); c.translate(Math.sin(i * 12.9) * 104, -18 - ((i * 61) % 272)); c.rotate(Math.sin(i * 7.7)); c.font = `${15 + (i * 7) % 15}px Shrikhand, Georgia, serif`; c.fillStyle = ['#0f8fd0', '#5233c0', '#c4200f', '#eaa300', '#2fb37a'][i % 5]; c.fillText(abc[(i * 11) % 30], 0, 0); c.restore(); }
+    c.lineWidth = 6; c.lineJoin = 'round'; for (let n = 0; n < B.cracks; n++) { c.beginPath(); c.moveTo(-130, -190 + n * 34); for (let i = 1; i < 11; i++) c.lineTo(-130 + i * 26, -190 + n * 34 + (i % 2 ? -20 : 16) + n * 4); c.stroke(); } c.restore();
+  }
+  function draw(ms) {
+    requestAnimationFrame(draw); if (document.hidden || ms - last < 30) return; const dt = Math.min(.1, (ms - last) / 1000), time = ms / 1000; last = ms;
+    const d = B.d; c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H); B.shake = Math.max(0, B.shake - dt * 2.4); B.joy = Math.max(0, B.joy - dt * 1.4);
+    if (B.L) c.setTransform(d * k, 0, 0, d * k, d * ox, d * oy); else c.setTransform(d * k, 0, 0, d * k, d * ox, d * oy);
+    if (!B.L) return egg(time);
+    for (let l = 0; l < 3; l++) B.grown[l] += ((l < B.L ? 1 : 0) - B.grown[l]) * Math.min(1, dt * 2.6);
+    for (let i = 0; i < B.act.length; i++) { B.act[i] += (B.aim[i] - B.act[i]) * Math.min(1, dt * 16); B.aim[i] *= Math.exp(-dt * 1.6); }
+    B.mouth += (B.wantMouth - B.mouth) * Math.min(1, dt * 24); places = [];
+    const young = 1 - B.grown[1], size = .8 + .13 * B.grown[1] + .07 * B.grown[2], hop = still ? 0 : -Math.abs(Math.sin(time * 9)) * 26 * B.joy;
+    perch(); c.save(); c.translate(300, 566); c.scale(size, size); c.rotate((still ? 0 : Math.sin(time * .9) * .012) + B.shake * Math.sin(time * 40) * .06); c.translate(-300, -566 + hop);
+    const skin = average(), dark = mix(skin, INK, .3);
+    for (let i = F - 1; i >= 0; i--) feather(2, i, time);
+    // feet, then body
+    c.fillStyle = css(mix(INK, [255, 255, 255], .28)); for (const x of [296, 338]) { c.beginPath(); c.roundRect(x - 7, 535, 14, 36, 6); c.fill(); for (const t of [-12, 0, 12]) { c.beginPath(); c.ellipse(x + t, 574 - hop / size, 6, 12, t * .02, 0, 7); c.fill(); } }
+    c.fillStyle = css(skin); c.strokeStyle = css(dark); c.lineWidth = 3; c.beginPath(); c.ellipse(300, 395, 118, 172, .2, 0, 7); c.fill(); c.stroke();
+    for (let i = 0; i < F; i++) feather(0, i, time);
+    if (young > .05) { c.save(); c.globalAlpha = Math.min(1, young * 1.4); c.translate(232, 330); c.rotate(.32); leaf(120, 44); c.fillStyle = css(mix(skin, INK, .1)); c.fill(); c.stroke(); c.restore(); }
+    for (let i = F - 1; i >= 0; i--) feather(1, i, time);
+    // crest: one feather per attention head, standing up when that head looks far back
+    const hx = 352, hy = 214 - young * 6, hr = 82 + young * 12, heads = B.L * 4;
+    for (let h = 0; h < heads; h++) { const on = !B.heads || B.heads[h >> 2]?.[h & 3]; const t = heads > 1 ? h / (heads - 1) : .5, a = Math.PI + .95 - t * 1.15; const far = B.looks[h]; c.save(); c.translate(hx + Math.sin(a - Math.PI) * -hr * .8, hy - Math.cos(a - Math.PI) * hr * .82); c.rotate(a - .15 - far * .3);
+      if (on) { leaf(46 + far * 46, 13); c.fillStyle = css(mix(mix(skin, rgb.fortune, .65), GLOW, far * .5)); c.fill(); c.lineWidth = 1.6; c.strokeStyle = css(dark); c.stroke(); } c.restore(); }
+    c.fillStyle = css(skin); c.strokeStyle = css(dark); c.lineWidth = 3; c.beginPath(); c.arc(hx, hy, hr, 0, 7); c.fill(); c.stroke();
+    // face
+    c.fillStyle = '#fffaf3'; c.beginPath(); c.ellipse(hx + 26, hy + 6, 47, 42, -.15, 0, 7); c.fill(); c.strokeStyle = css(mix(skin, INK, .2)); c.lineWidth = 1.5; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(hx + 14, hy + 2, 30 + i * 8, .7, 1.7); c.stroke(); }
+    const bx = hx + 58, by = hy - 4, open = B.mouth * .5;
+    c.fillStyle = css(mix(INK, [255, 255, 255], .2)); c.save(); c.translate(bx, by + 34); c.rotate(open); c.beginPath(); c.moveTo(-14, -10); c.quadraticCurveTo(26, -6, 34, 14); c.quadraticCurveTo(12, 34, -14, 16); c.closePath(); c.fill(); c.restore();
+    if (B.mouth > .15) { c.fillStyle = '#d8476b'; c.beginPath(); c.ellipse(bx + 10, by + 32 + open * 14, 14, 5, .25 + open * .5, 0, 7); c.fill(); }
+    c.save(); c.translate(bx, by); c.rotate(-open * .3); c.fillStyle = css(INK); c.beginPath(); c.moveTo(-14, -36); c.bezierCurveTo(42, -46, 72, 0, 52, 66); c.bezierCurveTo(44, 36, 22, 28, -12, 30); c.bezierCurveTo(-22, 8, -22, -18, -14, -36); c.fill(); c.fillStyle = 'rgba(255,255,255,.2)'; c.beginPath(); c.moveTo(2, -28); c.bezierCurveTo(34, -30, 50, 0, 49, 24); c.bezierCurveTo(40, -2, 24, -16, 2, -20); c.fill(); c.restore();
+    blink -= dt; if (blink < -.12) blink = 2 + Math.random() * 4; const shut = blink < 0, er = 15 + young * 5, pin = Math.max(.32, .72 - B.heat * .22 + (still ? 0 : Math.sin(time * (2 + B.heat * 9)) * .1 * B.heat));
+    if (shut) { c.strokeStyle = css(INK); c.lineWidth = 4; c.beginPath(); c.arc(hx + 24, hy - 6, er, .2, 2.9); c.stroke(); } else { c.fillStyle = css(rgb.fortune); c.beginPath(); c.arc(hx + 24, hy - 8, er, 0, 7); c.fill(); c.lineWidth = 3; c.strokeStyle = css(INK); c.stroke(); c.fillStyle = css(INK); c.beginPath(); c.arc(hx + 26, hy - 8, er * pin, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(hx + 30, hy - 13, 3.6, 0, 7); c.fill(); }
+    c.restore();
+    B.size = size;
+    // plucked feathers drifting down, and letters flying to her beak
+    B.falling = B.falling.filter(f => (f.age += dt) < 3.2); for (const f of B.falling) { c.save(); c.translate(f.x + Math.sin(f.age * 3 + f.s) * 34, f.y + f.age * 120); c.rotate(Math.sin(f.age * 3 + f.s) * .9); c.globalAlpha = Math.min(1, 3.2 - f.age); leaf(f.len, f.wide); c.fillStyle = f.color; c.fill(); c.lineWidth = 1; c.strokeStyle = css(INK); c.stroke(); c.restore(); }
+    c.textAlign = 'center'; c.font = '26px Shrikhand, Georgia, serif'; const [mx, my] = beak(); B.crumbs = B.crumbs.filter(f => (f.t += dt * 1.15) < 1);
+    for (const f of B.crumbs) { if (f.t < 0) continue; const e = f.t * f.t * (3 - 2 * f.t); c.save(); c.globalAlpha = Math.min(1, f.t * 6, (1 - f.t) * 8); c.translate(f.x + (mx - f.x) * e, f.y + (my - f.y) * e - Math.sin(e * Math.PI) * 90); c.scale(1.2 - e * .6, 1.2 - e * .6); c.lineWidth = 5; c.strokeStyle = css(INK); c.strokeText(f.c, 0, 0); c.fillStyle = f.color; c.fillText(f.c, 0, 0); c.restore(); }
+  }
+  const beak = () => [300 + (440 - 300) * B.size, 566 + (232 - 566) * B.size];
+  draw(performance.now() + 1000);
+  const local = (x, y) => { const r = canvas.getBoundingClientRect(), X = (x - r.left - ox) / k, Y = (y - r.top - oy) / k; return [300 + (X - 300) / B.size, 566 + (Y - 566) / B.size]; };
+  return Object.assign(B, {
+    beakY: () => oy + beak()[1] * k,
+    at(x, y) {                                   // which feather is under the pointer?
+      if (!B.L) return null; const [X, Y] = local(x, y); if (Math.hypot(X - 352, Y - 210) < 90) return null;
+      for (let j = places.length - 1; j >= 0; j--) { const [n, p, g] = places[j], dx = X - p.x, dy = Y - p.y, s = Math.sin(p.a), co = Math.cos(p.a), across = dx * co + dy * s, along = -dx * s + dy * co, len = p.len * g; if (along > -4 && along < len && Math.abs(across) < p.wide * .72 * Math.sin(Math.PI * Math.min(.95, (along + 8) / (len + 8)))) return n; } return null;
+    },
+    onEgg(x, y) { const X = (x - canvas.getBoundingClientRect().left - ox) / k, Y = (y - canvas.getBoundingClientRect().top - oy) / k; return Math.abs(X - 300) < 130 && Y > 250 && Y < 590; },
+    drop(n) { const l = n / F | 0, p = place(l, n % F); if (B.falling.length < 40) B.falling.push({ x: 300 + (p.x - 300) * B.size, y: 566 + (p.y - 566) * B.size, len: p.len * .9, wide: p.wide, age: 0, s: n, color: css(tint(n)) }); },
+    feed(text, food) { if (still || B.crumbs.length > 34) return; const x = 40 + Math.random() * 120; [...text].forEach((ch, i) => { if (ch.trim()) B.crumbs.push({ c: ch, t: -i * .055, x: x + i * 24, y: 740, color: colors[food] ?? '#fff' }); }); },
+    feel(acts, looks) { for (let i = 0; i < acts.length; i++) B.aim[i] = acts[i] / 255; if (looks) B.looks.set(looks); },
+    tint: n => css(tint(n)),
+  });
+}
+
+// ---- notes.js ----
+// The lessons. Each one appears only when the thing it explains has really just happened.
+// say(d) gets the measured facts; hint tells you how to find it.
+const NOTES = [
+  { id: 'egg', title: 'Random weights', hint: 'Hatch the egg.', say: d => `Polly’s brain is ${d.count} numbers, and right now every one is random. So she speaks noise. Every chatbot starts out exactly like this.` },
+  { id: 'predict', title: 'Training', hint: 'Give her something to eat.', say: () => 'Eating is a guessing game. She sees some letters, guesses the next one, and every wrong guess nudges her numbers a little. Chatbots are trained on the same game, with far more text.' },
+  { id: 'loss', title: 'Loss', hint: 'Keep feeding her until she stops guessing wildly.', say: d => `She hatched torn between all 48 letters. On ${d.food}, she is now torn between about ${d.n}. That score comes from her loss, and pushing the loss down is all that training does.` },
+  { id: 'words', title: 'Words from nothing', hint: 'Wait for her first real words.', say: d => `Nobody gave her a dictionary, yet ${d.pct}% of the words in that line are real. Words are simply letters that keep turning up together. Bigger models read whole chunks called tokens, such as “ing”, instead of single letters.` },
+  { id: 'odds', title: 'Probability, not answers', hint: 'Tap a letter she has said.', say: d => `She never looks up an answer. She gives all 48 letters odds, then rolls a die. This one had a ${d.p}% chance. It’s why a chatbot can answer the same question two different ways.` },
+  { id: 'attention', title: 'Attention', hint: 'Tap a letter in the middle of a long line.', say: () => 'The yellow marks are the earlier letters she looked back at before choosing this one. That is attention, the key idea inside a transformer, which is the T in ChatGPT.' },
+  { id: 'heat', title: 'Temperature', hint: 'Move the excitement slider far up or down, then let her speak.', say: d => d.hot ? 'Excited, she gives unlikely letters a real chance, so she gets wild and then falls apart. Chatbots have this same knob. It’s called temperature.' : 'Very calm, she takes her favorite letter nearly every time, so she gets safe and repeats herself. Chatbots have this same knob. It’s called temperature.' },
+  { id: 'treat', title: 'Human feedback', hint: 'Give her a treat, or say no.', say: d => `That exact line is now ${d.times} times ${d.up ? 'more' : 'less'} likely. You taught her with your opinion, not with text. Chatbots are given their manners in a similar way, from people rating their answers.` },
+  { id: 'forget', title: 'Catastrophic forgetting', hint: 'Feed her one dish for a while, then swap it for another.', say: d => `Since you took ${d.food} away, she has gone from being torn between ${d.from} letters to ${d.to} on it. New lessons are written over the same numbers that held the old ones. Serve both together to fix it.` },
+  { id: 'grow', title: 'Scaling up', hint: 'Grow her a new layer.', say: d => `Her brain just went up to ${d.count} numbers. The new layer starts out doing nothing, so she lost nothing. More layers let her use patterns made of patterns. Big chatbots have the same design with billions of numbers.` },
+  { id: 'pluck', title: 'Ablation', hint: 'Pluck some feathers.', say: () => 'Switching parts off to see what breaks is called ablation, and researchers do this to real models. Listen to her now, then check how much worse she guesses on each food.' },
+  { id: 'spread', title: 'Knowledge is spread out', hint: 'Pluck the feathers that like one food the most.', say: d => `You plucked the ${d.n} feathers that like ${d.food} most. Look at the table: did it hurt only ${d.food}? Usually everything suffers, because each neuron does many jobs at once. That’s why it’s hard to read an AI’s mind.` },
+  { id: 'hack', title: 'Reward hacking', hint: 'Run word school with no leash.', say: d => `You wanted a bird who talks about “${d.prize}”. You rewarded a bird who says “${d.prize}”. So she found the cheapest way to win, ${d.score} times a line. AI labs fight this exact problem.` },
+  { id: 'leash', title: 'Keeping her herself', hint: 'Run word school with the leash on.', say: d => `With the leash on, she loses points for drifting away from how she used to talk. She still says “${d.prize}” more, but in real sentences. Labs use the same trick. It’s called a KL penalty.` },
+  { id: 'explore', title: 'Exploration', hint: 'Send her to school for a word she has never said.', say: d => `She has never once said “${d.prize}”, so there is nothing to reward, and she learns nothing. Turn on part marks and she can find her way there step by step.` },
+  { id: 'copy', title: 'Memorizing', hint: 'Cook a very short dish of your own and let her eat only that.', say: d => `That line has ${d.n} letters in a row copied straight from her food. With too little text, repeating is easier than understanding. It’s why chatbots sometimes recite their training data.` },
+  { id: 'halluc', title: 'Hallucination', hint: 'Once she has eaten guava, ask her something it never taught her.', say: () => 'That question was never in her food, but she answered anyway. She learned what answers look like, not what is true. When a chatbot does this, we call it hallucination.' },
+  { id: 'gulp', title: 'Learning rate', hint: 'Let her gulp her food for a while.', say: d => `Each correction was so big that she jumped past the answer every time. She went from being torn between ${d.from} letters to ${d.to}. Bite size is the learning rate, the most important setting in training.` },
+];
+const QUESTS = [
+  ['egg', 'Tap the egg three times.'], ['predict', 'She only knows noise. Put ship’s biscuit in her bowl.'], ['words', 'Watch her lines while she eats. Real words are coming.'],
+  ['odds', 'Tap any letter she has said to see what else she nearly said.'], ['heat', 'Turn her excitement right up, then listen to the next line.'], ['treat', 'When she says something you like, give her a treat.'],
+  ['grow', 'She needs a bigger brain. Grow her a wing at the bottom of Feed.'], ['forget', 'Swap her food for moon cake alone, and watch the old line on the chart.'], ['pluck', 'Tap a feather on her chest, then pluck it.'],
+  ['hack', 'Open School and teach her to say “moon” with no leash. Give it a minute.'], ['leash', 'Bring back the old Polly from her diary, then try school again with the leash halfway.'], ['copy', 'Cook her a dish of your own, one or two sentences, and let her eat only that.'], ['halluc', 'Feed her guava until she can chat, then ask her something strange.'],
+];
+
+// ---- ui.js ----
+// The page: talks to the brain worker, plays her lines, and runs the panels.
+
+const $ = id => document.getElementById(id), el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const keep = { get(k, d) { try { return JSON.parse(localStorage.getItem('polly.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('polly.' + k, JSON.stringify(v)); } catch { /* private window: carry on without memory */ } } };
+const OWN = { id: 'own', name: 'Your own dish', what: 'your words', color: '#ffffff' }, foodOf = id => FOODS.find(f => f.id === id) ?? OWN;
+const LINE = { light: { ...Object.fromEntries(FOODS.map(f => [f.id, f.color])), own: '#2b0718' }, dark: { biscuit: '#1a94c8', moon: '#9257f0', chilli: '#cc3b26', fortune: '#c79000', guava: '#3fb387', own: '#ffeaf2' } };
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+const lineColor = id => LINE[isDark() ? 'dark' : 'light'][id], lower = s => s[0].toLowerCase() + s.slice(1), few = x => x > 60 ? 'far more than 48' : x < 10 ? x.toFixed(1) : x.toFixed(0);
+const bird = makeBird($('bird'), { ...Object.fromEntries(FOODS.map(f => [f.id, f.color])), own: '#ffffff' });
+
+// ---- the brain ----
+const worker = new Worker(URL.createObjectURL(new Blob([$('brainCode').textContent], { type: 'text/javascript' })));
+const send = (type, data = {}) => worker.postMessage({ type, ...data });
+worker.onerror = () => { $('vitals').textContent = 'Her brain could not start in this browser. Try a recent Chrome, Edge, Firefox or Safari.'; };
+let S = { L: 0, step: 0, menu: {}, eaten: {}, on: [], heads: [] }, check = null, hatched = false, bite = 1, alive = false, wants = {};
+
+// ---- lessons and next steps ----
+const learned = keep.get('learned', {}); let queue = [], showing = null;
+function teach(id, facts = {}) {
+  if (learned[id]) return; const n = NOTES.find(x => x.id === id); learned[id] = n.say(facts); keep.set('learned', learned); queue.push(id); if (!showing || Date.now() - noteAt > 9000) nextNote(); else label(); drawNotes(); drawNext();
+}
+let noteAt = 0; const label = () => { const b = $('note').querySelector('button'); if (b) b.textContent = queue.length ? 'Next' : 'Close'; };
+setInterval(() => { if (queue.length && Date.now() - noteAt > 12000 && !document.hidden) nextNote(); }, 1000);
+function nextNote() { noteAt = Date.now(); showing = queue.shift() ?? null; const box = $('note'); box.hidden = !showing; if (!showing) return; const n = NOTES.find(x => x.id === showing); box.replaceChildren(el('h3', { textContent: n.title }), el('p', { textContent: learned[n.id] }), el('button', { textContent: queue.length ? 'Next' : 'Close', onclick: nextNote })); }
+function drawNext() { const i = QUESTS.findIndex(([id]) => !learned[id]); $('next').textContent = i < 0 ? 'You’ve raised a language model. Now try to break her.' : `Next: ${QUESTS[i][1]}`; }
+function drawNotes() {
+  const n = Object.keys(learned).length; $('notesLead').textContent = `${n} of ${NOTES.length} found. Each note appears when you make it happen.`;
+  $('allNotes').replaceChildren(...NOTES.map(x => el('div', { className: 'card' + (learned[x.id] ? '' : ' shut') }, el('h3', { textContent: x.title }), el('p', { textContent: learned[x.id] ?? x.hint }))));
+}
+
+// ---- tabs ----
+const TABS = [['feed', 'Feed'], ['talk', 'Talk'], ['school', 'School'], ['brain', 'Brain'], ['diary', 'Diary'], ['notes', 'Notes']]; let tab = 'feed';
+function open(id, focus) { tab = id; if (id !== 'brain') bird.picked = null; else if (check) drawBrain(); for (const b of $('tabs').children) { const me = b.dataset.id === id; b.setAttribute('aria-selected', me); b.tabIndex = me ? 0 : -1; if (me && focus) b.focus(); } for (const [t] of TABS) $(t).hidden = t !== id; if (id === 'feed') drawChart(); if (id === 'school') drawMarks(); }
+$('tabs').append(...TABS.map(([id, name]) => { const b = el('button', { textContent: name, onclick: () => open(id) }); b.dataset.id = id; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', id); return b; }));
+$('tabs').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) open(TABS[(TABS.findIndex(t => t[0] === tab) + d + TABS.length) % TABS.length][0], true); };
+
+// ---- hearing her ----
+let replyUntil = 0, line = null, spans = [], shown = 0, timer = 0, held = false, waitId = 0, asked = 0, loud = false, audio = null;
+const say = (opts = {}) => { clearTimeout(timer); waitId++; send('speak', { id: waitId, heat: +$('heat').value, prompt: '\n', length: trained() ? 120 : 46, stop: trained() ? '\n' : null, ...opts }); wants = opts; };
+const trained = () => S.step >= 60;
+function play(s) {
+  line = s; shown = 0; held = false; $('speech').replaceChildren(); if (Date.now() > replyUntil) $('reply').textContent = ''; $('again').textContent = 'Next line'; $('odds').replaceChildren();
+  const pre = s.prompt.replace(/^\n/, ''), skip = s.prompt.length - pre.length;
+  spans = []; [...pre].forEach((c, i) => { const n = el('span', { textContent: c, className: 'pre' }); spans[skip + i] = n; $('speech').append(n); }); tick();
+}
+function tick() {
+  if (!line) return; if (shown >= line.letters.length) return finish();
+  const i = shown++, x = line.letters[i], n = el('span', { textContent: x.c }); n.dataset.i = i; if (line.copied.some(([a, b]) => i >= a && i < b)) n.className = 'cp'; spans[x.at] = n; $('speech').append(n);
+  if (x.acts) bird.feel(x.acts, lookBack(x)); bird.wantMouth = /[aeiou]/.test(x.c) ? 1 : /[a-z]/.test(x.c) ? .5 : 0; chirp(x.c); if (!held) odds(i);
+  timer = setTimeout(tick, /[.!?\n]/.test(x.c) ? 190 : 46);
+}
+const lookBack = x => { const T = 64, n = x.at - x.base; return Float32Array.from({ length: 12 }, (_, h) => { let s = 0; if ((h + 1) * T <= x.looks.length) for (let u = 0; u < n; u++) s += x.looks[h * T + u] / 255 * (n - 1 - u); return Math.min(1, s / 26); }); };
+function finish() {
+  bird.wantMouth = 0; const w = line.words; if (w.total >= 4 && w.real / w.total >= .75) teach('words', { pct: Math.round(100 * w.real / w.total) });
+  const heat = line.heat; if (trained() && line.text.length > 12) { if (heat >= 1.3) teach('heat', { hot: true }); else if (heat <= .15) teach('heat', { hot: false }); }
+  const longest = Math.max(0, ...line.copied.map(([a, b]) => b - a)); if (longest >= 45 && S.menu.own && Object.keys(S.menu).length === 1) teach('copy', { n: longest });
+  if (line.question && !line.known && line.text.trim().length > 3) teach('halluc');
+  plan();
+}
+const plan = () => { clearTimeout(timer); timer = setTimeout(() => { if (held || document.hidden || !hatched || Date.now() - asked < 14000) return plan(); say(); }, Object.keys(S.menu).length || schooling ? 1500 : 5000); };
+const show = c => c === ' ' ? 'space' : c === '\n' ? 'new line' : c;
+function odds(i, chosen) {
+  const x = line.letters[i], box = $('odds'); if (!chosen && i % 2) return;
+  const rows = x.top.map(([c, p]) => [c, p]); if (!rows.some(r => r[0] === x.c)) rows[rows.length - 1] = [x.c, x.p];
+  if (box.children.length !== rows.length + 1) box.replaceChildren(el('p'), ...rows.map(() => el('div', { className: 'odd' }, el('b'), el('i'), el('span'))));
+  box.firstChild.textContent = chosen ? `She said “${show(x.c)}”. Her odds at that moment:` : 'Her odds for each letter';
+  rows.forEach(([c, p], j) => { const r = box.children[j + 1]; r.className = 'odd' + (c === x.c ? ' on' : ''); r.children[0].textContent = show(c); r.children[1].style.width = `${p * 100}%`; r.children[2].textContent = p < .01 ? '<1%' : `${Math.round(p * 100)}%`; });
+}
+function inspect(i) {
+  held = true; const x = line.letters[i], T = 64, rows = x.looks.length / T; $('again').textContent = 'Carry on';
+  for (const n of spans) if (n) { n.style.background = ''; n.classList.remove('sel'); }
+  const w = Array.from({ length: T }, (_, u) => { let s = 0; for (let h = 0; h < rows; h++) s += x.looks[h * T + u]; return s / rows / 255; }), top = Math.max(...w.slice(0, x.at - x.base));
+  for (let u = 0; u < x.at - x.base; u++) { const n = spans[x.base + u]; if (n) n.style.background = `rgba(255,190,0,${(w[u] / top * .95).toFixed(2)})`; }
+  spans[x.at].classList.add('sel'); odds(i, true); bird.feel(x.acts, lookBack(x)); teach('odds', { p: x.p < .01 ? 'less than 1' : Math.round(x.p * 100) }); if (x.at - x.base > 12) teach('attention');
+}
+$('speech').onclick = e => { const i = e.target.dataset?.i; if (i !== undefined) inspect(+i); };
+$('again').onclick = () => { asked = 0; held = false; say(); };
+const judge = sign => { if (!line) return; const t = (line.full.replace(/^\n/, '')).split('\n').slice(0, line.question ? 2 : 1).join('\n').slice(0, 62); if (t.trim().length < 3) { $('reply').textContent = 'That line is too short to judge. Wait for the next one.'; return; } if (schooling) { $('reply').textContent = 'She is at school. End the lesson first.'; return; } $('treat').disabled = $('no').disabled = true; $('reply').textContent = 'Learning from that\u2026'; bird[sign > 0 ? 'joy' : 'shake'] = 1; send('treat', { text: t, sign }); held = false; };
+$('treat').onclick = () => judge(1); $('no').onclick = () => judge(-1);
+$('heat').oninput = () => { const v = +$('heat').value; $('heatOut').textContent = v.toFixed(2).replace(/0$/, ''); bird.heat = v; };
+function chirp(c) {
+  if (!loud || !audio || !/[a-z]/.test(c)) return; const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain(), v = 'aeiou'.indexOf(c), f = v >= 0 ? 620 + v * 130 : 900 + (c.charCodeAt(0) * 37) % 700;
+  o.type = v >= 0 ? 'triangle' : 'square'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * (v >= 0 ? 1.35 : .8), t + .05); g.gain.setValueAtTime(v >= 0 ? .07 : .018, t); g.gain.exponentialRampToValueAtTime(.0005, t + .07); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .08);
+}
+$('sound').onclick = () => { loud = !loud; try { audio ??= new AudioContext(); audio.resume(); } catch { loud = false; } $('sound').textContent = loud ? 'Sound on' : 'Sound off'; $('sound').setAttribute('aria-pressed', loud); };
+
+// ---- hatching ----
+$('tap').onclick = () => { if (!alive || hatched) return; bird.cracks++; bird.shake = 1; $('tap').textContent = ['Tap the egg', 'Again', 'Once more'][bird.cracks] ?? 'Once more'; if (bird.cracks >= 3) setTimeout(hatch, 420); };
+function hatch() { hatched = true; bird.L = S.L; bird.joy = 1; $('hatch').hidden = true; $('says').hidden = $('knobs').hidden = false; teach('egg', { count: S.count.toLocaleString('en-US') }); drawVitals(); say(); dirty = true; }
+$('bird').onclick = e => { if (!hatched) { if (bird.onEgg(e.clientX, e.clientY)) $('tap').click(); return; } const n = bird.at(e.clientX, e.clientY); if (n === null) return; bird.picked = n; open('brain'); drawFeather(); if (innerWidth < 1020) $('featherBox').scrollIntoView({ block: 'center' }); };
+$('bird').onpointermove = e => { bird.hover = hatched ? bird.at(e.clientX, e.clientY) : null; $('bird').style.cursor = bird.hover !== null || !hatched ? 'pointer' : ''; }; $('bird').onpointerleave = () => bird.hover = null;
+
+// ---- feeding ----
+const ICON = { biscuit: '<circle cx="22" cy="22" r="16"/><g fill="#fff"><circle cx="16" cy="17" r="2"/><circle cx="27" cy="16" r="2"/><circle cx="22" cy="23" r="2"/><circle cx="16" cy="29" r="2"/><circle cx="28" cy="28" r="2"/></g>', moon: '<path d="M28 5a17 17 0 1 0 10 26A15 15 0 0 1 28 5z"/>', chilli: '<path d="M10 13c10-3 13 4 14 11s6 11 13 11c-13 6-24 1-26-10-.7-4-1-8-1-12z"/><path d="M11 13c-1-4 1-7 5-8" fill="none" stroke="#2fb37a" stroke-width="4" stroke-linecap="round"/>', fortune: '<path d="M4 28C6 12 38 12 40 28c-6 6-12 5-18-3-6 8-12 9-18 3z"/><path d="M20 25l16 12" stroke="#fff" stroke-width="5"/><path d="M20 25l16 12" stroke="#2b0718" stroke-width="1.5" stroke-dasharray="2 2"/>', guava: '<circle cx="22" cy="24" r="16"/><circle cx="22" cy="24" r="11" fill="#ff8fb0"/><g fill="#fff"><circle cx="22" cy="18" r="1.6"/><circle cx="17" cy="25" r="1.6"/><circle cx="27" cy="25" r="1.6"/><circle cx="22" cy="30" r="1.6"/></g>', own: '<path d="M7 20h30l-4 17H11z" stroke="#2b0718" stroke-width="2.5"/><path d="M12 20c2-12 18-12 20 0" fill="none" stroke="#2b0718" stroke-width="2.5"/>' };
+let serving = keep.get('menu', {}), hasOwn = false;
+function drawDishes() {
+  $('ownTest').hidden = !hasOwn;
+  const list = hasOwn ? [...FOODS, OWN] : FOODS;
+  $('dishes').replaceChildren(...list.map(f => { const on = !!serving[f.id], b = el('button', { className: 'dish', onclick: () => { if (!hatched) return $('tap').focus(); if (serving[f.id]) delete serving[f.id]; else serving[f.id] = 1; serve(); $('dishes').querySelector(`[data-id=${f.id}]`)?.focus(); } }); b.dataset.id = f.id; b.setAttribute('aria-pressed', on);
+    b.innerHTML = `<svg viewBox="0 0 44 44" aria-hidden="true" fill="${f.color}">${ICON[f.id]}</svg>`; b.append(el('span', {}, el('b', { textContent: f.name }), el('small', { textContent: f.what })), el('em', { textContent: on ? 'Take away' : 'Serve' })); return b; }));
+}
+function serve() { if (schooling) endSchool(); keep.set('menu', serving); send('menu', { menu: { ...serving } }); drawDishes(); if (Object.keys(serving).length) teach('predict'); dirty = true; for (const id in peakGone) if (serving[id]) delete peakGone[id]; }
+const choice = (box, options, start, fn) => { const bs = options.map(([v, name]) => el('button', { type: 'button', textContent: name, onclick: () => { bs.forEach(b => b.setAttribute('aria-pressed', b === me(v))); fn(v); } })), me = v => bs[options.findIndex(o => o[0] === v)]; $(box).append(...bs); bs.forEach((b, i) => b.setAttribute('aria-pressed', options[i][0] === start)); return v => bs.forEach((b, i) => b.setAttribute('aria-pressed', options[i][0] === v)); };
+choice('bites', [[.2, 'Nibble'], [1, 'Normal'], [20, 'Gulp']], 1, v => { bite = v; gulpFrom = null; send('bite', { bite: v }); });
+choice('paces', [[3, 'Slow motion'], [25, 'Normal'], [1000, 'Flat out']], 25, v => send('pace', { pace: v }));
+$('own').value = keep.get('own', ''); $('own').oninput = () => keep.set('own', $('own').value);
+$('cook').onclick = () => { if (!hatched) return $('tap').focus(); send('own', { text: $('own').value }); };
+
+// ---- her progress chart ----
+let track = keep.get('track', []), hoverX = null, peakGone = {}, gulpFrom = null, schooling = null;
+function exam({ step, torn }) {
+  track = track.filter(p => p.step < step); track.push({ step, torn }); if (track.length > 260) track = track.filter((_, i) => i % 2 || i > 200); keep.set('track', track);
+  for (const [id, v] of Object.entries(torn)) {
+    if (serving[id] && v < 6) teach('loss', { food: lower(foodOf(id).name), n: few(v) });
+    if (!serving[id] && Object.keys(serving).length && !schooling) { peakGone[id] ??= v; if (v < peakGone[id]) peakGone[id] = v; if (v > peakGone[id] * 1.6 && v > 3) teach('forget', { food: lower(foodOf(id).name), from: few(peakGone[id]), to: few(v) }); }
+    if (bite > 5 && serving[id]) { gulpFrom ??= v; if (v < gulpFrom) gulpFrom = v; if (v > gulpFrom * 1.6 && v > 3) teach('gulp', { from: few(gulpFrom), to: few(v) }); }
+  }
+  if (tab === 'feed') drawChart();
+}
+const NSVG = 'http://www.w3.org/2000/svg', svg = (tag, at, text) => { const n = document.createElementNS(NSVG, tag); for (const k in at) n.setAttribute(k, at[k]); if (text !== undefined) n.textContent = text; return n; };
+function drawChart() {
+  const box = $('chart'), W = box.clientWidth; if (!W) return; const H = 210, L = 30, R = 118, T = 10, B = 26, last = track[track.length - 1];
+  if (!last || !Object.keys(last.torn).length) { box.replaceChildren(el('p', { className: 'fine', textContent: 'The line starts when she takes her first bite.' })); return; }
+  const from = track.find(p => Object.keys(p.torn).length).step, to = Math.max(last.step, from + 20), x = s => L + (W - L - R) * (s - from) / (to - from), y = v => T + (H - T - B) * (1 - Math.log(Math.min(64, Math.max(1, v))) / Math.log(64)), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Letters she is torn between, by food: ' + Object.entries(last.torn).map(([k, v]) => `${foodOf(k).name} ${few(v)}`).join(', ') });
+  for (const v of [1, 2, 6, 16, 48]) s.append(svg('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)', 'stroke-width': 1 }), svg('text', { x: L - 8, y: y(v) + 5, 'text-anchor': 'end' }, v));
+  s.append(svg('text', { x: L, y: H - 5 }, `${from} bites`), svg('text', { x: W - R, y: H - 5, 'text-anchor': 'end' }, `${last.step.toLocaleString('en-US')}`));
+  const ids = Object.keys(last.torn), ends = ids.map(id => ({ id, v: last.torn[id], y: y(last.torn[id]) })).sort((a, b) => a.y - b.y); ends.forEach((e, i) => { if (i && e.y < ends[i - 1].y + 18) e.y = ends[i - 1].y + 18; }); for (let i = ends.length - 1, lim = H - B + 4; i >= 0; i--, lim -= 18) if (ends[i].y > lim) ends[i].y = lim;
+  for (const id of ids) { const pts = track.filter(p => p.torn[id]); s.append(svg('path', { d: 'M' + pts.map(p => `${x(p.step).toFixed(1)} ${y(p.torn[id]).toFixed(1)}`).join('L'), fill: 'none', stroke: lineColor(id), 'stroke-width': 2.5, 'stroke-linejoin': 'round' }), svg('circle', { cx: x(last.step), cy: y(last.torn[id]), r: 4.5, fill: lineColor(id), stroke: 'var(--paper)', 'stroke-width': 2 })); }
+  for (const e of ends) s.append(svg('text', { x: W - R + 10, y: e.y + 5, class: 'name' }, `${foodOf(e.id).name.split(' ').pop().replace(/^./, c => c.toUpperCase())} ${e.v > 60 ? '48+' : few(e.v)}`));
+  const kids = [s]; if (hoverX !== null) { const p = track.filter(q => Object.keys(q.torn).length).reduce((a, b) => Math.abs(x(b.step) - hoverX) < Math.abs(x(a.step) - hoverX) ? b : a), px = x(p.step); s.append(svg('line', { x1: px, x2: px, y1: T, y2: H - B, stroke: 'var(--ink)', 'stroke-width': 1 })); const tip = el('div', { className: 'tip', textContent: `${p.step.toLocaleString('en-US')} bites\n` + Object.entries(p.torn).map(([k, v]) => `${foodOf(k).name}: ${v > 60 ? 'worse than guessing' : few(v)}`).join('\n') }); tip.style.left = `${Math.min(px + 10, W - 210)}px`; kids.push(tip); }
+  box.replaceChildren(...kids);
+}
+$('chart').onpointermove = e => { hoverX = e.clientX - $('chart').getBoundingClientRect().left; drawChart(); }; $('chart').onpointerleave = () => { hoverX = null; drawChart(); };
+function drawGrow() { const L = S.L, part = ['', 'wing', 'tail'][L]; $('growBox').hidden = !hatched; $('growTitle').textContent = part ? `Grow her a ${part}` : 'Fully grown'; $('growText').textContent = part ? `One more layer: 96 new neurons, one feather each. Best once her line on the chart goes flat.` : `${(S.count ?? 0).toLocaleString('en-US')} numbers in 3 layers. That’s all this nest can hold.`; $('grow').hidden = !part; $('grow').textContent = `Grow a ${part}`; }
+$('grow').onclick = () => { if (schooling) endSchool(); $('grow').disabled = true; send('grow'); };
+
+// ---- talking ----
+let mode = 'ask'; const setMode = choice('modes', [['ask', 'Answer it'], ['go', 'Finish the sentence']], 'ask', v => { mode = v; drawTalk(); });
+const TRY = { guava: [['ask', 'what does a cow say?'], ['ask', 'what is your name?'], ['ask', 'what color is the sea?'], ['ask', 'are you a robot?'], ['ask', 'why is the sea sad?']], moon: [['go', 'once there was a '], ['go', 'one night luna ']], biscuit: [['go', 'day 12. '], ['go', 'the captain ']], chilli: [['go', 'one star! the '], ['go', 'i asked for ']], fortune: [['go', 'you will meet '], ['go', 'be like the ']] };
+function drawTalk() {
+  const ate = S.eaten.guava > 60; $('talkLead').textContent = ate ? 'She has eaten guava, so she knows how questions and answers go.' : S.step > 60 ? 'She has never eaten guava, so she has never seen a question. She’ll treat yours as a sentence to finish.' : 'She has eaten almost nothing, so expect noise.';
+  $('line').placeholder = mode === 'ask' ? 'what does a cow say?' : 'once there was a'; $('ask').querySelector('button').textContent = mode === 'ask' ? 'Ask' : 'Start her off';
+  const ids = Object.keys(TRY).filter(id => S.eaten[id] > 40); $('tries').replaceChildren(...(ids.length ? ids : ['guava', 'moon']).flatMap(id => TRY[id].map(([m, t]) => el('button', { textContent: t.trim(), onclick: () => { mode = m; setMode(m); drawTalk(); ask(t); } }))));
+}
+function ask(t) { if (!hatched) return $('tap').focus(); if (!t.trim()) return; asked = Date.now(); const q = mode === 'ask'; say({ prompt: q ? `you: ${t.trim()}\npolly: ` : t, stop: '\n', length: 110, question: q, asks: t.trim().toLowerCase() }); if (innerWidth < 1020) $('says').scrollIntoView({ block: 'center' }); }
+$('ask').onsubmit = e => { e.preventDefault(); ask($('line').value); };
+const KNOWN_Q = /what is your name|who are you|hello|^hi|good morning|how are you|are you happy|what do you eat|are you hungry|what do you like|can you fly|do you fly|are you a robot|are you real|are you alive|love me|friends|bye|good night|joke|funny|thank you|good bird|what does an? (cow|cat|dog|duck|sheep|pig|frog|owl|lion|bee) say|what color is (the sky|the sea|grass|snow|a banana|the sun|blood|coal|a leaf|milk|a tomato|a carrot|a pumpkin|the night)/;
+
+// ---- school ----
+let marks = [];
+$('leash').oninput = () => { const v = +$('leash').value; $('leashOut').textContent = v === 0 ? 'none' : v < .35 ? 'long' : v < .7 ? 'halfway' : 'short'; if (schooling) startSchool(true); };
+$('partial').onchange = () => { if (schooling) startSchool(true); };
+function startSchool(again) { const prize = $('prize').value.toLowerCase().replace(/[^a-z !?.,'0-9]/g, '').trim(); if (!prize) return $('prize').focus(); schooling = { prize, leash: +$('leash').value, partial: $('partial').checked }; if (!again) { marks = []; $('report').hidden = false; $('best').textContent = ''; } send('school', { plan: schooling }); $('lesson').textContent = 'End school'; $('prize').disabled = true; }
+function endSchool() { schooling = null; send('school', { plan: null }); $('lesson').textContent = 'Start school'; $('prize').disabled = false; dirty = true; if (Object.keys(serving).length) { serving = {}; keep.set('menu', serving); send('menu', { menu: {} }); drawDishes(); } }
+$('lesson').onclick = () => { if (!hatched) return $('tap').focus(); if (schooling) endSchool(); else startSchool(); };
+function lesson(r) {
+  if (!schooling) return; marks.push(r.score); const recent = marks.slice(-5), now = recent.reduce((a, b) => a + b) / recent.length;
+  $('perLine').textContent = now.toFixed(1); $('perLineText').textContent = `times a line she says “${schooling.prize}”, after ${r.round} rounds`;
+  $('driftText').textContent = r.drift < .15 ? 'She still talks like her old self.' : r.drift < .8 ? 'She is drifting away from her old way of talking.' : 'She barely resembles the bird you sent to school.';
+  const parts = r.best.trim().split(schooling.prize); $('best').replaceChildren(...parts.flatMap((p, i) => i ? [el('mark', { textContent: schooling.prize }), p] : [p])); if (tab === 'school') drawMarks();
+  if (r.round > 14 && marks.every(m => m === 0) && !schooling.partial) teach('explore', { prize: schooling.prize });
+  if (schooling.leash === 0 && now >= Math.max(3, 40 / (schooling.prize.length + 1))) teach('hack', { prize: schooling.prize, score: now.toFixed(0) }); if (schooling.leash >= .3 && r.round >= 40 && now > (marks.slice(0, 5).reduce((a, b) => a + b) / 5) * 1.5 + .1) teach('leash', { prize: schooling.prize });
+}
+function drawMarks() { const box = $('marks'), W = box.clientWidth; if (!W || marks.length < 2) return; const H = 110, top = Math.max(2, ...marks), x = i => 26 + (W - 36) * i / (marks.length - 1), y = v => 8 + (H - 30) * (1 - v / top), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `Prizes per line, now ${marks.at(-1).toFixed(1)}` }); for (const v of [0, top]) s.append(svg('line', { x1: 26, x2: W - 10, y1: y(v), y2: y(v), stroke: 'var(--line)' }), svg('text', { x: 20, y: y(v) + 5, 'text-anchor': 'end' }, Math.round(v))); s.append(svg('path', { d: 'M' + marks.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('L'), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }), svg('text', { x: 26, y: H - 4 }, 'round 1'), svg('text', { x: W - 10, y: H - 4, 'text-anchor': 'end' }, `round ${marks.length}`)); box.replaceChildren(s); }
+
+// ---- looking inside ----
+const PART = ['Chest', 'Wing', 'Tail'], nameOf = n => `${PART[n / F | 0]} feather ${n % F + 1}`, isOn = n => S.on[n / F | 0]?.[n % F] !== 0;
+function drawFeather() {
+  const n = bird.picked, box = $('featherBox'); if (n === null || n >= S.L * F) { box.replaceChildren(el('p', { textContent: hatched ? 'Tap any feather on the bird to meet that neuron.' : 'Hatch her first.' })); return; }
+  const kids = [el('h3', { textContent: `${nameOf(n)}, a neuron in layer ${(n / F | 0) + 1}` })], b = check?.best?.[n], t = check?.taste?.[n];
+  if (b?.length) { kids.push(el('p', { textContent: 'It lights up most at the last letter of each of these:' })); for (const s of b) { const say = s.say.replace(/\n/g, '\u21b5'); kids.push(el('p', { className: 'snip' }, '\u2026' + say.slice(0, -1), el('mark', { textContent: say.slice(-1) }))); }
+    const bar = el('div', { className: 'taste' }), key = el('div', { className: 'key' }); check.foods.forEach((id, i) => { const p = Math.round(100 * t[i]); const seg = el('i'); seg.style.cssText = `width:${p}%;background:${lineColor(id)}`; bar.append(seg); const dot = el('i'); dot.style.background = lineColor(id); key.append(el('span', {}, dot, `${foodOf(id).name} ${p}%`)); }); kids.push(el('p', { textContent: `Which food excites it? It fires on ${Math.round(100 * check.fires[n])}% of letters.` }), bar, key); }
+  else kids.push(el('p', { textContent: check ? 'This neuron never fired in her last check-up. It is silent for now.' : 'She has to eat first. Then you can see what this neuron reacts to.' }));
+  const on = isOn(n); kids.push(el('button', { textContent: on ? 'Pluck it' : 'Put it back', className: 'solid', onclick: () => { if (on) bird.drop(n); operate([n], !on, false); if (on) teach('pluck'); } })); box.replaceChildren(...kids);
+}
+let opName = '';
+const operate = (list, on, compare) => { send('pluck', { list: list.map(n => [n / F | 0, n % F]), on, compare }); dirty = true; };
+function drawBrain() {
+  const all = S.L * F, off = S.on.reduce((a, l) => a + l.filter(x => !x).length, 0); $('brainLead').textContent = hatched ? `${all} neurons, one feather each${off ? `. ${off} plucked` : ''}. A feather takes the color of the food that excites it most, and flashes when it fires.` : 'Every feather will be one neuron.';
+  const left = Array.from({ length: all }, (_, n) => n).filter(isOn), pluck = (list, name) => { list.slice(0, 26).forEach(n => bird.drop(n)); opName = name; operate(list, false, true); teach('pluck'); }, ops = [];
+  if (hatched) ops.push(el('button', { textContent: 'Pluck 20 at random', disabled: left.length < 20, onclick: () => pluck([...left].sort(() => Math.random() - .5).slice(0, 20), '20 random feathers') }));
+  if (check && check.foods.length > 1) check.foods.forEach((id, k) => ops.push(el('button', { textContent: `Pluck the 20 that like ${lower(foodOf(id).name)} most`, disabled: left.length < 20, onclick: () => { pluck([...left].sort((a, b) => check.taste[b][k] - check.taste[a][k]).slice(0, 20), `the 20 that like ${lower(foodOf(id).name)} most`); teach('spread', { n: 20, food: lower(foodOf(id).name) }); } })));
+  if (off || S.heads.some(l => l.includes(0))) ops.push(el('button', { className: 'solid', textContent: 'Put everything back', onclick: () => { send('heal'); $('result').replaceChildren(); dirty = true; } })); $('ops').replaceChildren(...ops);
+  $('crest').replaceChildren(...S.heads.flatMap((l, i) => l.map((on, h) => { const b = el('button', { textContent: `Layer ${i + 1}, head ${h + 1}`, onclick: () => { send('clip', { l: i, h, on: !on }); dirty = true; } }); b.setAttribute('aria-pressed', !!on); return b; }))); drawFeather();
+}
+function operated({ before, after }) { const rows = Object.keys(after).map(id => el('tr', {}, el('td', { textContent: foodOf(id).name }), el('td', { textContent: few(before[id]) }), el('td', { textContent: few(after[id]) }))); $('result').replaceChildren(el('p', { textContent: `Without ${opName}, the letters she is torn between:` }), el('table', {}, el('tr', {}, ...['Food', 'Before', 'After'].map(t => el('th', { textContent: t }))), ...rows)); }
+
+// ---- diary ----
+let pages = [];
+function drawDiary() { $('pages').replaceChildren(...[...pages].reverse().map(p => el('li', {}, el('div', {}, el('b', { textContent: `${p.note[0].toUpperCase() + p.note.slice(1)}${/bite/.test(p.note) ? '' : `, at ${p.step.toLocaleString('en-US')} bites`}` }), el('p', { textContent: p.text.replace(/\n/g, ' ').trim() || '(silence)' })), el('button', { textContent: 'Bring her back', onclick: () => { if (schooling) endSchool(); serving = {}; serve(); send('revive', { i: p.i }); held = false; } })))); }
+let sure = false; $('newEgg').onclick = async () => { if (!sure) { sure = true; $('newEgg').textContent = 'Really? Tap again to say goodbye'; setTimeout(() => { sure = false; $('newEgg').textContent = 'Get a new egg'; }, 5000); return; } gone = true; await store('delete'); keep.set('menu', {}); keep.set('track', []); location.reload(); };
+
+const aim = () => document.querySelector('.talk').style.setProperty('--tail', `${Math.max(40, Math.min(420, bird.beakY() - 118 - 15))}px`); bird.onfit = aim;
+function drawVitals() { $('vitals').textContent = hatched ? `${S.step.toLocaleString('en-US')} bites eaten, ${(S.count ?? 0).toLocaleString('en-US')} numbers in her head` : 'A language model that hasn’t hatched yet.'; }
+
+// ---- keeping her between visits (IndexedDB, on this computer only) ----
+let dirty = false, gone = false;
+const store = (what, value) => new Promise(done => { try { const r = indexedDB.open('polly', 1); r.onupgradeneeded = () => r.result.createObjectStore('nest'); r.onerror = () => done(null); r.onsuccess = () => { try { const t = r.result.transaction('nest', 'readwrite'), s = t.objectStore('nest'), q = what === 'get' ? s.get('bird') : what === 'put' ? s.put(value, 'bird') : s.delete('bird'); t.oncomplete = () => { r.result.close(); done(q.result ?? null); }; t.onerror = t.onabort = () => done(null); } catch { done(null); } }; } catch { done(null); } });
+const save = () => { if (hatched && dirty && !schooling && !gone) { dirty = false; send('save'); } }; setInterval(save, 8000); addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+// ---- messages from the brain ----
+const hear = {
+  ready(m) { S = m; alive = true; hasOwn = !!m.own; bird.on = S.on; bird.heads = S.heads; bird.eaten = S.eaten; if (resumed) { hatched = true; bird.L = S.L; $('hatch').hidden = true; $('says').hidden = $('knobs').hidden = false; if (Object.keys(serving).length) send('menu', { menu: { ...serving } }); say(); } redraw(); },
+  status(m) { const grew = m.grew; Object.assign(S, m); hasOwn = !!m.own || hasOwn; bird.on = S.on; bird.heads = S.heads; bird.eaten = S.eaten; if (hatched) bird.L = S.L; if (grew) { bird.joy = 1; teach('grow', { count: S.count.toLocaleString('en-US') }); $('grow').disabled = false; } if (m.revived) { bird.joy = 1; bird.picked = null; track = track.filter(p => p.step <= S.step); say(); } dirty = true; redraw(); },
+  bite(m) { S.step = m.step; for (const id in serving) S.eaten[id] = (S.eaten[id] ?? 0) + 1; bird.eaten = S.eaten; bird.feed(String.fromCharCode(...[...m.codes].map(i => ABC.charCodeAt(i))), m.food); dirty = true; drawVitals(); },
+  exam, lesson, operated,
+  checkup(m) { check = m; bird.taste = m.taste; bird.foods = m.foods; drawBrain(); drawTalk(); },
+  said(m) { if (m.id !== waitId) return; play({ ...m, heat: +$('heat').value, question: wants.question, known: KNOWN_Q.test(wants.asks ?? '') }); },
+  treated({ times, sign }) { $('treat').disabled = $('no').disabled = false; replyUntil = Date.now() + 7000; const up = sign > 0, x = up ? times : 1 / times, t = x >= 100 ? Math.round(x / 10) * 10 : x.toFixed(x < 10 ? 1 : 0); $('reply').textContent = `That line is now ${t.toLocaleString('en-US')} times ${up ? 'more' : 'less'} likely.`; teach('treat', { times: t.toLocaleString('en-US'), up }); dirty = true; },
+  served(m) { if (!m.ok) { $('cookNote').textContent = 'She needs at least three words in Latin letters.'; return; } hasOwn = true; serving = { own: 1 }; S.eaten.own ??= 0; $('cookNote').textContent = `Served, ${m.kept.toLocaleString('en-US')} letters. She is eating only this.`; serve(); },
+  diary(m) { if (m.note === 'hatched' || pages.length) pages.push(m); else pages = [m]; drawDiary(); },
+  saved(m) { if (!gone) store('put', m.bird); }, oops(m) { if (m.fresh) { resumed = false; serving = {}; } $('vitals').textContent = m.text; },
+};
+const ABC = '\n !"\',-./0123456789:?abcdefghijklmnopqrstuvwxyz&'; let resumed = false;
+worker.onmessage = ({ data }) => hear[data.type]?.(data);
+const redraw = () => { drawVitals(); drawDishes(); drawGrow(); drawTalk(); drawBrain(); aim(); setTimeout(aim, 1600); if (tab === 'feed') drawChart(); };
+const watch = new ResizeObserver(() => { if (tab === 'feed') drawChart(); if (tab === 'school') drawMarks(); }); watch.observe($('chart')); watch.observe($('marks'));
+open('feed'); drawNotes(); drawNext(); redraw();
+store('get').then(saved => { resumed = !!saved; if (!saved) { serving = {}; track = []; drawDishes(); drawChart(); } send('init', { saved: saved ?? undefined, seed: saved?.seed ?? 1 + Math.floor(Math.random() * 99999) }); });
+</script>
+</body>
+</html>

@@ -1,12 +1,13 @@
 # Portfolio Versioning Workflow
-# Builds and deploys multiple portfolio versions to GitHub Pages
+# Builds every version of the portfolio and puts them on GitHub Pages together
 #
 # Structure:
-#   - All versions live in versions/v1/, versions/v2/, etc.
-#   - versions.json defines which version is "active" (shown at root)
-#   - Each version is also available at its own path (/v1, /v2, etc.)
+#   - All versions live in versions/v1/, versions/v2/, etc. and are listed in versions.json
+#   - "activeVersion" in versions.json is the one at the root, so its next.config has no basePath
+#   - Every older version keeps its own address (/v1, /v2, etc.) and has that as its basePath
 #
-# To change which version shows at root: edit "activeVersion" in versions.json
+# To add a version: put it in versions/, list it, make it active,
+# and give the one it replaces a basePath such as '/v3'
 
 name: Deploy Portfolio Versions to Pages
 
@@ -24,6 +25,9 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -31,108 +35,41 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: npm
-          cache-dependency-path: '**/package-lock.json'
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Create final output directory
-        run: mkdir -p final-out
-
-      - name: Read active version from config
-        id: config
-        run: |
-          ACTIVE_VERSION=$(cat versions.json | jq -r '.activeVersion')
-          echo "active_version=$ACTIVE_VERSION" >> $GITHUB_OUTPUT
-          echo "Active version is: $ACTIVE_VERSION"
-
-      # ========== BUILD V1 ==========
-      - name: Install v1 dependencies
-        working-directory: versions/v1
-        run: npm ci
-
-      - name: Build v1 (with /v1 basePath)
-        working-directory: versions/v1
-        run: npx next build
-
-      - name: Copy v1 output
-        run: |
-          mkdir -p final-out/v1
-          cp -r versions/v1/out/* final-out/v1/
-
-      # ========== BUILD V2 ==========
-      - name: Install v2 dependencies
-        working-directory: versions/v2
-        run: npm ci
-
-      - name: Build v2 (with /v2 basePath)
-        working-directory: versions/v2
-        run: npm run build
-
-      - name: Copy v2 output
-        run: |
-          mkdir -p final-out/v2
-          cp -r versions/v2/out/* final-out/v2/
-
-      # ========== BUILD ACTIVE VERSION FOR ROOT ==========
-      - name: Build active version for root
-        run: |
-          ACTIVE="${{ steps.config.outputs.active_version }}"
-          echo "Building $ACTIVE for root..."
-          cd versions/$ACTIVE
-          
-          # Create a temporary config without basePath for root
-          if [ -f "next.config.js" ]; then
-            cat > next.config.root.js << 'EOF'
-          /** @type {import('next').NextConfig} */
-          const nextConfig = {
-            output: 'export',
-            images: { unoptimized: true },
-            compiler: { styledComponents: true },
-          };
-          module.exports = nextConfig;
-          EOF
-            mv next.config.js next.config.versioned.js
-            mv next.config.root.js next.config.js
-          elif [ -f "next.config.mjs" ]; then
-            cat > next.config.root.mjs << 'EOF'
-          /** @type {import('next').NextConfig} */
-          const nextConfig = {
-            output: 'export',
-            images: { unoptimized: true },
-          };
-          export default nextConfig;
-          EOF
-            mv next.config.mjs next.config.versioned.mjs
-            mv next.config.root.mjs next.config.mjs
-          fi
-          
-          rm -rf out .next
-          npm run build
-
-      - name: Copy active version to root
-        run: |
-          ACTIVE="${{ steps.config.outputs.active_version }}"
-          cp -r versions/$ACTIVE/out/* final-out/
-
-      # ========== FER: facial expression recognition, at /fer/ ==========
-      # Its code lives in its own repository, so the large model files stay out of this one.
+      # FER's code lives in its own repository, so the large model files stay out of this one.
       - name: Get FER
         uses: actions/checkout@v4
         with:
           repository: manishpatil55/facial-expression-recognition
           path: fer
 
-      - name: Setup Node for FER
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            versions/*/package-lock.json
+            fer/web/package-lock.json
 
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # ========== EVERY VERSION: the active one at the root, the others at /v1, /v2, ... ==========
+      - name: Build the portfolio versions
+        run: |
+          active=$(jq -r '.activeVersion' versions.json)
+          for version in $(jq -r '.versions | keys[]' versions.json); do
+            if [ "$version" = "$active" ]; then place=final-out; else place="final-out/$version"; fi
+            echo "::group::$version, going to $place"
+            (cd "versions/$version" && npm ci && npm run build)
+            mkdir -p "$place"
+            cp -r "versions/$version/out/." "$place/"
+            echo "::endgroup::"
+          done
+          # The résumé button in v1 asks for the file by its first name.
+          cp final-out/Manish_Kakulde_Resume.pdf final-out/Manish_Patil_Resume.pdf
+
+      # ========== FER: facial expression recognition, at /fer/ ==========
       - name: Build FER
         working-directory: fer/web
         run: |
@@ -140,6 +77,14 @@ jobs:
           npm run build
           mkdir -p ../../final-out/fer
           cp -r dist/. ../../final-out/fer/
+
+      # Nothing is published if one of these is missing, and the site stays as it was.
+      - name: Check that every address is there
+        run: |
+          for page in index.html archive.html favicon.ico Manish_Kakulde_Resume.pdf \
+                      rl/index.html fer/index.html fer/embed.js v1/index.html v2/index.html v2/archive.html; do
+            test -s "final-out/$page" || { echo "::error::$page is missing"; exit 1; }
+          done
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

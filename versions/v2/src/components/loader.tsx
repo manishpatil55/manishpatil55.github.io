@@ -48,7 +48,7 @@ const Loader = ({ finishLoading }: LoaderProps) => {
             />
 
             <img
-              src={`/alien-monster.gif?t=${Date.now()}`}
+              src={`/v2/alien-monster.gif?t=${Date.now()}`}
               alt="Loading..."
               className="w-64 h-64 md:w-80 md:h-80 object-contain relative z-10"
             />

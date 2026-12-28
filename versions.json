@@ -1,5 +1,5 @@
 {
-    "activeVersion": "v2",
+    "activeVersion": "v3",
     "versions": {
         "v1": {
             "name": "OG Dev Portfolio",
@@ -12,6 +12,12 @@
             "path": "versions/v2",
             "created": "2026-01-21",
             "description": "Redesigned portfolio with new design system"
+        },
+        "v3": {
+            "name": "Side Quests",
+            "path": "versions/v3",
+            "created": "2026-12-28",
+            "description": "A tiny planet drawn live in ASCII letters, with a project at every stop"
         }
     }
 }

@@ -1,0 +1,24 @@
+{
+  "name": "manishpatil55.github.io",
+  "version": "5.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build"
+  },
+  "dependencies": {
+    "@fontsource-variable/anek-latin": "5.3.1",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "next": "16.1.4",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "25.0.9",
+    "@types/react": "19.2.9",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.188.0",
+    "typescript": "5.9.3"
+  }
+}
