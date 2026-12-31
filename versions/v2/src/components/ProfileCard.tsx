@@ -1,21 +1,22 @@
 'use client';
 
-import React, { useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useEffect, useRef } from 'react';
 import './ProfileCard.css';
 
+/**
+ * Based on ProfileCard from reactbits.dev. The card follows the pointer on springs and
+ * only `transform` and `opacity` ever change, so nothing is repainted while it moves.
+ */
 interface ProfileCardProps {
     avatarUrl: string;
-    iconUrl?: string;
-    grainUrl?: string;
-    innerGradient?: string;
-    behindGlowEnabled?: boolean;
+    /** The photo while nobody points at the card. It fades into `avatarUrl`. */
+    restAvatarUrl?: string;
+    miniAvatarUrl?: string;
     behindGlowColor?: string;
-    behindGlowSize?: string;
     className?: string;
     enableTilt?: boolean;
     enableMobileTilt?: boolean;
     mobileTiltSensitivity?: number;
-    miniAvatarUrl?: string;
     name?: string;
     title?: string;
     handle?: string;
@@ -25,375 +26,174 @@ interface ProfileCardProps {
     onContactClick?: () => void;
 }
 
-const DEFAULT_INNER_GRADIENT = 'linear-gradient(145deg,#60496e8c 0%,#71C4FF44 100%)';
+const clamp = (v: number) => Math.min(1, Math.max(-1, v));
 
-const ANIMATION_CONFIG = {
-    INITIAL_DURATION: 1200,
-    INITIAL_X_OFFSET: 70,
-    INITIAL_Y_OFFSET: 60,
-    DEVICE_BETA_OFFSET: 20,
-    ENTER_TRANSITION_MS: 180
-} as const;
-
-const clamp = (v: number, min = 0, max = 100): number => Math.min(Math.max(v, min), max);
-const round = (v: number, precision = 3): number => parseFloat(v.toFixed(precision));
-const adjust = (v: number, fMin: number, fMax: number, tMin: number, tMax: number): number =>
-    round(tMin + ((tMax - tMin) * (v - fMin)) / (fMax - fMin));
-
-const ProfileCardComponent: React.FC<ProfileCardProps> = ({
-    avatarUrl = '<Placeholder for avatar URL>',
-    iconUrl, // Optional default removed to avoid broken image icon
-    grainUrl, // Optional default removed
-    innerGradient,
-    behindGlowEnabled = true,
-    behindGlowColor,
-    behindGlowSize,
+const ProfileCard = ({
+    avatarUrl,
+    restAvatarUrl,
+    miniAvatarUrl,
+    behindGlowColor = '#64ffda',
     className = '',
     enableTilt = true,
     enableMobileTilt = false,
     mobileTiltSensitivity = 5,
-    miniAvatarUrl,
-    name = 'Javi A. Torres',
-    title = 'Software Engineer',
-    handle = 'javicodes',
-    status = 'Online',
+    name = '',
+    title = '',
+    handle = '',
+    status = '',
     contactText = 'Contact',
     showUserInfo = true,
     onContactClick
-}) => {
-    const wrapRef = useRef<HTMLDivElement>(null);
-    const shellRef = useRef<HTMLDivElement>(null);
-
-    const enterTimerRef = useRef<number | null>(null);
-    const leaveRafRef = useRef<number | null>(null);
-
-    const tiltEngine = useMemo(() => {
-        if (!enableTilt) return null;
-
-        let rafId: number | null = null;
-        let running = false;
-        let lastTs = 0;
-
-        let currentX = 0;
-        let currentY = 0;
-        let targetX = 0;
-        let targetY = 0;
-
-        const DEFAULT_TAU = 0.14;
-        const INITIAL_TAU = 0.6;
-        let initialUntil = 0;
-
-        const setVarsFromXY = (x: number, y: number) => {
-            const shell = shellRef.current;
-            const wrap = wrapRef.current;
-            if (!shell || !wrap) return;
-
-            const width = shell.clientWidth || 1;
-            const height = shell.clientHeight || 1;
-
-            const percentX = clamp((100 / width) * x);
-            const percentY = clamp((100 / height) * y);
-
-            const centerX = percentX - 50;
-            const centerY = percentY - 50;
-
-            const properties = {
-                '--pointer-x': `${percentX}%`,
-                '--pointer-y': `${percentY}%`,
-                '--background-x': `${adjust(percentX, 0, 100, 35, 65)}%`,
-                '--background-y': `${adjust(percentY, 0, 100, 35, 65)}%`,
-                '--pointer-from-center': `${clamp(Math.hypot(percentY - 50, percentX - 50) / 50, 0, 1)}`,
-                '--pointer-from-top': `${percentY / 100}`,
-                '--pointer-from-left': `${percentX / 100}`,
-                '--rotate-x': `${round(-(centerX / 5))}deg`,
-                '--rotate-y': `${round(centerY / 4)}deg`
-            } as Record<string, string>;
-
-            for (const [k, v] of Object.entries(properties)) wrap.style.setProperty(k, v);
-        };
-
-        const step = (ts: number) => {
-            if (!running) return;
-            if (lastTs === 0) lastTs = ts;
-            const dt = (ts - lastTs) / 1000;
-            lastTs = ts;
-
-            const tau = ts < initialUntil ? INITIAL_TAU : DEFAULT_TAU;
-            const k = 1 - Math.exp(-dt / tau);
-
-            currentX += (targetX - currentX) * k;
-            currentY += (targetY - currentY) * k;
-
-            setVarsFromXY(currentX, currentY);
-
-            const stillFar = Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05;
-
-            if (stillFar || document.hasFocus()) {
-                rafId = requestAnimationFrame(step);
-            } else {
-                running = false;
-                lastTs = 0;
-                if (rafId) {
-                    cancelAnimationFrame(rafId);
-                    rafId = null;
-                }
-            }
-        };
-
-        const start = () => {
-            if (running) return;
-            running = true;
-            lastTs = 0;
-            rafId = requestAnimationFrame(step);
-        };
-
-        return {
-            setImmediate(x: number, y: number) {
-                currentX = x;
-                currentY = y;
-                setVarsFromXY(currentX, currentY);
-            },
-            setTarget(x: number, y: number) {
-                targetX = x;
-                targetY = y;
-                start();
-            },
-            toCenter() {
-                const shell = shellRef.current;
-                if (!shell) return;
-                this.setTarget(shell.clientWidth / 2, shell.clientHeight / 2);
-            },
-            beginInitial(durationMs: number) {
-                initialUntil = performance.now() + durationMs;
-                start();
-            },
-            getCurrent() {
-                return { x: currentX, y: currentY, tx: targetX, ty: targetY };
-            },
-            cancel() {
-                if (rafId) cancelAnimationFrame(rafId);
-                rafId = null;
-                running = false;
-                lastTs = 0;
-            }
-        };
-    }, [enableTilt]);
-
-    const getOffsets = (evt: PointerEvent, el: HTMLElement) => {
-        const rect = el.getBoundingClientRect();
-        return { x: evt.clientX - rect.left, y: evt.clientY - rect.top };
-    };
-
-    const handlePointerMove = useCallback(
-        (event: PointerEvent) => {
-            const shell = shellRef.current;
-            if (!shell || !tiltEngine) return;
-            const { x, y } = getOffsets(event, shell);
-            tiltEngine.setTarget(x, y);
-        },
-        [tiltEngine]
-    );
-
-    const handlePointerEnter = useCallback(
-        (event: PointerEvent) => {
-            const shell = shellRef.current;
-            if (!shell || !tiltEngine) return;
-
-            shell.classList.add('active');
-            shell.classList.add('entering');
-            if (enterTimerRef.current) window.clearTimeout(enterTimerRef.current);
-            enterTimerRef.current = window.setTimeout(() => {
-                shell.classList.remove('entering');
-            }, ANIMATION_CONFIG.ENTER_TRANSITION_MS);
-
-            const { x, y } = getOffsets(event, shell);
-            tiltEngine.setTarget(x, y);
-        },
-        [tiltEngine]
-    );
-
-    const handlePointerLeave = useCallback(() => {
-        const shell = shellRef.current;
-        if (!shell || !tiltEngine) return;
-
-        tiltEngine.toCenter();
-
-        const checkSettle = () => {
-            const { x, y, tx, ty } = tiltEngine.getCurrent();
-            const settled = Math.hypot(tx - x, ty - y) < 0.6;
-            if (settled) {
-                shell.classList.remove('active');
-                leaveRafRef.current = null;
-            } else {
-                leaveRafRef.current = requestAnimationFrame(checkSettle);
-            }
-        };
-        if (leaveRafRef.current) cancelAnimationFrame(leaveRafRef.current);
-        leaveRafRef.current = requestAnimationFrame(checkSettle);
-    }, [tiltEngine]);
-
-    const handleDeviceOrientation = useCallback(
-        (event: DeviceOrientationEvent) => {
-            const shell = shellRef.current;
-            if (!shell || !tiltEngine) return;
-
-            const { beta, gamma } = event;
-            if (beta == null || gamma == null) return;
-
-            const centerX = shell.clientWidth / 2;
-            const centerY = shell.clientHeight / 2;
-            const x = clamp(centerX + gamma * mobileTiltSensitivity, 0, shell.clientWidth);
-            const y = clamp(
-                centerY + (beta - ANIMATION_CONFIG.DEVICE_BETA_OFFSET) * mobileTiltSensitivity,
-                0,
-                shell.clientHeight
-            );
-
-            tiltEngine.setTarget(x, y);
-        },
-        [tiltEngine, mobileTiltSensitivity]
-    );
+}: ProfileCardProps) => {
+    const rootRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (!enableTilt || !tiltEngine) return;
+        const root = rootRef.current;
+        if (!root) return;
 
-        const shell = shellRef.current;
-        if (!shell) return;
+        const still = !enableTilt || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // -1 to 1 from one edge of the card to the other
+        const x = { now: 0, speed: 0, target: 0 };
+        const y = { now: 0, speed: 0, target: 0 };
+        const light = { now: 0, target: 0 };
+        let raf = 0, last = 0, slowUntil = 0;
+        let touch: number | null = null;
 
-        const pointerMoveHandler = handlePointerMove as EventListener;
-        const pointerEnterHandler = handlePointerEnter as EventListener;
-        const pointerLeaveHandler = handlePointerLeave as EventListener;
-        const deviceOrientationHandler = handleDeviceOrientation as EventListener;
-
-        shell.addEventListener('pointerenter', pointerEnterHandler);
-        shell.addEventListener('pointermove', pointerMoveHandler);
-        shell.addEventListener('pointerleave', pointerLeaveHandler);
-
-        const handleClick = () => {
-            if (!enableMobileTilt || location.protocol !== 'https:') return;
-            const anyMotion = window.DeviceMotionEvent as any;
-            if (anyMotion && typeof anyMotion.requestPermission === 'function') {
-                anyMotion
-                    .requestPermission()
-                    .then((state: string) => {
-                        if (state === 'granted') {
-                            window.addEventListener('deviceorientation', deviceOrientationHandler);
-                        }
-                    })
-                    .catch(console.error);
-            } else {
-                window.addEventListener('deviceorientation', deviceOrientationHandler);
-            }
+        const write = () => {
+            root.style.setProperty('--pc-x', still ? '0' : x.now.toFixed(4));
+            root.style.setProperty('--pc-y', still ? '0' : y.now.toFixed(4));
+            root.style.setProperty('--pc-on', light.now.toFixed(3));
         };
-        shell.addEventListener('click', handleClick);
 
-        const initialX = (shell.clientWidth || 0) - ANIMATION_CONFIG.INITIAL_X_OFFSET;
-        const initialY = ANIMATION_CONFIG.INITIAL_Y_OFFSET;
-        tiltEngine.setImmediate(initialX, initialY);
-        tiltEngine.toCenter();
-        tiltEngine.beginInitial(ANIMATION_CONFIG.INITIAL_DURATION);
+        const frame = (now: number) => {
+            const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+            last = now;
+            const slow = now < slowUntil;
+            const pull = slow ? 24 : 130, drag = slow ? 9 : 20;
+            const steps = Math.max(1, Math.ceil(dt * 120)), h = dt / steps;
+            for (let i = 0; i < steps; i++) {
+                for (const axis of [x, y]) {
+                    axis.speed += (pull * (axis.target - axis.now) - drag * axis.speed) * h;
+                    axis.now += axis.speed * h;
+                }
+            }
+            light.now += (light.target - light.now) * (1 - Math.exp(-dt / (light.target > light.now ? 0.16 : slow ? 0.8 : 0.35)));
+
+            const moving = [x, y].some((a) => Math.abs(a.target - a.now) > 0.001 || Math.abs(a.speed) > 0.001) || Math.abs(light.target - light.now) > 0.003;
+            if (moving) {
+                raf = requestAnimationFrame(frame);
+            } else {
+                x.now = x.target;
+                y.now = y.target;
+                light.now = light.target;
+                raf = 0; // nothing runs until the pointer moves again
+            }
+            write();
+        };
+
+        const aim = (nx: number, ny: number, on: boolean) => {
+            x.target = clamp(nx);
+            y.target = clamp(ny);
+            light.target = on ? 1 : 0;
+            slowUntil = 0;
+            if (raf) return;
+            last = performance.now();
+            raf = requestAnimationFrame(frame);
+        };
+        const release = () => aim(0, 0, false);
+
+        // measured on the outer box, which never tilts, so the edges cannot flicker
+        const follow = (e: PointerEvent) => {
+            const box = root.getBoundingClientRect();
+            aim(((e.clientX - box.left) / box.width) * 2 - 1, ((e.clientY - box.top) / box.height) * 2 - 1, true);
+        };
+        const onMove = (e: PointerEvent) => { if (e.pointerType === 'mouse' || e.pointerId === touch) follow(e); };
+        const onLeave = (e: PointerEvent) => { if (e.pointerType === 'mouse') release(); };
+        const onDown = (e: PointerEvent) => { if (e.pointerType !== 'mouse') { touch = e.pointerId; follow(e); } };
+        const onUp = (e: PointerEvent) => { if (e.pointerId === touch) { touch = null; release(); } };
+
+        const onOrientation = (e: DeviceOrientationEvent) => {
+            if (e.beta == null || e.gamma == null) return;
+            aim((e.gamma * mobileTiltSensitivity) / 150, ((e.beta - 20) * mobileTiltSensitivity) / 150, true);
+        };
+        const onClick = (e: MouseEvent) => {
+            if (!enableMobileTilt || still || (e.target as Element).closest('button') || !window.matchMedia('(hover: none)').matches) return;
+            const Motion = window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> } | undefined;
+            if (!Motion) return;
+            const listen = () => window.addEventListener('deviceorientation', onOrientation);
+            if (Motion.requestPermission) Motion.requestPermission().then((s) => { if (s === 'granted') listen(); }).catch(() => {});
+            else listen();
+        };
+
+        root.addEventListener('pointerenter', onMove);
+        root.addEventListener('pointermove', onMove);
+        root.addEventListener('pointerleave', onLeave);
+        root.addEventListener('pointerdown', onDown);
+        root.addEventListener('pointerup', onUp);
+        root.addEventListener('pointercancel', onUp);
+        root.addEventListener('click', onClick);
+
+        // the first time it is seen, it turns once towards you and settles
+        const seen = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            seen.disconnect();
+            if (still || raf) return;
+            x.now = 0.6;
+            y.now = -0.5;
+            light.now = 1;
+            write();
+            release();
+            slowUntil = performance.now() + 1600;
+        }, { threshold: 0.5 });
+        seen.observe(root);
 
         return () => {
-            shell.removeEventListener('pointerenter', pointerEnterHandler);
-            shell.removeEventListener('pointermove', pointerMoveHandler);
-            shell.removeEventListener('pointerleave', pointerLeaveHandler);
-            shell.removeEventListener('click', handleClick);
-            window.removeEventListener('deviceorientation', deviceOrientationHandler);
-            if (enterTimerRef.current) window.clearTimeout(enterTimerRef.current);
-            if (leaveRafRef.current) cancelAnimationFrame(leaveRafRef.current);
-            tiltEngine.cancel();
-            shell.classList.remove('entering');
+            cancelAnimationFrame(raf);
+            seen.disconnect();
+            root.removeEventListener('pointerenter', onMove);
+            root.removeEventListener('pointermove', onMove);
+            root.removeEventListener('pointerleave', onLeave);
+            root.removeEventListener('pointerdown', onDown);
+            root.removeEventListener('pointerup', onUp);
+            root.removeEventListener('pointercancel', onUp);
+            root.removeEventListener('click', onClick);
+            window.removeEventListener('deviceorientation', onOrientation);
         };
-    }, [
-        enableTilt,
-        enableMobileTilt,
-        tiltEngine,
-        handlePointerMove,
-        handlePointerEnter,
-        handlePointerLeave,
-        handleDeviceOrientation
-    ]);
-
-    const cardStyle = useMemo(
-        () =>
-            ({
-                '--icon': iconUrl ? `url(${iconUrl})` : 'none',
-                '--grain': grainUrl ? `url(${grainUrl})` : 'none',
-                '--inner-gradient': innerGradient ?? DEFAULT_INNER_GRADIENT,
-                '--behind-glow-color': behindGlowColor ?? 'rgba(125, 190, 255, 0.67)',
-                '--behind-glow-size': behindGlowSize ?? '50%'
-            }) as React.CSSProperties,
-        [iconUrl, grainUrl, innerGradient, behindGlowColor, behindGlowSize]
-    );
-
-    const handleContactClick = useCallback(() => {
-        onContactClick?.();
-    }, [onContactClick]);
+    }, [enableTilt, enableMobileTilt, mobileTiltSensitivity]);
 
     return (
-        <div ref={wrapRef} className={`pc-card-wrapper ${className}`.trim()} style={cardStyle}>
-            {behindGlowEnabled && <div className="pc-behind" />}
-            <div ref={shellRef} className="pc-card-shell">
-                <section className="pc-card">
-                    <div className="pc-inside">
-                        <div className="pc-shine" />
-                        <div className="pc-grain" />
-                        <div className="pc-glare" />
-                        <div className="pc-content pc-avatar-content">
-                            <img
-                                className="avatar"
-                                src={avatarUrl}
-                                alt={`${name || 'User'} avatar`}
-                                loading="lazy"
-                                onError={e => {
-                                    const t = e.target as HTMLImageElement;
-                                    t.style.display = 'none';
-                                }}
-                            />
-                            {showUserInfo && (
-                                <div className="pc-user-info">
-                                    <div className="pc-user-details">
-                                        <div className="pc-mini-avatar">
-                                            <img
-                                                src={miniAvatarUrl || avatarUrl}
-                                                alt={`${name || 'User'} mini avatar`}
-                                                loading="lazy"
-                                                onError={e => {
-                                                    const t = e.target as HTMLImageElement;
-                                                    t.style.opacity = '0.5';
-                                                    t.src = avatarUrl;
-                                                }}
-                                            />
-                                        </div>
-                                        <div className="pc-user-text">
-                                            <div className="pc-handle">@{handle}</div>
-                                            <div className="pc-status">{status}</div>
-                                        </div>
-                                    </div>
-                                    <button
-                                        className="pc-contact-btn"
-                                        onClick={handleContactClick}
-                                        style={{ pointerEvents: 'auto' }}
-                                        type="button"
-                                        aria-label={`Contact ${name || 'user'}`}
-                                    >
-                                        {contactText}
-                                    </button>
-                                </div>
-                            )}
-                        </div>
-                        <div className="pc-content">
-                            <div className="pc-details">
-                                <h3>{name}</h3>
-                                <p>{title}</p>
+        <div ref={rootRef} className={`pc-card-wrapper ${className}`.trim()} style={{ '--pc-glow': behindGlowColor } as React.CSSProperties}>
+            <span className="pc-behind" aria-hidden="true" />
+            <div className="pc-card">
+                <span className="pc-foil" aria-hidden="true" />
+                <div className="pc-photo">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={restAvatarUrl || avatarUrl} alt={name} draggable={false} />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {restAvatarUrl && <img className="pc-photo-lit" src={avatarUrl} alt="" draggable={false} />}
+                </div>
+                <span className="pc-glare" aria-hidden="true" />
+                <div className="pc-details">
+                    <h3>{name}</h3>
+                    <p>{title}</p>
+                </div>
+                {showUserInfo && (
+                    <div className="pc-user-info">
+                        <div className="pc-user-details">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img className="pc-mini-avatar" src={miniAvatarUrl || avatarUrl} alt="" draggable={false} />
+                            <div className="pc-user-text">
+                                <div className="pc-handle">@{handle}</div>
+                                {status && <div className="pc-status">{status}</div>}
                             </div>
                         </div>
+                        <button className="pc-contact-btn" onClick={onContactClick} type="button">{contactText}</button>
                     </div>
-                </section>
+                )}
+                <span className="pc-rim" aria-hidden="true" />
             </div>
         </div>
     );
 };
 
-const ProfileCard = React.memo(ProfileCardComponent);
-export default ProfileCard;
+export default React.memo(ProfileCard);

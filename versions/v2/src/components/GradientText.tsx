@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback, useEffect, useRef, ReactNode } from 'react';
-import { motion, useMotionValue, useAnimationFrame, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useAnimationFrame, useTransform, useInView } from 'framer-motion';
 
 interface GradientTextProps {
     children: ReactNode;
@@ -30,11 +30,13 @@ export default function GradientText({
     const progress = useMotionValue(0);
     const elapsedRef = useRef(0);
     const lastTimeRef = useRef<number | null>(null);
+    const rootRef = useRef<HTMLSpanElement>(null);
+    const inView = useInView(rootRef);
 
     const animationDuration = animationSpeed * 1000;
 
     useAnimationFrame(time => {
-        if (isPaused) {
+        if (isPaused || !inView) {
             lastTimeRef.current = null;
             return;
         }
@@ -100,7 +102,8 @@ export default function GradientText({
 
     return (
         <motion.span
-            className={`relative inline-flex max-w-fit flex-row items-center justify-center rounded-[1.25rem] backdrop-blur transition-shadow duration-500 overflow-hidden cursor-pointer ${showBorder ? 'py-1 px-2' : ''} ${className}`}
+            ref={rootRef}
+            className={`relative inline-flex max-w-fit flex-row items-center justify-center rounded-[1.25rem] transition-shadow duration-500 overflow-hidden cursor-pointer ${showBorder ? 'py-1 px-2' : ''} ${className}`}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
         >

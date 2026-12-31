@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Icon } from '@components/icons';
+import SpotlightCard from '../SpotlightCard';
 import { Project } from '@/types';
 
 interface ProjectsProps {
@@ -58,14 +59,14 @@ const Projects = ({ data }: ProjectsProps) => {
               return (
                 <motion.li
                   key={i}
-                  className="relative cursor-default transition-all duration-250 ease-[var(--easing)] group"
+                  className="relative cursor-default group"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.25, delay: i * 0.05 }}
                   layout
                 >
-                  <div className="flex flex-col items-start relative h-full px-[1.75rem] py-[2rem] rounded bg-light-navy transition-all duration-250 hover:-translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(2,12,27,0.7)] h-full overflow-auto">
+                  <SpotlightCard className="flex flex-col items-start relative h-full px-[1.75rem] py-[2rem] rounded bg-light-navy transition-[transform,box-shadow] duration-250 hover:-translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(2,12,27,0.7)]">
                     <header className="block mb-[30px] w-full">
                       <div className="flex justify-between items-center mb-[35px] text-green">
                         <div className="folder w-[40px] h-[40px] [&>svg]:w-full [&>svg]:h-full text-green">
@@ -108,7 +109,7 @@ const Projects = ({ data }: ProjectsProps) => {
                         </ul>
                       )}
                     </footer>
-                  </div>
+                  </SpotlightCard>
                 </motion.li>
               );
             })}

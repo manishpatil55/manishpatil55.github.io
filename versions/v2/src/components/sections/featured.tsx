@@ -37,7 +37,7 @@ const Featured = ({ data }: FeaturedProps) => {
             return (
               <motion.li
                 key={i}
-                className="relative grid grid-cols-12 gap-[10px] items-center mb-[70px] md:mb-[100px] last:mb-0 shadow-[0_10px_30px_-15px_rgba(2,12,27,0.7)] md:shadow-none bg-light-navy md:bg-transparent rounded-md md:rounded-none transition-all"
+                className="relative grid grid-cols-12 gap-[10px] items-center mb-[70px] md:mb-[100px] last:mb-0 shadow-[0_10px_30px_-15px_rgba(2,12,27,0.7)] md:shadow-none bg-light-navy md:bg-transparent rounded-md md:rounded-none"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
@@ -120,7 +120,7 @@ const Featured = ({ data }: FeaturedProps) => {
                 <div className={clsx(
                   live ? "relative" : "absolute md:relative inset-0 md:inset-auto z-0",
                   "row-start-1 col-span-12 md:col-span-7 h-auto md:z-10 transition-all duration-500",
-                  dimOnPhone && "opacity-20 md:opacity-100", // on phones the text sits on the picture
+                  dimOnPhone && "opacity-20 md:opacity-100 max-md:[&>a]:[mask-image:linear-gradient(black_40%,transparent)]", // on phones the text sits on the picture
                   isEven
                     ? "md:col-start-1 md:col-end-8" // Image Left (Col 1-8)
                     : "md:col-start-6 md:col-end-[-1]" // Image Right (Col 6-13)

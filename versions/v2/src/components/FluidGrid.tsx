@@ -60,7 +60,8 @@ const FluidGrid: React.FC<FluidGridProps> = ({
         let mouseY = -1000;
         let isHovering = false;
 
-        let animationFrameId: number;
+        let animationFrameId = 0;
+        let inView = false;
 
         const loop = () => {
             // 1. INPUT PASS
@@ -138,8 +139,19 @@ const FluidGrid: React.FC<FluidGridProps> = ({
                 }
             });
 
-            animationFrameId = requestAnimationFrame(loop);
+            // stop once the grid is off screen or has come to rest
+            const busy = values.some((v, i) => targetValues[i] > 0 || Math.abs(v) > 0.001 || Math.abs(velocities[i]) > 0.001);
+            animationFrameId = inView && busy ? requestAnimationFrame(loop) : 0;
         };
+
+        const wake = () => {
+            if (inView && !animationFrameId) animationFrameId = requestAnimationFrame(loop);
+        };
+        const watcher = new IntersectionObserver(([entry]) => {
+            inView = entry.isIntersecting;
+            wake();
+        });
+        watcher.observe(container);
 
         const onClick = (e: MouseEvent) => {
             const cx = e.clientX;
@@ -153,19 +165,22 @@ const FluidGrid: React.FC<FluidGridProps> = ({
                     velocities[i] += (1 - dist / 300) * 0.8; // Controlled blast
                 }
             });
+            wake();
         };
 
-        window.addEventListener('pointermove', (e) => {
+        const onMove = (e: PointerEvent) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
             isHovering = true;
-        });
+            wake();
+        };
+        window.addEventListener('pointermove', onMove);
         window.addEventListener('click', onClick);
-
-        loop();
 
         return () => {
             cancelAnimationFrame(animationFrameId);
+            watcher.disconnect();
+            window.removeEventListener('pointermove', onMove);
             window.removeEventListener('click', onClick);
         };
     }, [lineColor, currentColumns]);

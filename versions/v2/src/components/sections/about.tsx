@@ -167,21 +167,11 @@ const About = () => {
             handle="manishpatil55"
             status=""
             contactText="Hire Me"
-            avatarUrl="/v2/me.png"
-            miniAvatarUrl="/v2/me.png"
-
-            // --- Customization Options ---
-            grainUrl="https://framerusercontent.com/images/rR6HYXBrMmX4cRpXfXUOvpvpB0.png"
-
+            avatarUrl="/v2/me.webp"
+            restAvatarUrl="/v2/me-navy.webp"
+            behindGlowColor="#64ffda" // Green glow matches theme
             enableTilt={true}
             enableMobileTilt={true}
-            behindGlowEnabled={true}
-            showUserInfo={true}
-
-            // Match the "Blue/Teal" aesthetic from the screenshot
-            innerGradient="linear-gradient(#0a192f, #0a192f)"
-            behindGlowColor="#64ffda" // Green glow matches theme
-
             onContactClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
           />
         </div>
