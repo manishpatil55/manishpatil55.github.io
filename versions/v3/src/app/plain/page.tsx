@@ -6,7 +6,7 @@ import drug from '@/shots/drug-detect.webp';
 
 const BASE = drug.src.split('/_next')[0];
 const title = 'Manish Kakulde, on one plain page';
-const description = 'AI engineer in Pune. A driver that teaches itself to race, a face reader, a parrot with a language model in her head, and more, with links to all of it.';
+const description = 'AI engineer in Pune. A driver that teaches itself to race, a face reader, an app that reads medicines, and more, with links to all of it.';
 
 export const metadata: Metadata = {
   title,

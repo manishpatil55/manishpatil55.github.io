@@ -163,11 +163,6 @@ kbd { font: inherit; font-size: 0.86em; border: 1px solid currentColor; padding:
 .asks .btn { width: 100%; text-align: left; }
 .speech { min-height: 7.6em; background: var(--field); border: 1px solid var(--line); padding: 12px 14px; }
 .speech .ghost { visibility: hidden; }
-.speech.polly { min-height: 6.4em; font-size: 1.2em; line-height: 1.45; overflow-wrap: anywhere; }
-.odds { margin-top: 8px; display: grid; gap: 2px; font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-variant-ligatures: none; }
-.odds li { display: grid; grid-template-columns: 3.4em auto 3em; gap: 8px; justify-content: start; }
-.odds li > :nth-child(2) { white-space: pre; color: var(--line); }
-.odds li > :last-child { text-align: right; }
 .sizes { display: grid; gap: 8px; }
 .pick { display: flex; flex-wrap: wrap; gap: 8px; }
 .win form { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }

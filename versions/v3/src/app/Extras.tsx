@@ -3,7 +3,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { EMAIL } from '@/content';
 import type { World } from '@/game/engine';
-import { PAGES } from '@/game/quests';
 import { SIZE_NAMES } from '@/game/screen';
 import { ui } from '@/game/store';
 import { closePanel } from './Panels';
@@ -36,47 +35,6 @@ export function Stars({ world }: { world: World }) {
       <p className="faint">Up to 14 letters, one star for every dot. It stays in this browser and shines above the telescope until you change it.</p>
       <p className="links"><button type="submit" className="btn main" disabled={!ok}>Write it in the sky</button></p>
     </form>
-  );
-}
-
-// -------------------------------------------------------------------- the parrot at the tea stall
-
-/** The place in what she said where she was least sure of the next letter. */
-function spot(bird: World['bird'], said: string) {
-  let best = Math.min(said.length, Math.max(1, said.length >> 1)), least = 2;
-  for (let i = Math.min(8, said.length >> 1); i < said.length; i++) {
-    const top = bird.odds(said.slice(0, i))[0]?.chance ?? 1;
-    if (/[a-z]/i.test(said[i - 1]) && top < least) { least = top; best = i; }
-  }
-  return best;
-}
-const BAR = 16;
-const show = (c: string) => (c === ' ' ? 'space' : c);
-
-export function ParrotPanel({ world }: { world: World }) {
-  const bird = world.bird;
-  const [, again] = useState(0);
-  const [note, setNote] = useState('');
-  const [said, setSaid] = useState(() => { const text = bird.say(); return { text, at: spot(bird, text) }; });
-  const talk = () => { const text = bird.say(); setSaid({ text, at: spot(bird, text) }); world.props.polly.talk = 1.6; for (let i = 0; i < 5; i++) window.setTimeout(() => world.band.fx('talk'), i * 70); };
-  const page = PAGES[bird.meals];
-  const feed = () => { const name = world.feedParrot(); if (!name) return; setNote(`She read ${name}.`); again((n) => n + 1); talk(); };
-  const before = said.text.slice(0, said.at);
-  const odds = bird.odds(before).slice(0, 5);
-  return (
-    <>
-      <p className="speech polly" aria-live="polite">{said.text || '...'}</p>
-      <p className="links">
-        {page ? <button type="button" className="btn main" onClick={feed}>Feed her {page.name}</button> : <button type="button" className="btn main" onClick={talk}>Make her talk again</button>}
-        {page && <button type="button" className="btn" onClick={talk}>Make her say something else</button>}
-      </p>
-      <p role="status">{bird.meals === 0 ? 'She has read nothing yet, so every letter seems as likely as any other.' : `${note || 'She remembers what she read.'} ${bird.letters.toLocaleString('en')} letters so far, and she looks ${bird.reach} ${bird.reach === 1 ? 'letter' : 'letters'} back before each guess.${page ? '' : ' That was everything there is to read here.'}`}</p>
-      <div>
-        <h3>After “{before.slice(-14).trimStart()}”, she would write</h3>
-        <ul className="odds">{odds.map((o) => <li key={o.letter}><b>{show(o.letter)}</b><span aria-hidden="true">[{'#'.repeat(Math.max(1, Math.round(o.chance * BAR))).padEnd(BAR, '.')}]</span><span>{Math.round(o.chance * 100)}%</span></li>)}</ul>
-      </div>
-      <p className="faint">She guesses the next letter from the last few, again and again. That is all a language model does. Hers is only much smaller.</p>
-    </>
   );
 }
 

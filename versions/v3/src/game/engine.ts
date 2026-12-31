@@ -8,12 +8,11 @@ import type { Extra, Host, Thing } from './extra';
 import type { Seen } from './feelings';
 import { board, hex, INK, light, picture } from './kit';
 import { Letters } from './letters';
-import { Parrot } from './parrot';
 import { idleCover, Props } from './places';
 import { Life } from './life';
 import { photo } from './photo';
 import { Planet, R, smooth, stand, type Place } from './planet';
-import { PAGES, quest, QUESTS, type QuestId } from './quests';
+import { quest, QUESTS, type QuestId } from './quests';
 import { Screen, SIZE_NAMES, type Look } from './screen';
 import { ui } from './store';
 
@@ -27,7 +26,7 @@ const keep = (key: string, v: string) => { try { localStorage.setItem(key, v); }
 /** Where each quest waits, in metres to the side, up and to the front of its place. The marks float here. */
 const SPOTS: Record<QuestId, [number, number, number]> = {
   computers: [-5.1, 3.4, -0.8], dog: [0, 2.6, -1], helmet: [-2.2, 3.7, 0.6], track: [0, 3.4, -0.6], summary: [0, 11, -3], arcade: [0, 8.2, -4], easel: [0, 6.4, -3.4], robot: [0, 5.4, -2.4],
-  cinema: [0, 11.2, -5.4], board: [0, 6, -3], telescope: [1.6, 5, -2.2], radio: [0, 7, -4], pill: [0, 5, -3.2], rocket: [5.8, 3.4, 2.4], parrot: [0, 6.4, -1.4], boat: [-3.2, 4.4, -2.6],
+  cinema: [0, 11.2, -5.4], board: [0, 6, -3], telescope: [1.6, 5, -2.2], radio: [0, 7, -4], pill: [0, 5, -3.2], rocket: [5.8, 3.4, 2.4], boat: [-3.2, 4.4, -2.6],
 };
 
 /** A unit vector on the sphere plus the way it is heading. */
@@ -115,8 +114,6 @@ export class World {
   private racing = false;
   /** What the pit wall has said so far: 1 after the first crash, 2 after the first clean lap. */
   private told = 0;
-  /** The parrot at the tea stall. */
-  readonly bird = new Parrot();
   /** The name written in the stars, or ''. */
   starName = '';
   private asked = 0;
@@ -208,7 +205,6 @@ export class World {
       this.dog.face.copy(this.me.face);
       this.dog.tidy(this.dog.face);
     }
-    if (done.includes('parrot')) PAGES.forEach((p) => this.bird.read(p.text));
     if (done.includes('summary')) { this.tower = 1; this.props.pages.forEach((g) => { g.visible = false; }); this.props.summary.visible = true; }
   }
 
@@ -259,7 +255,7 @@ export class World {
     const p = this.planet.places;
     const fixed = (place: Place, x: number, z: number) => { const d = place.dir(x, z); return () => d; };
     const add = (dir: () => THREE.Vector3, r: number, high: number, label: () => string | null, act: () => void) => this.things.push({ dir, r, high, label, act });
-    const open = (panel: 'resume' | 'snake' | 'easel' | 'robot' | 'cinema' | 'board' | 'radio' | 'stars' | 'parrot' | 'boat') => { this.keys.clear(); ui.set({ panel, card: null }); this.band.fx('click'); };
+    const open = (panel: 'resume' | 'snake' | 'easel' | 'robot' | 'cinema' | 'board' | 'radio' | 'stars' | 'boat') => { this.keys.clear(); ui.set({ panel, card: null }); this.band.fx('click'); };
 
     add(fixed(p.home, 0, -3), 3.2, 3.6, () => 'Read the résumé', () => open('resume'));
     ([['mac', -5.1, -0.8, 'Start the Mac'], ['windows', -4.2, -3.6, 'Start Windows'], ['linux', -5.4, 2.1, 'Start Linux']] as const).forEach(([look, x, z, label]) => add(fixed(p.home, x, z), 2.1, 2.7, () => (this.screen.look === look ? null : label), () => this.setLook(look)));
@@ -297,7 +293,6 @@ export class World {
       this.told = 0;
       this.band.fx('honk');
     });
-    add(fixed(p.market, 0, 0.3), 2.8, 4.6, () => (this.bird.meals < PAGES.length ? 'Feed the parrot' : 'Listen to the parrot'), () => open('parrot'));
     add(fixed(p.lake, -3.2, -2.6), 2.8, 3.4, () => 'Float a paper boat', () => open('boat'));
 
     add(fixed(p.summary, 0, -1.2), 3.4, 3, () => (this.tower > 1 ? 'Shorten it' : null), () => this.shorten());
@@ -395,17 +390,6 @@ export class World {
     if (next === 5) this.say('Tower', 'Half of that was the same sentence twice.', at);
     if (next === 2) this.say('Tower', 'Nearly. Keep the sources.', at);
     if (next === 1) { this.props.pages[0].visible = false; this.props.summary.visible = true; this.finish('summary'); }
-  }
-
-  /** Gives the parrot the next page to read and says what it was, or null when she has read them all. */
-  feedParrot(): string | null {
-    const page = PAGES[this.bird.meals];
-    if (!page) return null;
-    this.bird.read(page.text);
-    this.props.polly.joy = 1.2;
-    this.band.fx('eat');
-    if (this.bird.meals === PAGES.length) this.finish('parrot');
-    return page.name;
   }
 
   /** Writes a name in the sky behind the telescope, and looks up at it. */
@@ -986,7 +970,6 @@ export class World {
 
     p.worker.update(t);
     p.robot.update(t, dt);
-    p.polly.update(t, dt);
     p.speakers.forEach((m, i) => m.scale.setScalar(1 + beat * (i ? 0.13 : 0.1)));
     p.coverMesh.scale.setScalar(1 + beat * 0.03);
     this.planet.clouds.rotation.y = t * 0.008;

@@ -78,8 +78,12 @@
 }
 
 .pc-card {
-    height: 80svh;
-    max-height: 540px;
+    /* as tall as it may be, but never wider than its column */
+    width: min(100%, var(--card-height) * 0.718);
+    --card-height: min(80svh, 540px);
+    margin-inline: auto;
+    /* the text inside is sized from the card, not from the window */
+    container: profile-card / inline-size;
     display: grid;
     aspect-ratio: 0.718;
     border-radius: var(--card-radius);
@@ -460,7 +464,8 @@
 .pc-details h3 {
     font-weight: 600;
     margin: 0;
-    font-size: min(5svh, 3em);
+    font-size: min(5svh, 3em, 12cqw);
+    white-space: nowrap;
     margin: 0;
     background-image: linear-gradient(to bottom, #fff, #6f6fbe);
     background-size: 1em 1.5em;
@@ -482,6 +487,46 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
     -webkit-background-clip: text;
+}
+
+@container profile-card (max-width: 340px) {
+    .pc-details {
+        top: 0.4em;
+    }
+
+    .pc-details h3 {
+        font-size: min(5svh, 11cqw);
+        line-height: 1.15;
+    }
+
+    .pc-details p {
+        font-size: 12px;
+        top: 0;
+    }
+
+    .pc-user-info {
+        --ui-inset: 12px;
+        padding: 8px 10px;
+    }
+
+    .pc-mini-avatar {
+        width: 28px;
+        height: 28px;
+    }
+
+    .pc-user-details {
+        gap: 8px;
+    }
+
+    .pc-handle {
+        font-size: 12px;
+    }
+
+    .pc-contact-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
 }
 
 @keyframes glow-bg {
@@ -512,20 +557,21 @@
 
 @media (max-width: 768px) {
     .pc-card {
-        height: 70svh;
-        max-height: 450px;
+        --card-height: min(70svh, 450px);
     }
 
     .pc-details {
-        top: 2em;
+        top: 0.8em;
     }
 
     .pc-details h3 {
         font-size: min(4svh, 2.5em);
+        line-height: 1.15;
     }
 
     .pc-details p {
         font-size: 14px;
+        top: 0;
     }
 
     .pc-user-info {
@@ -558,12 +604,11 @@
 
 @media (max-width: 480px) {
     .pc-card {
-        height: 60svh;
-        max-height: 380px;
+        --card-height: min(60svh, 380px);
     }
 
     .pc-details {
-        top: 1.5em;
+        top: 0.4em;
     }
 
     .pc-details h3 {
@@ -572,7 +617,6 @@
 
     .pc-details p {
         font-size: 12px;
-        top: -8px;
     }
 
     .pc-user-info {
@@ -606,8 +650,7 @@
 
 @media (max-width: 320px) {
     .pc-card {
-        height: 55svh;
-        max-height: 320px;
+        --card-height: min(55svh, 320px);
     }
 
     .pc-details h3 {

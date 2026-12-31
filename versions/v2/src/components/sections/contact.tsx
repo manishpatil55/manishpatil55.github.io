@@ -36,6 +36,7 @@ const Contact = () => {
             className="text-green text-base"
             color="#64ffda"
             speed="4s"
+            faceClassName="text-base py-4 px-10 border-green/70"
           >
             <GradientText
               colors={['#ccd6f6', '#64ffda']}

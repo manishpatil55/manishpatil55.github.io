@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { board, hex, INK, Kit, paint, picture, plain, sign } from './kit';
-import { Dog, duck, helmet, paperBoat, Polly, racer, Rickshaw, Robot, Rocket, Worker } from './actors';
+import { Dog, duck, helmet, paperBoat, racer, Rickshaw, Robot, Rocket, Worker } from './actors';
 import { CARS, Circuit, HALF, NODES, type School } from './driver';
 import { dice, R, stand, type Place, type PlaceId, type Planet } from './planet';
 
@@ -30,7 +30,6 @@ export class Props {
   readonly arcade: Board;
   readonly cinema: Board;
   readonly cinemaMesh: THREE.Mesh;
-  readonly polly = new Polly();
   readonly circuit = new Circuit();
   readonly timing: Board;
   readonly smoke: THREE.InstancedMesh;
@@ -176,9 +175,6 @@ export class Props {
       wall(m, 0, -1.4, 1.4);
       label(m, 'CHAI', 0, 2.75, -0.52, 1.9);
       lampRow(m, [-5.6, 3.4, 1.2], [-1.35, 2.9, -0.5], 7, 0.5); lampRow(m, [1.35, 2.9, -0.5], [5.6, 3.4, 1.2], 7, 0.5);
-      // Polly's perch, high enough that she looks over the sign
-      put(m, 0, -1.4).block(0.12, 0.62, 0.12, INK.wood, { x: 0.55, y: 2.46 }).block(0.12, 0.62, 0.12, INK.wood, { x: -0.55, y: 2.46 }).box(1.5, 0.12, 0.14, INK.wood, { y: 3.08 }).cyl(0.17, 0.12, 0.16, INK.peacock, { x: 0.62, y: 3.12 }, 7);
-      hang(this.polly.root, m, 0, 3.12, -1.4);
       // stools and a crate of mangoes
       for (const [x, z] of [[-2, 0.9], [2.1, 0.7]]) { put(m, x, z).cyl(0.32, 0.26, 0.5, x < 0 ? INK.rani : INK.peacock, {}, 8); wall(m, x, z, 0.35); }
       put(m, 2.9, -0.5, 0.4).block(0.9, 0.5, 0.7, INK.wood);

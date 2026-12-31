@@ -65,7 +65,7 @@ const around = (up: THREE.Vector3, face: THREE.Vector3, turn: number, far: numbe
 
 const LINES = [
   'I have walked round the whole planet eleven times. It is Tuesday.',
-  'I asked the parrot for directions. She said “the”.',
+  'I asked the robot for directions. It told me who made the planet.',
   'If you see Moti, that is a dog. If Moti sees you, that is a friend for life.',
   'Do you know the way to the résumé? Nobody ever goes straight there.',
   'Lovely evening. It is always evening, if you walk fast enough.',

@@ -7,6 +7,8 @@ type StarBorderProps<T extends React.ElementType> = React.ComponentPropsWithoutR
     color?: string;
     speed?: React.CSSProperties['animationDuration'];
     thickness?: number;
+    /** Size, padding and border of the button face. */
+    faceClassName?: string;
 };
 
 const StarBorder = <T extends React.ElementType = 'button'>({
@@ -15,6 +17,7 @@ const StarBorder = <T extends React.ElementType = 'button'>({
     color = 'white',
     speed = '6s',
     thickness = 1,
+    faceClassName = 'text-xs py-2 px-4 border-transparent',
     children,
     ...rest
 }: StarBorderProps<T>) => {
@@ -43,7 +46,7 @@ const StarBorder = <T extends React.ElementType = 'button'>({
                     animationDuration: speed
                 }}
             ></div>
-            <div className="relative z-1 bg-navy w-full h-full flex items-center justify-center text-green text-center text-xs font-mono py-2 px-4 rounded-full border border-transparent transition-all duration-300 group-hover:border-[#64ffda] group-hover:shadow-[0_0_12px_rgba(100,255,218,0.6)]">
+            <div className={`relative z-[1] bg-navy w-full h-full flex items-center justify-center text-green text-center font-mono rounded-full border transition-all duration-300 group-hover:border-[#64ffda] group-hover:shadow-[0_0_12px_rgba(100,255,218,0.6)] ${faceClassName}`}>
                 {children}
             </div>
         </Component>

@@ -2,6 +2,7 @@
 date: '2024-11-20'
 title: 'Halcyon Theme'
 cover: './halcyon.png'
+showInProjects: false
 github: 'https://github.com/bchiang7/halcyon-site'
 external: 'https://halcyon-theme.netlify.com/'
 tech:

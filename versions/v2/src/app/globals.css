@@ -9,7 +9,14 @@
     --lightest-navy: #233554;
     --navy-shadow: rgba(5, 16, 32, 0.7);
 
-    /* ... rest of variables */
+    --dark-slate: #495670;
+    --green: #64ffda;
+
+    --nav-height: 72px;
+    --nav-scroll-height: 72px;
+    --tab-height: 42px;
+    --fz-xxs: 12px;
+    --easing: cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
 html {

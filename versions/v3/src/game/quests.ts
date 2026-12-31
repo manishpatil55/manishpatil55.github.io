@@ -1,7 +1,6 @@
 import drug from '@/shots/drug-detect.webp';
 import fer from '@/shots/fer.jpg';
 import pet from '@/shots/pet-health.webp';
-import polly from '@/shots/polly.jpg';
 import lap from '@/shots/beat-the-lap.jpg';
 import summarizer from '@/shots/smart-summarizer.webp';
 import type { Instrument } from './band';
@@ -9,7 +8,7 @@ import type { PlaceId } from './planet';
 
 const repo = (name: string) => `https://github.com/manishpatil55/${name}`;
 
-export type QuestId = 'dog' | 'helmet' | 'track' | 'radio' | 'easel' | 'computers' | 'arcade' | 'summary' | 'pill' | 'board' | 'robot' | 'telescope' | 'cinema' | 'rocket' | 'parrot' | 'boat';
+export type QuestId = 'dog' | 'helmet' | 'track' | 'radio' | 'easel' | 'computers' | 'arcade' | 'summary' | 'pill' | 'board' | 'robot' | 'telescope' | 'cinema' | 'rocket' | 'boat';
 export type Link = { label: string; href: string };
 export type Quest = {
   id: QuestId;
@@ -32,10 +31,6 @@ export const QUESTS: Quest[] = [
   {
     id: 'cinema', place: 'cinema', task: 'Get on the big screen', hint: 'It needs your camera. The picture never leaves your device.', adds: 'strings', plays: 'strings',
     card: { name: 'FER', text: 'Reads eight expressions on up to four faces, live in the browser. I trained the model myself. It is right on 86% of 3,153 web photos it had never seen; my first version managed 57%.', built: 'PyTorch, ONNX, WebGPU and TypeScript', shot: fer, links: [{ label: 'Try it', href: '/fer/' }, { label: 'Code', href: repo('facial-expression-recognition') }] },
-  },
-  {
-    id: 'parrot', place: 'market', task: 'Teach the parrot to talk', hint: 'She sits on the roof of the tea stall.', adds: 'flute', plays: 'flute',
-    card: { name: 'Polly Nomial', text: 'A pet parrot whose brain is a real language model. She hatches with random numbers in her head and speaks noise. Feed her text and she learns to talk, and every trick she picks up is a real idea from machine learning.', built: 'a transformer written from scratch in JavaScript and WebAssembly', shot: polly, links: [{ label: 'Meet Polly', href: '/polly/' }] },
   },
   {
     id: 'pill', place: 'pill', task: 'Scan the giant pill', hint: 'There may be side effects.', adds: 'tabla', plays: 'tabla',
@@ -87,7 +82,7 @@ export const QUESTS: Quest[] = [
   },
   {
     id: 'boat', place: 'lake', task: 'Float a paper boat', hint: 'Write something on it at the end of the jetty.', adds: 'harp', plays: 'harp',
-    card: { name: 'Say hello', text: 'Your boat is on the lake. It stays in this browser, so if you want me to read it too, or you need someone who builds things like these, write to me.', links: [{ label: 'Email me', href: 'mailto:manishpatil55@icloud.com' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/manishkakulde' }] },
+    card: { name: 'Say hello', text: 'Your boat is on the lake. It stays in this browser, so if you want me to read it too, or you need someone who builds things like these, write to me.', links: [{ label: 'Email me', href: 'mailto:manishpatil.dev@gmail.com' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/manishkakulde' }] },
   },
 ];
 export const quest = (id: QuestId) => QUESTS.find((q) => q.id === id)!;
@@ -105,16 +100,8 @@ export const NOTICES: { name: string; text: string; href: string }[] = [
 /** The robot's lines. It only says things that are true. */
 export const ANSWERS: { ask: string; say: string }[] = [
   { ask: 'Who made this planet?', say: 'Manish Kakulde. AI and computer vision engineer, based in Pune. B.Tech in Computer Science, AI and ML, 2026.' },
-  { ask: 'What is Manish good at?', say: 'Teaching computers to see, talk and drive. A face reader, a parrot with a language model in her head, and cars that learn by crashing.' },
+  { ask: 'What is Manish good at?', say: 'Teaching computers to see, talk and drive. A face reader, apps that read medicines and long documents, and cars that learn by crashing.' },
   { ask: 'Is this planet a video?', say: 'No. It is 3D, drawn again up to sixty times a second. In Linux mode every little square is a real ASCII character. Go close and look.' },
   { ask: 'What does Manish do for fun?', say: 'Drawing, GTA, Minecraft, anime and music. Also rockets. That explains most of this place.' },
   { ask: 'Are you a real AI?', say: 'Me? I have five answers and you have now heard some of them. The real one runs on Gemini. Ask it instead.' },
-];
-
-/** What the parrot at the tea stall gets to read, one page at a time. All of it is text from this site. */
-export const PAGES: { name: string; text: string }[] = [
-  { name: 'the robot’s answers', text: ANSWERS.map((a) => a.say).join(' ') },
-  { name: 'the notice board', text: NOTICES.map((n) => `${n.name}. ${n.text}`).join(' ') },
-  { name: 'the AI projects', text: QUESTS.slice(0, 7).map((q) => q.card.text).join(' ') },
-  { name: 'everything else', text: QUESTS.slice(7).map((q) => `${q.card.text} ${q.hint}`).join(' ') },
 ];

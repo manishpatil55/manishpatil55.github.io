@@ -2,7 +2,7 @@ import type { Look } from './screen';
 import type { QuestId } from './quests';
 import type { Music } from './music';
 
-export type Panel = 'resume' | 'snake' | 'easel' | 'robot' | 'cinema' | 'board' | 'log' | 'help' | 'radio' | 'stars' | 'parrot' | 'boat' | null;
+export type Panel = 'resume' | 'snake' | 'easel' | 'robot' | 'cinema' | 'board' | 'log' | 'help' | 'radio' | 'stars' | 'boat' | null;
 /** The closest quest still waiting: how far in metres, and which way from where you are looking, in degrees clockwise. */
 export type Next = { id: QuestId; metres: number; turn: number };
 export type Ui = {

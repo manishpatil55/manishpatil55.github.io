@@ -240,55 +240,6 @@ export function racer(color: number, trim: number) {
   return k.mesh();
 }
 
-/** The parrot on the tea stall. She has a lot to say and, at first, no idea how. */
-export class Polly {
-  readonly root = new THREE.Group();
-  private body = new THREE.Group();
-  private head = new THREE.Group();
-  private jaw: THREE.Mesh;
-  private wings: THREE.Mesh[];
-  private tail: THREE.Mesh;
-  joy = 0;
-  talk = 0;
-  constructor() {
-    this.root.add(this.body);
-    const egg = (k: Kit, r: number, color: number, sx: number, sy: number, sz: number, y: number, z = 0) => k.add(new THREE.SphereGeometry(r, 12, 9).scale(sx, sy, sz).translate(0, y, z), color);
-    joint(this.body, 0, 0, 0, (k) => {
-      egg(k, 0.42, INK.parrot, 1, 1.35, 0.95, 0.62);
-      egg(k, 0.34, 0xc4ee7a, 0.9, 1.2, 0.8, 0.6, 0.16);
-      for (const x of [0.16, -0.16]) k.box(0.16, 0.1, 0.3, 0xff8a3a, { x, y: 0.05, z: 0.08 });
-    });
-    this.tail = joint(this.body, 0, 0.42, -0.3, (k) => { [INK.red, INK.marigold, INK.peacock].forEach((c, i) => k.box(0.17, 0.07, 0.95 - i * 0.12, c, { x: (i - 1) * 0.16, z: -0.42, ry: (1 - i) * 0.14 })); });
-    this.head.position.set(0, 1.18, 0.04);
-    this.body.add(this.head);
-    joint(this.head, 0, 0, 0, (k) => {
-      k.ball(0.36, INK.parrot, { y: 0.14 }, 2);
-      for (const x of [0.23, -0.23]) k.ball(0.15, INK.white, { x, y: 0.2, z: 0.2, glow: 0.4 }, 1).ball(0.075, 0x1a1024, { x: x * 1.18, y: 0.21, z: 0.33 }, 0);
-      // the hook: two pieces, the lower one turned down
-      k.box(0.24, 0.2, 0.26, INK.marigold, { y: 0.1, z: 0.42, glow: 0.3 }).box(0.17, 0.24, 0.13, INK.marigold, { y: 0, z: 0.55, rx: 0.35, glow: 0.3 });
-      [INK.red, INK.marigold, INK.rani].forEach((c, i) => k.box(0.08, 0.34 - i * 0.05, 0.08, c, { y: 0.55 - i * 0.05, z: 0.04 - i * 0.13, rx: -0.3 - i * 0.35, glow: 0.3 }));
-    });
-    this.jaw = joint(this.head, 0, 0, 0.32, (k) => { k.box(0.17, 0.09, 0.2, 0xd97a1a, { z: 0.08 }); });
-    const wing = (side: number) => (k: Kit) => { k.box(0.1, 0.62, 0.5, INK.leaf, { x: side * 0.03, y: -0.26 }).box(0.09, 0.3, 0.42, INK.peacock, { x: side * 0.05, y: -0.52, z: -0.06 }).box(0.08, 0.24, 0.3, INK.rani, { x: side * 0.06, y: -0.72, z: -0.12 }); };
-    this.wings = [joint(this.body, 0.4, 0.98, -0.02, wing(1)), joint(this.body, -0.4, 0.98, -0.02, wing(-1))];
-  }
-  update(t: number, dt: number) {
-    this.joy = Math.max(0, this.joy - dt);
-    this.talk = Math.max(0, this.talk - dt);
-    const flap = this.joy ? 1.25 + Math.sin(t * 24) * 0.75 : 0.1 + Math.sin(t * 1.9) * 0.05;
-    this.wings[0].rotation.z = flap;
-    this.wings[1].rotation.z = -flap;
-    this.body.position.y = this.joy ? Math.abs(Math.sin(this.joy * 6)) * 0.35 : 0;
-    this.body.rotation.z = Math.sin(t * 1.5) * 0.06;
-    // birds look at things in jumps, not in curves
-    const look = Math.floor(t / 1.7);
-    this.head.rotation.y += (Math.sin(look * 12.9) * 0.6 * (this.talk ? 0.2 : 1) - this.head.rotation.y) * Math.min(1, dt * 14);
-    this.head.rotation.z += (Math.sin(look * 7.3) * 0.32 - this.head.rotation.z) * Math.min(1, dt * 14);
-    this.jaw.rotation.x = this.talk ? 0.35 + Math.sin(t * 22) * 0.32 : 0.05;
-    this.tail.rotation.x = -0.75 + Math.sin(t * 2.3) * 0.07;
-  }
-}
-
 /** A folded paper boat with a small light in it. */
 export function paperBoat() {
   const k = new Kit();

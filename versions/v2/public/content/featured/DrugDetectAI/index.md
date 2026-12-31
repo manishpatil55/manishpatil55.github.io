@@ -2,6 +2,7 @@
 date: '2025-02-01'
 title: 'Drug Detect AI'
 cover: './demo.png'
+dimOnPhone: true
 external: 'https://drug-detect-plus.vercel.app'
 github: 'https://github.com/manishpatil55/drug-detect-plus'
 tech:

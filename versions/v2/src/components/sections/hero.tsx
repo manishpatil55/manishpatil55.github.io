@@ -71,7 +71,7 @@ const Hero = () => {
     </h2>
   );
 
-  const three = <h3 className="text-slate/60 font-sans text-3xl md:text-6xl lg:text-7xl min-h-[1.1em] font-semibold leading-[0.9]">
+  const three = <h3 className="text-slate/60 font-sans text-3xl md:text-6xl lg:text-7xl min-h-[1.1em] font-semibold leading-[0.9] text-balance">
     I build digital experiences that <span className="text-green drop-shadow-[0_0_10px_rgba(100,255,218,0.3)]">slay.</span>
   </h3>;
 
@@ -124,7 +124,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="flex justify-center flex-col items-start min-h-screen h-screen mx-auto max-w-[1000px] px-[25px] sm:px-[50px] md:px-[100px] lg:px-[150px]">
+    <section className="flex justify-center flex-col items-start min-h-screen w-full mx-auto max-w-[1000px]">
       {prefersReducedMotion ? (
         <>
           {items.map((item, i) => (

@@ -15,7 +15,7 @@ export default async function ArchivePage() {
     const featuredData = (await getSortedPostsData('featured')) as unknown as Project[];
 
     // Combine and sort by date descending
-    const projects = [...featuredData, ...projectsData].sort((a, b) => {
+    const projects = [...featuredData, ...projectsData].filter((project) => project.showInProjects !== false).sort((a, b) => {
         return new Date(b.date).getTime() - new Date(a.date).getTime();
     });
 

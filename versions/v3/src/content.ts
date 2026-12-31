@@ -3,11 +3,10 @@ import lap from './shots/beat-the-lap.jpg';
 import drug from './shots/drug-detect.webp';
 import fer from './shots/fer.jpg';
 import pet from './shots/pet-health.webp';
-import polly from './shots/polly.jpg';
 import summarizer from './shots/smart-summarizer.webp';
 import spindle from './shots/spindle.jpg';
 
-export const EMAIL = 'manishpatil55@icloud.com';
+export const EMAIL = 'manishpatil.dev@gmail.com';
 export const RESUME = 'Manish_Kakulde_Resume.pdf';
 
 export const LINKS = [
@@ -41,13 +40,6 @@ export const PROJECTS: Project[] = [
     built: 'PyTorch, ONNX, WebGPU and TypeScript',
     shot: { image: fer, alt: 'Two faces outlined by FER, one read as surprised and one as disgusted' },
     links: [{ label: 'Try it', href: '/fer/' }, { label: 'Code', href: repo('facial-expression-recognition') }],
-  },
-  {
-    name: 'Polly Nomial',
-    what: 'A pet parrot whose brain is a real language model. She hatches with random numbers in her head and speaks noise. Feed her text and she learns to talk, and every trick she picks up is a real idea from machine learning.',
-    built: 'A transformer written from scratch in JavaScript and WebAssembly',
-    shot: { image: polly, alt: 'Polly, a parrot with blue and purple feathers, saying: rain again. we landed on an island of spoons. the crew is happy.' },
-    links: [{ label: 'Meet Polly', href: '/polly/' }],
   },
   {
     name: 'Drug Detect',

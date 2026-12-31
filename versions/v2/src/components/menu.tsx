@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import Link from 'next/link';
 import { navLinks } from '@config';
 import { useOnClickOutside } from '@hooks';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -118,13 +117,13 @@ const Menu = () => {
           <ul className="w-full flex flex-col gap-5 p-0 m-0 list-none">
             {navLinks && navLinks.map(({ url, name }, i) => (
               <li key={i} className="relative mx-auto my-[3px] counter-increment-item text-lg sm:text-lg">
-                <Link
+                <a
                   href={url}
                   className="inline-block px-5 py-[3px] w-full text-lightest-slate font-mono hover:text-green"
                   onClick={() => setMenuOpen(false)}
                 >
                   {name}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

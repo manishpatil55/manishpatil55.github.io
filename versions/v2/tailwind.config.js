@@ -10,8 +10,13 @@ module.exports = {
             animation: {
                 'star-movement-bottom': 'star-movement-bottom linear infinite alternate',
                 'star-movement-top': 'star-movement-top linear infinite alternate',
+                gradient: 'gradient 6s linear infinite',
             },
             keyframes: {
+                gradient: {
+                    '0%': { backgroundPosition: '0% center' },
+                    '100%': { backgroundPosition: '-200% center' },
+                },
                 'star-movement-bottom': {
                     '0%': { transform: 'translate(0%, 0%)', opacity: '1' },
                     '100%': { transform: 'translate(-100%, 0%)', opacity: '0' },
@@ -20,6 +25,9 @@ module.exports = {
                     '0%': { transform: 'translate(0%, 0%)', opacity: '1' },
                     '100%': { transform: 'translate(100%, 0%)', opacity: '0' },
                 },
+            },
+            transitionDuration: {
+                250: '250ms',
             },
             colors: {
                 navy: "#0a192f",
@@ -37,19 +45,15 @@ module.exports = {
             },
             fontFamily: {
                 sans: [
-                    "Calibre",
-                    "Inter",
-                    "San Francisco",
-                    "SF Pro Text",
                     "-apple-system",
+                    "BlinkMacSystemFont",
+                    "var(--font-inter)",
                     "system-ui",
                     "sans-serif",
                 ],
                 mono: [
                     "SF Mono",
-                    "Fira Code",
-                    "Fira Mono",
-                    "Roboto Mono",
+                    "var(--font-fira-code)",
                     "monospace",
                 ],
             },

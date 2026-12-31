@@ -111,9 +111,9 @@ const Nav = ({ isHome }: NavProps) => {
                 initial="initial"
                 animate="animate"
               >
-                <Link href={url} className="p-[10px] before:content-['0'_counter(item)_'.'] before:mr-[5px] before:text-green before:text-[var(--fz-xxs)] before:text-right hover:text-green transition-colors">
+                <a href={url} className="p-[10px] before:content-['0'_counter(item)_'.'] before:mr-[5px] before:text-green before:text-[var(--fz-xxs)] before:text-right hover:text-green transition-colors">
                   {name}
-                </Link>
+                </a>
               </motion.li>
             ))}
           </ol>

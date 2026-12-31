@@ -58,7 +58,7 @@ export function Win({ title, onClose, modal, className = '', children }: { title
   );
 }
 
-const AFTER: Partial<Record<NonNullable<Panel>, QuestId>> = { snake: 'arcade', easel: 'easel', robot: 'robot', radio: 'radio', stars: 'telescope', parrot: 'parrot', boat: 'boat' };
+const AFTER: Partial<Record<NonNullable<Panel>, QuestId>> = { snake: 'arcade', easel: 'easel', robot: 'robot', radio: 'radio', stars: 'telescope', boat: 'boat' };
 const shown = new Set<QuestId>();
 export function closePanel() {
   const s = ui.get();
@@ -88,9 +88,9 @@ export function Panels({ world }: { world: World }) {
   const { panel } = useUi();
   if (!panel) return null;
   const inside = {
-    resume: <Resume />, log: <Log world={world} />, help: <Help world={world} />, board: <Board />, snake: <Snake world={world} />, easel: <Easel world={world} />, robot: <Robot world={world} />, cinema: <Cinema world={world} />, radio: <Radio world={world} />, stars: <Late what="Stars" world={world} />, parrot: <Late what="ParrotPanel" world={world} />, boat: <Late what="Boat" world={world} />,
+    resume: <Resume />, log: <Log world={world} />, help: <Help world={world} />, board: <Board />, snake: <Snake world={world} />, easel: <Easel world={world} />, robot: <Robot world={world} />, cinema: <Cinema world={world} />, radio: <Radio world={world} />, stars: <Late what="Stars" world={world} />, boat: <Late what="Boat" world={world} />,
   }[panel];
-  const title = { resume: 'Résumé', log: 'Quests', help: 'How to play', board: 'Everything else', snake: 'Snake', easel: 'Paint', robot: 'Robot', cinema: 'The big screen', radio: 'Radio', stars: 'The telescope', parrot: 'The parrot', boat: 'A paper boat' }[panel];
+  const title = { resume: 'Résumé', log: 'Quests', help: 'How to play', board: 'Everything else', snake: 'Snake', easel: 'Paint', robot: 'Robot', cinema: 'The big screen', radio: 'Radio', stars: 'The telescope', boat: 'A paper boat' }[panel];
   return <div className="shade" onPointerDown={(e) => { if (e.target === e.currentTarget) closePanel(); }}><Win key={panel} title={title} modal onClose={closePanel} className={`p-${panel}`}>{inside}</Win></div>;
 }
 
@@ -100,7 +100,7 @@ function Resume() {
   return (
     <>
       <p className="lead">Main quest complete. I’m Manish Kakulde, an AI and computer vision engineer in Pune, B.Tech in Computer Science (AI and ML), 2026.</p>
-      <p>I build AI that sees, talks and drives: a face reader I trained myself, a parrot with a language model for a brain, cars that learn by crashing, and Gemini apps that read medicines and long documents.</p>
+      <p>I build AI that sees, talks and drives: a face reader I trained myself, cars that learn by crashing, and Gemini apps that read medicines and long documents.</p>
       <p className="links">
         <a className="btn main" href={`/${RESUME}`} target="_blank" rel="noreferrer">Open the résumé (PDF)</a>
         <a className="btn" href={`mailto:${EMAIL}`}>Email me</a>

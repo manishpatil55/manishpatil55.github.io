@@ -1,4 +1,4 @@
-export const email = 'manishpatil55@icloud.com'; // Placeholder, should be user's email
+export const email = 'manishpatil.dev@gmail.com';
 
 export const socialMedia = [
   {
@@ -25,10 +25,12 @@ export const socialMedia = [
   */
 ];
 
+const home = process.env.NODE_ENV === 'production' ? '/v2/' : '/';
+
 export const navLinks = [
   {
     name: 'About',
-    url: '/#about',
+    url: `${home}#about`,
   },
   /*
   {
@@ -38,11 +40,11 @@ export const navLinks = [
   */
   {
     name: 'Work',
-    url: '/#projects',
+    url: `${home}#projects`,
   },
   {
     name: 'Contact',
-    url: '/#contact',
+    url: `${home}#contact`,
   },
 ];
 

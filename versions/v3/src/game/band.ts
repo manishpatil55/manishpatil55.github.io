@@ -1,4 +1,4 @@
-export type Instrument = 'kick' | 'claps' | 'bass' | 'hats' | 'marimba' | 'arp' | 'lead' | 'chords' | 'tabla' | 'shaker' | 'bells' | 'pad' | 'strings' | 'fill' | 'flute' | 'harp';
+export type Instrument = 'kick' | 'claps' | 'bass' | 'hats' | 'marimba' | 'arp' | 'lead' | 'chords' | 'tabla' | 'shaker' | 'bells' | 'pad' | 'strings' | 'fill' | 'harp';
 
 /**
  * The planet's own soundtrack, synthesised as it plays. It starts almost empty, and every
@@ -11,8 +11,6 @@ const note = (n: number) => 440 * 2 ** ((n - 69) / 12);
 const SCALE = [0, 2, 4, 7, 9];
 const deg = (d: number, root = 57) => root + SCALE[((d % 5) + 5) % 5] + 12 * Math.floor(d / 5);
 const CHORDS = [[0, 2, 3], [4, 6, 7], [3, 5, 7], [1, 3, 4]];
-/** A slow answer to the lead, one long breath at a time. */
-const FLUTE = Array.from({ length: 64 }, (_, i) => ({ 4: 4, 10: 5, 16: 7, 28: 6, 36: 5, 42: 4, 48: 2 })[i] ?? -1);
 const LEAD = [7, -1, -1, 8, -1, 9, -1, -1, 7, -1, 5, -1, 6, -1, -1, -1, 5, -1, -1, 6, -1, 7, -1, 5, 4, -1, -1, -1, -1, -1, -1, -1];
 
 export class Band {
@@ -134,8 +132,6 @@ export class Band {
     if (has.has('pad') && s === 0 && bar % 2 === 0) [0, 3].forEach((d) => this.tone(t, note(deg(d + 5, 45)), STEP * 31, 0.06, 'triangle', { cut: 700, attack: 0.6 }));
     if (has.has('strings') && s === 8) chord.forEach((d, i) => this.tone(t, note(deg(d + 5, 57)), STEP * 10, 0.035, 'sawtooth', { cut: 1500, attack: 0.14 + i * 0.03, wet: 0.5 }));
     if (has.has('fill') && bar % 4 === 3 && s >= 10) this.tone(t, 210 - (s - 10) * 22, 0.2, 0.34, 'sine', { slide: 60 });
-    const air = FLUTE[step % 64];
-    if (has.has('flute') && air >= 0) { const f = note(deg(air, 69)); this.tone(t, f, STEP * 5, 0.075, 'sine', { attack: 0.07, wet: 0.7 }); this.noise(t, 0.16, 0.012, f * 2, 6); }
     if (has.has('harp') && bar % 2 === 1 && s < 8) this.tone(t, note(deg(chord[s % 3] + 5 * Math.floor(s / 3), 57)), 0.9, 0.07, 'triangle', { cut: 2600, wet: 0.6 });
   }
 
