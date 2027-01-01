@@ -42,6 +42,12 @@ jobs:
           repository: manishpatil55/facial-expression-recognition
           path: fer
 
+      - name: Get Chaak
+        uses: actions/checkout@v4
+        with:
+          repository: manishpatil55/chaak
+          path: chaak
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -50,6 +56,7 @@ jobs:
           cache-dependency-path: |
             versions/*/package-lock.json
             fer/web/package-lock.json
+            chaak/package-lock.json
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -78,11 +85,19 @@ jobs:
           mkdir -p ../../final-out/fer
           cp -r dist/. ../../final-out/fer/
 
+      # ========== GAMES: the page to pick from at /games/, and Chaak at /games/chaak/ ==========
+      - name: Build the games page
+        run: |
+          (cd chaak && npm ci && npm test && npm run build)
+          mkdir -p final-out/games
+          cp games/index.html games/*.jpg games/*.woff2 final-out/games/
+          node games/add-chaak.mjs chaak/dist final-out/games/chaak
+
       # Nothing is published if one of these is missing, and the site stays as it was.
       - name: Check that every address is there
         run: |
           for page in index.html archive.html favicon.ico Manish_Kakulde_Resume.pdf \
-                      rl/index.html fer/index.html fer/embed.js v1/index.html v2/index.html v2/archive.html; do
+                      rl/index.html fer/index.html fer/embed.js games/index.html games/chaak/index.html v1/index.html v2/index.html v2/archive.html; do
             test -s "final-out/$page" || { echo "::error::$page is missing"; exit 1; }
           done
 
